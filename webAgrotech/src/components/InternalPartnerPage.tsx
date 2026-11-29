@@ -9,7 +9,8 @@ import { ChangelogHistorySection } from './ChangelogHistorySection';
 import { ExecutiveBulletinsSection } from './ExecutiveBulletinsSection';
 import { BrandIdentitySection } from './BrandIdentitySection';
 import { DatawheelRoadmapSection } from './DatawheelRoadmapSection';
-import { Lock, ArrowLeft, Presentation, Share2, Layers, BarChart3, Wrench, ShieldCheck, Sparkles, BookOpen, Sprout, History, TrendingUp, FileText, Zap } from 'lucide-react';
+import { AristotelianProposalSection } from './AristotelianProposalSection';
+import { Lock, ArrowLeft, Presentation, Share2, Layers, BarChart3, Wrench, ShieldCheck, Sparkles, BookOpen, Sprout, History, TrendingUp, FileText, Zap, Compass } from 'lucide-react';
 
 interface InternalPartnerPageProps {
   onNavigate: (viewId: string) => void;
@@ -17,10 +18,13 @@ interface InternalPartnerPageProps {
 }
 
 export const InternalPartnerPage: React.FC<InternalPartnerPageProps> = ({ onNavigate, onOpenPitchDeck }) => {
-  const [internalTab, setInternalTab] = useState<'datawheel' | 'naming' | 'bulletins' | 'changelog' | 'commercial' | 'academy' | 'economics' | 'revenue' | 'bom' | 'social'>(() => {
+  const [internalTab, setInternalTab] = useState<'datawheel' | 'aristoteles' | 'naming' | 'bulletins' | 'changelog' | 'commercial' | 'academy' | 'economics' | 'revenue' | 'bom' | 'social'>(() => {
     try {
       const p = new URLSearchParams(window.location.search);
       const tabParam = p.get('tab');
+      if (tabParam === 'aristoteles' || tabParam === 'propuesta' || tabParam === 'elementos') {
+        return 'aristoteles';
+      }
       if (tabParam === 'datawheel' || tabParam === 'roadmap' || tabParam === 'agroalerta' || tabParam === 'flywheel') {
         return 'datawheel';
       }
@@ -211,6 +215,19 @@ export const InternalPartnerPage: React.FC<InternalPartnerPageProps> = ({ onNavi
               </button>
 
               <button
+                onClick={() => setInternalTab('aristoteles')}
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-sans text-xs font-bold transition-all ${
+                  internalTab === 'aristoteles'
+                    ? 'bg-gradient-to-r from-amber-400 via-orange-400 to-purple-400 text-slate-950 shadow-lg ring-2 ring-amber-300 font-black'
+                    : 'bg-emerald-950/80 border border-amber-500/40 text-amber-200 hover:bg-emerald-900'
+                }`}
+              >
+                <Compass className="w-4 h-4 text-amber-400" />
+                <span>Propuesta Aristotélica (4 Elementos)</span>
+                <span className="text-[10px] bg-black/40 text-white px-1.5 py-0.5 rounded font-mono font-bold">DEBATE</span>
+              </button>
+
+              <button
                 onClick={() => setInternalTab('naming')}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-sans text-xs font-bold transition-all ${
                   internalTab === 'naming'
@@ -335,6 +352,10 @@ export const InternalPartnerPage: React.FC<InternalPartnerPageProps> = ({ onNavi
         
         {internalTab === 'datawheel' && (
           <DatawheelRoadmapSection />
+        )}
+
+        {internalTab === 'aristoteles' && (
+          <AristotelianProposalSection />
         )}
 
         {internalTab === 'naming' && (

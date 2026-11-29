@@ -202,7 +202,7 @@ export function App() {
           <SomosPage />
         )}
 
-        {(currentView === 'internal' || currentView === 'social' || currentView === 'admin' || currentView === 'datawheel' || currentView === 'roadmap' || currentView === 'agroalerta') && (
+        {(currentView === 'internal' || currentView === 'social' || currentView === 'admin' || currentView === 'datawheel' || currentView === 'roadmap' || currentView === 'agroalerta' || currentView === 'aristoteles') && (
           <InternalPartnerPage 
             onNavigate={handleNavigate}
             onOpenPitchDeck={() => setIsPitchDeckOpen(true)}
