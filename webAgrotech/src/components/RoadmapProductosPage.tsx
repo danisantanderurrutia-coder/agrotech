@@ -69,15 +69,16 @@ export const RoadmapProductosPage: React.FC<RoadmapProductosPageProps> = ({ onNa
     {
       level: 4,
       tag: 'NIVEL 04 • UPGRADE IOT & VALIDACIÓN DE CUENCA',
-      title: 'X Kits IoT & X Territorio (Living Lab Parral)',
+      title: 'X Kits IoT, Precisión & Teledetección',
       cost: 'Hardware Just-In-Time & Contratos Territoriales B2G',
       time: 'Instalación 48h / Convenios de Cuenca',
       hw: 'Sondas FDR 3-Estratos + LiFePO4 + Estaciones LoRaWAN',
-      desc: 'Capa física y territorial desplegada exclusivamente sobre clientes que ya operan y confían en el software. Ensamblaje Just-In-Time de sondas FDR multinivel, controladores físicos LoRaWAN y alianzas de resiliencia hídrica de cuencas validadas en el Living Lab ubicado donde Rudi (Parral).',
+      desc: 'Capa física y territorial desplegada exclusivamente sobre clientes que ya operan y confían en el software. Incorpora herramientas avanzadas de agricultura de precisión (zonificación y sondas FDR multinivel) y teledetección agrícola in-situ (cámaras solares y correlación espectral), junto con alianzas validadas en el Living Lab ubicado donde Rudi (Parral).',
       features: [
-        'Sondas FDR tri-estrato (0-20, 20-60, 60-100 cm) con telemetría LoRaWAN/4G',
-        'Actuadores físicos para activación remota de bombas, aspersores y electroválvulas',
-        'Energía solar autónoma con baterías LiFePO4 de 15 días de autonomía sin sol',
+        'Agricultura de precisión: dosificación milimétrica de agua con sondas FDR tri-estrato (0-20, 20-60, 60-100 cm)',
+        'Teledetección agrícola: correlación in-situ entre firmas de satélite/dron y sensores de terreno',
+        'Actuadores físicos para activación remota de bombas, aspersores y electroválvulas vía LoRaWAN',
+        'Energía solar autónoma con baterías LiFePO4 de 15 días de autonomía sin sol directo',
         'Validación agronómica en el Living Lab ubicado donde Rudi (Parral) y proyectos de cuenca B2G'
       ],
       icon: Activity,
@@ -470,28 +471,28 @@ export const RoadmapProductosPage: React.FC<RoadmapProductosPageProps> = ({ onNa
                       UPGRADE BAJO DEMANDA • FASE 2
                     </span>
                     <h3 className="text-xl sm:text-2xl font-bold text-white">
-                      Fase 2: X Kits IoT, Actuadores & Energía Off-Grid
+                      Fase 2: X Kits IoT, Agricultura de Precisión & Teledetección Agrícola
                     </h3>
                   </div>
                   <span className="text-xs font-mono text-amber-400 font-bold">Solo Clientes Validados de Fase 1</span>
                 </div>
 
                 <p className="text-sm text-slate-300 font-serif leading-relaxed">
-                  Para predios que ya operan y confían en nuestro software. Se despliega telemetría física in-situ de alta precisión mediante fabricación Just-In-Time: sondas capacitivas FDR tri-estrato, controladores de bombas y aspersores LoRaWAN, y estaciones solares LiFePO4 de 15 días de autonomía.
+                  Para predios que ya operan y confían en nuestro software. Se despliega telemetría física in-situ de alta precisión y herramientas de <strong>agricultura de precisión</strong> y <strong>teledetección agrícola</strong> mediante fabricación Just-In-Time: sondas capacitivas FDR tri-estrato, controladores de bombas y aspersores LoRaWAN, cámaras solares 4G y estaciones solares LiFePO4 de 15 días de autonomía.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 font-sans text-xs">
                   <div className="p-3 rounded-xl bg-black/30 border border-amber-500/20 space-y-1">
-                    <span className="font-bold text-white block">Sondas FDR Tri-Estrato</span>
-                    <span className="text-slate-400 text-[11px]">Medición física de humedad radicular a 0-20, 20-60 y 60-100 cm.</span>
+                    <span className="font-bold text-white block">Agricultura de Precisión & FDR</span>
+                    <span className="text-slate-400 text-[11px]">Medición radicular en 3 profundidades (0-20, 20-60, 60-100 cm) y zonificación.</span>
                   </div>
                   <div className="p-3 rounded-xl bg-black/30 border border-amber-500/20 space-y-1">
-                    <span className="font-bold text-white block">Controladores LoRaWAN</span>
-                    <span className="text-slate-400 text-[11px]">Encendido remoto de electroválvulas, bombas y aspersores antihelada.</span>
+                    <span className="font-bold text-white block">Teledetección Agrícola In-Situ</span>
+                    <span className="text-slate-400 text-[11px]">Cámaras solares 4G y correlación espectral de canopia con satélite/dron.</span>
                   </div>
                   <div className="p-3 rounded-xl bg-black/30 border border-amber-500/20 space-y-1">
-                    <span className="font-bold text-white block">Energía Solar LiFePO4</span>
-                    <span className="text-slate-400 text-[11px]">Baterías de litio ferrofosfato con 15 días de autonomía sin sol directo.</span>
+                    <span className="font-bold text-white block">Controladores LoRaWAN & Solar</span>
+                    <span className="text-slate-400 text-[11px]">Encendido remoto de electroválvulas y bombas con energía LiFePO4.</span>
                   </div>
                 </div>
               </div>

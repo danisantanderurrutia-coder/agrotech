@@ -602,12 +602,12 @@ export const DatawheelRoadmapSection: React.FC = () => {
                 </div>
 
                 <div className="space-y-1">
-                  <h3 className="text-2xl font-black text-slate-900 dark:text-white">Hardware como Upgrade de Precisión</h3>
-                  <p className="text-xs text-amber-500 dark:text-amber-400 font-mono font-bold">KioT IoT Nodes • Clientes Cautivos</p>
+                  <h3 className="text-2xl font-black text-slate-900 dark:text-white">Hardware, Precisión & Teledetección Agrícola</h3>
+                  <p className="text-xs text-amber-500 dark:text-amber-400 font-mono font-bold">KioT IoT Nodes • Agricultura de Precisión • Teledetección In-Situ</p>
                 </div>
 
                 <p className="text-xs text-slate-600 dark:text-emerald-100/80 font-serif leading-relaxed">
-                  Solo cuando el cliente confía en las alertas satelitales diarias, se le ofrece la estación física para calibración in-situ con micro-sensores.
+                  Solo cuando el cliente confía en el software y las alertas diarias, se le ofrece la estación física para agricultura de precisión y teledetección agrícola in-situ con sondas FDR y cámaras solares 4G.
                 </p>
 
                 <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-emerald-900/60">
@@ -615,15 +615,15 @@ export const DatawheelRoadmapSection: React.FC = () => {
                   <ul className="text-xs space-y-1.5 text-slate-700 dark:text-emerald-100/90 font-sans">
                     <li className="flex items-center gap-2">
                       <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                      <span>Kits KioT de suelo (humedad a 30 y 60 cm)</span>
+                      <span>Agricultura de precisión: sondas FDR tri-estrato (0-20, 20-60 y 60-100 cm)</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                      <span>Micro-estación meteorológica de canopia</span>
+                      <span>Teledetección agrícola: cámaras solares 4G y correlación espectral in-situ</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                      <span>Fabricación bajo pedido (Just-In-Time)</span>
+                      <span>Fabricación bajo pedido (Just-In-Time • $0 inventario ocioso)</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />

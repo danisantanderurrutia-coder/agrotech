@@ -192,7 +192,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
                 {/* GRUPO: FASE 2 (Upgrade Físico IoT) */}
                 <div className="px-2 pt-0.5">
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-400">
-                    Fase 2 • Upgrade Físico IoT (Bajo Pedido)
+                    Fase 2 • Upgrade Físico IoT, Precisión & Teledetección
                   </span>
                 </div>
 
@@ -208,9 +208,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
                   </div>
                   <div>
                     <div className="flex items-center gap-1.5">
-                      <span className="font-bold text-xs text-white">X Kits IoT, Actuadores & Energía</span>
+                      <span className="font-bold text-xs text-white">X Kits IoT, Precisión & Teledetección</span>
                     </div>
-                    <span className="text-[10px] text-emerald-200/70 font-sans block">Sondas FDR tri-estrato, actuadores LoRaWAN y solar LiFePO4.</span>
+                    <span className="text-[10px] text-emerald-200/70 font-sans block">Agricultura de precisión, teledetección agrícola, sondas FDR y LoRaWAN.</span>
                   </div>
                 </button>
 
@@ -496,7 +496,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
           {/* 4. X Kits IoT Hardware */}
           <button onClick={() => handleNavClick('hardware')} className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-white hover:bg-emerald-900">
             <Activity className="w-4 h-4 text-amber-400" />
-            <span>X Kits IoT, Actuadores & Energía</span>
+            <span>X Kits IoT, Precisión & Teledetección</span>
           </button>
 
           {/* 5. X Territorio & Living Lab (Parral) */}

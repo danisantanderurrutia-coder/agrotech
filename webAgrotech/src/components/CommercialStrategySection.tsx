@@ -224,7 +224,7 @@ export const CommercialStrategySection: React.FC<CommercialStrategySectionProps>
               <span>Fases 2 & 3 (IoT & Cuencas)</span>
             </div>
             <p className="text-[11px] text-slate-300 font-serif">
-              Solo cuando ya confía en el software se ofrece en <strong>Fase 2</strong> el upgrade físico IoT (sondas FDR / actuadores), y en <strong>Fase 3</strong> servicios territoriales en el <strong>Living Lab (Parral)</strong>.
+              Solo cuando ya confía en el software se ofrece en <strong>Fase 2</strong> el upgrade físico IoT con <strong>agricultura de precisión</strong> (sondas FDR tri-estrato, actuadores) y <strong>teledetección agrícola</strong> (cámaras solares 4G, calibración in-situ), y en <strong>Fase 3</strong> servicios territoriales en el <strong>Living Lab (Parral)</strong>.
             </p>
           </div>
         </div>
@@ -802,11 +802,11 @@ export const CommercialStrategySection: React.FC<CommercialStrategySectionProps>
             <div className="border-b border-amber-900/30 pb-3 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <span className="text-[10px] font-mono uppercase tracking-widest text-amber-900 font-bold bg-amber-100 px-3 py-1 rounded-full border border-amber-300">
-                  FASE 2 • UPGRADE FÍSICO IOT • SOLO CLIENTES VALIDADOS EN FASE 1
+                  FASE 2 • UPGRADE FÍSICO IOT • AGRICULTURA DE PRECISIÓN & TELEDETECCIÓN
                 </span>
                 <h3 className="text-2xl font-black text-[#0B2519] mt-2 flex items-center gap-2">
                   <Wrench className="w-5 h-5 text-amber-600" />
-                  <span>X Kits IoT, Actuadores & Energía Off-Grid</span>
+                  <span>X Kits IoT, Actuadores & Teledetección Agrícola</span>
                 </h3>
               </div>
               <span className="text-xs font-mono font-bold text-amber-900 bg-amber-50 px-3 py-1 rounded-xl border border-amber-200">
@@ -815,7 +815,7 @@ export const CommercialStrategySection: React.FC<CommercialStrategySectionProps>
             </div>
 
             <p className="text-xs text-slate-600 font-serif leading-relaxed max-w-3xl">
-              El hardware nunca se ofrece a puerta fría: se instala exclusivamente en campos que ya operan y confían en nuestro software, agregando telemetría física in-situ de suelo (sondas FDR 3-estratos), controladores de bomba LoRaWAN y nodos solares LiFePO4.
+              El hardware nunca se ofrece a puerta fría: se instala exclusivamente en campos que ya operan y confían en nuestro software, agregando herramientas de <strong>agricultura de precisión</strong> (zonificación, dosificación variable y sondas FDR 3-estratos), <strong>teledetección agrícola</strong> in-situ (cámaras 4G solares y validación espectral de canopia), controladores de bomba LoRaWAN y nodos solares LiFePO4.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

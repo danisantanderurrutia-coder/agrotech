@@ -659,7 +659,7 @@ export const InteractiveDocsHub: React.FC<InteractiveDocsHubProps> = ({
                 Convención de Nombres Provisional ("X") • Catálogo Oficial en 3 Fases
               </h4>
               <p className="text-xs text-amber-900/90 font-serif leading-relaxed">
-                Mientras consolidamos el <em>Naming</em> oficial de la marca madre, todos los productos del ecosistema utilizan el prefijo provisional <strong>"X"</strong>. La arquitectura se organiza en: <strong>Fase 1</strong> (100% Software & Micro-SaaS, $0 inventario), <strong>Fase 2</strong> (Upgrade Físico IoT bajo demanda) y <strong>Fase 3</strong> (Servicios Territoriales en Living Lab Parral).
+                Mientras consolidamos el <em>Naming</em> oficial de la marca madre, todos los productos del ecosistema utilizan el prefijo provisional <strong>"X"</strong>. La arquitectura se organiza en: <strong>Fase 1</strong> (100% Software & Micro-SaaS, $0 inventario), <strong>Fase 2</strong> (Upgrade Físico IoT, Agricultura de Precisión & Teledetección Agrícola) y <strong>Fase 3</strong> (Servicios Territoriales en Living Lab Parral).
               </p>
             </div>
           </div>
