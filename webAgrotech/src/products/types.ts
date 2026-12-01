@@ -5,6 +5,8 @@ export type ProductCategory =
   | 'earth-observation' 
   | 'permaculture-edulab'
   | 'micro-saas-alert'
+  | 'satellite-4elements'
+  | 'ecosystem-bridge'
   | 'water-irrigation'
   | 'wildfire-defense'
   | 'vision-drones'

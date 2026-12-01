@@ -484,7 +484,7 @@ export const InteractiveDocsHub: React.FC<InteractiveDocsHubProps> = ({
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-3 text-xs font-mono">
             <div className="p-2.5 rounded-xl bg-white/5 border border-white/10">
               <span className="text-emerald-400 block text-[10px] font-bold">LÍNEAS DE PRODUCTO</span>
-              <span className="text-white text-base font-extrabold">5 Módulos</span>
+              <span className="text-white text-base font-extrabold">{PRODUCTS_REGISTRY.length} Módulos</span>
             </div>
             <div className="p-2.5 rounded-xl bg-white/5 border border-white/10">
               <span className="text-amber-400 block text-[10px] font-bold">PREDIOS REGISTRADOS</span>
@@ -652,14 +652,14 @@ export const InteractiveDocsHub: React.FC<InteractiveDocsHubProps> = ({
           {/* Naming Notice & 3-Phase Architecture Banner */}
           <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-3">
             <div className="w-6 h-6 rounded-lg bg-amber-400 text-slate-950 font-black flex items-center justify-center shrink-0 font-mono text-xs">
-              X
+              x
             </div>
             <div className="space-y-0.5">
               <h4 className="text-xs font-bold text-amber-950 uppercase tracking-wide font-sans">
-                Convención de Nombres Provisional ("X") • Catálogo Oficial en 3 Fases
+                Nomenclatura Provisional ("xNombre") • Separación de Mundos en 3 Fases
               </h4>
               <p className="text-xs text-amber-900/90 font-serif leading-relaxed">
-                Mientras consolidamos el <em>Naming</em> oficial de la marca madre, todos los productos del ecosistema utilizan el prefijo provisional <strong>"X"</strong>. La arquitectura se organiza en: <strong>Fase 1</strong> (100% Software & Micro-SaaS, $0 inventario), <strong>Fase 2</strong> (Upgrade Físico IoT, Agricultura de Precisión & Teledetección Agrícola) y <strong>Fase 3</strong> (Servicios Territoriales en Living Lab Parral).
+                Mientras definimos el <em>Naming</em> definitivo de la empresa y cada línea, todos los productos llevan el prefijo provisional <strong>"x"</strong> pegado adelante (<code>xAgroAlerta</code>, <code>xVisorSatelital</code>, <code>xGemeloDigital</code>, etc.). Separamos el <strong>simulador satelital territorial</strong> (<code>xVisorSatelital</code> • 4 Elementos) del <strong>gemelo operativo vivo del predio</strong> (<code>xGemeloDigital</code> / <em>xAgriTwin</em>), unidos por el puente ecológico <strong><code>xEcosystemMonitor</code></strong>. Todo organizado en <strong>Fase 1</strong> (100% Software, $0 inventario), <strong>Fase 2</strong> (<code>xKitsIoT</code>: Precisión & Teledetección) y <strong>Fase 3</strong> (<code>xTerritorio</code> & Living Lab Parral).
               </p>
             </div>
           </div>

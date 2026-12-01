@@ -223,7 +223,7 @@ export const AgriTwinShowcasePage: React.FC<AgriTwinShowcasePageProps> = ({ onNa
                   <span className="font-extrabold text-sm sm:text-base tracking-wider text-white font-mono">
                     AGRITWIN<span className="text-[#FF5A36]">.OS</span>
                   </span>
-                  <span className="text-[10px] px-2 py-0.5 rounded bg-[#092226] border border-[#2DD4BF]/50 text-[#2DD4BF] font-mono font-bold hidden md:inline">
+                  <span className="text-[10px] px-2 py-0.5 rounded bg-[#092226] border border-[#2DD4BF]/50 text-[#2DD4BF] font-mono font-bold hidden md:inline whitespace-nowrap">
                     v2.6.4 LIVING LAB
                   </span>
                 </div>
@@ -312,20 +312,48 @@ export const AgriTwinShowcasePage: React.FC<AgriTwinShowcasePageProps> = ({ onNa
           <div className="space-y-6 max-w-5xl">
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
               {lang === 'en' ? (
-                <>From Watershed Hydrology to <span className="text-[#FF5A36] underline decoration-[#FF5A36]/40 underline-offset-8">3D Root Architecture</span>: A Deterministic Twin.</>
+                <>Two Separated Worlds, <span className="text-[#FF5A36] underline decoration-[#FF5A36]/40 underline-offset-8">One Ecological Bridge</span>.</>
               ) : (
-                <>De la Hidrología de Cuenca a la <span className="text-[#FF5A36] underline decoration-[#FF5A36]/40 underline-offset-8">Física Radicular 3D</span>: Un Gemelo Determinista.</>
+                <>Dos Mundos Separados, <span className="text-[#FF5A36] underline decoration-[#FF5A36]/40 underline-offset-8">Un Puente Ecológico</span>.</>
               )}
             </h1>
             
-            {/* Párrafo Narrativo Técnico (Cero AI-speak) */}
+            {/* Párrafo Narrativo Técnico (Separación de Mundos + Prefijo xNombre) */}
             <p className="text-base sm:text-lg text-slate-300 font-serif leading-relaxed max-w-4xl">
               {lang === 'en' ? (
-                'Conventional agricultural monitoring is severed into two blind extremes: satellite vegetation indexes with 5-day latency detached from soil moisture, and scattered IoT sensors that ignore watershed hydrology. AgriTwin resolves this physical discontinuity by coupling 122,000 hectares of ALOS PALSAR topography, Canadian FWI wildfire propagation, and DGA river telemetry directly into millimetric 3D canopy thermodynamics and three-layer vadose zone physics.'
+                'We explicitly separate two domains formerly grouped under one roof: xVisorSatelital (Avatar Mode • 4 Elements: Water, Fire, Air, Earth — territorial multi-hazard simulator) and xGemeloDigital (also referred to as xAgriTwin — live operational management of animals, crops, resources, and farm energy). Both worlds are linked by xEcosystemMonitor, our ecological bridge translating coarse satellite grids + MONICA/DestinE surrogates + soil databases into layered soil–plant–water–atmosphere physics. (Provisional "x" prefix pending final brand naming.)'
               ) : (
-                'La modelación agrícola convencional está fracturada en dos extremos ciegos: índices satelitales con 5 días de latencia desconectados del suelo, y sensores aislados que ignoran la dinámica hidrológica de la cuenca. AgriTwin resuelve esta discontinuidad física al acoplar 122.000 hectáreas de topografía ALOS PALSAR, propagación de incendios FWI y caudales DGA directamente con la termodinámica 3D del dosel y el transporte de agua en la zona vadosa tri-estrato.'
+                'Separamos explícitamente dos productos que antes agrupábamos bajo el nombre AgriTwin: xVisorSatelital (Modo Avatar • 4 Elementos: Agua, Fuego, Aire, Tierra — simulador satelital territorial multiamenaza) y xGemeloDigital (referido también como xAgriTwin — gestión operativa viva del predio: animales, cultivos, recursos y energía). Ambos mundos se conectan mediante xEcosystemMonitor, el puente ecológico que traduce la grilla satelital gruesa + modelos subrogados MONICA/DestinE + base de suelos en capas vivas suelo–planta–agua–atmósfera. (El prefijo "x" es provisional mientras definimos el Naming oficial.)'
               )}
             </p>
+
+            {/* Mapa Rápido de Arquitectura Separada */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1 font-mono text-xs">
+              <div className="p-3.5 rounded-2xl bg-[#0A1826] border border-blue-500/40 space-y-1">
+                <span className="text-[10px] text-blue-300 font-bold uppercase">2. xVisorSatelital • 4 Elementos</span>
+                <p className="text-[11px] text-slate-300 font-sans">
+                  {lang === 'en'
+                    ? 'Territorial multi-hazard simulator (Water, Fire, Air, Earth + MONICA/DestinE soil modeling).'
+                    : 'Simulador satelital territorial multiamenaza: Agua, Fuego, Aire y Tierra (MONICA + DestinE).'}
+                </p>
+              </div>
+              <div className="p-3.5 rounded-2xl bg-[#0A1826] border border-[#2DD4BF]/50 space-y-1">
+                <span className="text-[10px] text-[#2DD4BF] font-bold uppercase">5. xEcosystemMonitor • Puente</span>
+                <p className="text-[11px] text-slate-300 font-sans">
+                  {lang === 'en'
+                    ? 'Ecological bridge (ex-Wetland Monitor): soil–plant–water–atmosphere layers.'
+                    : 'Puente ecológico (ex-Wetland Monitor): capas biogeoquímicas suelo–planta–agua–atmósfera.'}
+                </p>
+              </div>
+              <div className="p-3.5 rounded-2xl bg-[#0A1826] border border-[#FF5A36]/50 space-y-1">
+                <span className="text-[10px] text-[#FF5A36] font-bold uppercase">3. xGemeloDigital (xAgriTwin)</span>
+                <p className="text-[11px] text-slate-300 font-sans">
+                  {lang === 'en'
+                    ? 'Live operational farm twin: animals, crops, solar panels, switches, sensors, and water/energy flows.'
+                    : 'Gestión operativa viva del predio: animales, cultivos, energía solar, interruptores, sensores y cámaras.'}
+                </p>
+              </div>
+            </div>
           </div>
 
           {/* Botones Principales con Colores Vivos de la Paleta */}
@@ -342,7 +370,7 @@ export const AgriTwinShowcasePage: React.FC<AgriTwinShowcasePageProps> = ({ onNa
               href="#casos"
               className="flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#092226] hover:bg-[#0E3238] border-2 border-[#2DD4BF] text-[#2DD4BF] hover:text-white font-bold transition-all shadow-[0_0_15px_rgba(45,212,191,0.25)]"
             >
-              <span>{lang === 'en' ? 'Review Field Screen Captures &darr;' : 'Examinar Capturas del Sistema &darr;'}</span>
+              <span>{lang === 'en' ? 'Review Field Screen Captures ↓' : 'Examinar Capturas del Sistema ↓'}</span>
             </a>
 
             <a
@@ -410,15 +438,15 @@ export const AgriTwinShowcasePage: React.FC<AgriTwinShowcasePageProps> = ({ onNa
             <div className="space-y-2 max-w-2xl">
               <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#FF5A36] uppercase tracking-wider">
                 <Flame className="w-4 h-4 text-[#FF5A36]" />
-                <span>{lang === 'en' ? 'CASE STUDY 01 • MACRO SCALE (122,000 HA)' : 'CASO OPERATIVO 01 • ESCALA MACRO (122.000 HA)'}</span>
+                <span>{lang === 'en' ? 'CASE STUDY 01 • xVisorSatelital (4 ELEMENTS • 122,000 HA)' : 'CASO OPERATIVO 01 • xVisorSatelital (4 ELEMENTOS • 122.000 HA)'}</span>
               </div>
               <h2 className="text-2xl sm:text-4xl font-extrabold text-white">
-                {lang === 'en' ? 'Watershed Hydrology & FWI Fire Spread Hindcast' : 'Hidrología de Cuenca & Propagación de Fuego FWI'}
+                {lang === 'en' ? 'xVisorSatelital: 4-Element Watershed & FWI Spread' : 'xVisorSatelital: 4 Elementos & Propagación FWI'}
               </h2>
               <p className="text-slate-300 text-sm font-serif">
                 {lang === 'en' 
-                  ? 'Real-time assimilation of Longaví and Perquilauquén river gauges, piezometric levels across 32 rural drinking water wells (APR), and fire perimeter spread modeling under easterly Puelche foehn winds.'
-                  : 'Asimilación continua de estaciones fluviométricas DGA (ríos Longaví y Perquilauquén), piezometría de 32 pozos APR comunitarios y modelación perimetral de incendios forestales bajo viento Puelche.'
+                  ? 'Territorial multi-hazard simulator separated from farm operations (Avatar Mode 8.2b): Water (rainfall, DGA river gauges, flood risk), Fire (WUI Pyro-Vortex & FWI spread), Air (Puelche, katabatic frost, tornado risk), and Earth (landslides & MONICA + DestinE soil modeling).'
+                  : 'Simulador satelital territorial separado de la gestión predial (Modo Avatar 8.2b): Agua (precipitaciones, caudales DGA, inundación), Fuego (Piro-Vórtice WUI y propagación), Aire (Puelche, heladas katabáticas, tornados) y Tierra (deslizamientos y suelos MONICA + DestinE).'
                 }
               </p>
             </div>
@@ -552,15 +580,15 @@ export const AgriTwinShowcasePage: React.FC<AgriTwinShowcasePageProps> = ({ onNa
             <div className="space-y-2 max-w-2xl">
               <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#FB7185] uppercase tracking-wider">
                 <Compass className="w-4 h-4 text-[#FB7185]" />
-                <span>{lang === 'en' ? 'CASE STUDY 02 • MICRO SCALE (24.8 HA)' : 'CASO OPERATIVO 02 • ESCALA MICRO (24.8 HA)'}</span>
+                <span>{lang === 'en' ? 'CASE STUDY 02 • xGemeloDigital / xAgriTwin (24.8 HA)' : 'CASO OPERATIVO 02 • xGemeloDigital / xAgriTwin (24.8 HA)'}</span>
               </div>
               <h2 className="text-2xl sm:text-4xl font-extrabold text-white">
-                {lang === 'en' ? '3D Property Twin & 7-Day Microclimate Drawer' : 'Gemelo 3D de Predio & Cajón Microclimático 7 Días'}
+                {lang === 'en' ? 'xGemeloDigital: Live Farm Operations & Energy Flows' : 'xGemeloDigital: Gestión Operativa Viva & Flujos del Predio'}
               </h2>
               <p className="text-slate-300 text-sm font-serif">
                 {lang === 'en' 
-                  ? 'High-resolution WebGL 3D architectural and parcel reconstruction of Fundo Meniel, featuring real-time lateral weather drawers, 7-day hourly forecasting, and nocturnal thermal inversion warnings.'
-                  : 'Reconstrucción 3D WebGL de arquitectura y parcelas de Fundo Meniel, con panel lateral agrometeorológico en vivo, pronóstico horario a 7 días y alertas de inversión térmica.'
+                  ? 'Live operational farm twin separated from satellite mode: animals (weight, vaccines, grazing rotation), crops (treatments, recommendations), and resources & energy (solar panels, switches, sensors, cameras, water and power flows).'
+                  : 'Gestión operativa viva puertas adentro (separada del modo satelital): animales (peso, vacunas, rotación), cultivos (tratamientos, recomendaciones) y recursos y energía (paneles solares, interruptores, sensores, cámaras y flujos energéticos e hídricos).'
                 }
               </p>
             </div>
@@ -694,15 +722,15 @@ export const AgriTwinShowcasePage: React.FC<AgriTwinShowcasePageProps> = ({ onNa
             <div className="space-y-2 max-w-2xl">
               <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#2DD4BF] uppercase tracking-wider">
                 <Layers className="w-4 h-4 text-[#2DD4BF]" />
-                <span>{lang === 'en' ? 'CASE STUDY 03 • VADOSE ZONE & CROP CANOPY' : 'CASO OPERATIVO 03 • ZONA VADOSA & DOSIS RADICULAR'}</span>
+                <span>{lang === 'en' ? 'CASE STUDY 03 • xEcosystemMonitor (ECOLOGICAL BRIDGE) + Phase 2 xKitsIoT' : 'CASO OPERATIVO 03 • xEcosystemMonitor (PUENTE ECOLÓGICO) + Fase 2 xKitsIoT'}</span>
               </div>
               <h2 className="text-2xl sm:text-4xl font-extrabold text-white">
-                {lang === 'en' ? 'In-Scene 3D HUDs & Tri-Horizon Soil Sensors' : 'Tarjetas HUD en Escena 3D & Sondas Tri-Estrato'}
+                {lang === 'en' ? 'Soil–Plant–Water–Atmosphere Layers & Phase 2 Calibration' : 'Capas Suelo–Planta–Agua–Atmósfera & Calibración Fase 2'}
               </h2>
               <p className="text-slate-300 text-sm font-serif">
                 {lang === 'en' 
-                  ? 'Interactive 3D billboard cards pinned directly over hazelnut crop parcels, displaying continuous FDR capacitance soil moisture across Horizon A (0-20cm), B (20-60cm), and C (60-100cm).'
-                  : 'Tarjetas flotantes en la escena 3D sobre cuarteles de avellanos, desplegando humedad capacitiva FDR continua en tres profundidades: Horizonte A (0-20cm), B (20-60cm) y C (60-100cm).'
+                  ? 'xEcosystemMonitor (ex-Wetland Monitor) bridges xVisorSatelital and xGemeloDigital using MONICA/DestinE surrogates and soil databases by depth layer—later calibrated physically in Phase 2 via xKitsIoT tri-horizon FDR probes.'
+                  : 'xEcosystemMonitor (ex-Wetland Monitor) une xVisorSatelital con xGemeloDigital mediante modelos subrogados MONICA/DestinE y bases de suelos por capas —calibrado físicamente en Fase 2 con sondas FDR tri-estrato de xKitsIoT.'
                 }
               </p>
             </div>

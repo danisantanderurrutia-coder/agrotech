@@ -106,12 +106,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
                 {/* GRUPO: FASE 1 (100% Software & Micro-SaaS) */}
                 <div className="px-2 pt-1 pb-0.5 flex items-center justify-between">
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-400">
-                    Fase 1 • Software & Micro-SaaS
+                    Fase 1 • 100% Software & Micro-SaaS
                   </span>
                   <span className="text-[9px] font-mono text-emerald-300/70">$0 Inventario</span>
                 </div>
 
-                {/* 1. X AgroAlerta Pocket (Hero) */}
+                {/* 1. xAgroAlerta (Hero) */}
                 <div className="p-2.5 rounded-xl bg-gradient-to-r from-emerald-950/80 to-[#071810] border border-emerald-500/50 hover:border-emerald-400 transition-all space-y-1.5">
                   <button
                     onClick={() => handleNavClick('landing')}
@@ -122,9 +122,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
                     </div>
                     <div className="flex-1">
                       <div>
-                        <span className="font-bold text-xs text-white">X AgroAlerta (Gancho WhatsApp 60s)</span>
+                        <span className="font-bold text-xs text-white">1. xAgroAlerta (WhatsApp 60s)</span>
                       </div>
-                      <span className="text-[10px] text-emerald-200/80 font-sans block">Alertas de helada (-1.8 °C) + Add-ons: Express, EUDR, CNR.</span>
+                      <span className="text-[10px] text-emerald-200/80 font-sans block">Alertas tempranas + Add-ons: Express 24h, EUDR, Carpeta Técnica.</span>
                     </div>
                   </button>
                   <div className="pt-1.5 border-t border-emerald-900/60 flex items-center justify-between text-[10px] font-mono">
@@ -132,11 +132,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
                       onClick={() => handleNavClick('landing')}
                       className="text-emerald-300 hover:text-white font-bold flex items-center gap-1"
                     >
-                      <span>Ver en Home</span>
+                      <span>Ver Catálogo</span>
                       <ArrowRight className="w-3 h-3" />
                     </button>
                     <a
-                      href="https://wa.me/56976696142?text=Hola%20AgroTech,%20quiero%20activar%20X%20AgroAlerta%20para%20mi%20predio"
+                      href="https://wa.me/56976696142?text=Hola%20AgroTech,%20quiero%20activar%20xAgroAlerta%20para%20mi%20predio"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-emerald-300 hover:text-white font-bold flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40"
@@ -147,27 +147,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
                   </div>
                 </div>
 
-                {/* 2. X AgriTwin Maestro */}
-                <div className={`p-2 rounded-xl transition-colors ${
-                  currentView === 'agritwin' ? 'bg-[#071A11] border border-emerald-500/30' : 'hover:bg-[#071A11]'
-                }`}>
-                  <button
-                    onClick={() => handleNavClick('agritwin')}
-                    className="w-full flex items-start gap-2.5 text-left"
-                  >
-                    <div className="w-6 h-6 rounded-lg bg-emerald-500/20 border border-emerald-400 flex items-center justify-center shrink-0 mt-0.5 text-amber-400">
-                      <Cpu className="w-3.5 h-3.5" />
-                    </div>
-                    <div className="flex-1">
-                      <div>
-                        <span className="font-bold text-xs text-white">X AgriTwin Maestro (3D & Sensores Virtuales)</span>
-                      </div>
-                      <span className="text-[10px] text-emerald-200/70 font-sans block">Richards-MONICA 1D sin sondas, drenaje katabático y What-If.</span>
-                    </div>
-                  </button>
-                </div>
-
-                {/* 3. X Satélites, Agua & Riesgo */}
+                {/* 2. xVisorSatelital (4 Elementos) */}
                 <div className={`p-2 rounded-xl transition-colors ${
                   ['satellites', 'satellites-pasaporte'].includes(currentView) ? 'bg-[#071A11] border border-emerald-500/30' : 'hover:bg-[#071A11]'
                 }`}>
@@ -180,10 +160,43 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
                     </div>
                     <div className="flex-1">
                       <div>
-                        <span className="font-bold text-xs text-white">X Agua & Incendios (Satélites & WUI)</span>
+                        <span className="font-bold text-xs text-white">2. xVisorSatelital (4 Elementos • 8.2b)</span>
                       </div>
-                      <span className="text-[10px] text-emerald-200/70 font-sans block">Balance FAO-56, vientos Puelche 30-30-30 y Pasaporte EUDR.</span>
+                      <span className="text-[10px] text-emerald-200/70 font-sans block">Agua, Fuego, Aire y Tierra (suelos MONICA + DestinE).</span>
                     </div>
+                  </button>
+                </div>
+
+                {/* 3. xGemeloDigital (xAgriTwin) */}
+                <div className={`p-2 rounded-xl transition-colors ${
+                  currentView === 'agritwin' ? 'bg-[#071A11] border border-emerald-500/30' : 'hover:bg-[#071A11]'
+                }`}>
+                  <button
+                    onClick={() => handleNavClick('agritwin')}
+                    className="w-full flex items-start gap-2.5 text-left"
+                  >
+                    <div className="w-6 h-6 rounded-lg bg-emerald-500/20 border border-emerald-400 flex items-center justify-center shrink-0 mt-0.5 text-amber-400">
+                      <Cpu className="w-3.5 h-3.5" />
+                    </div>
+                    <div className="flex-1">
+                      <div>
+                        <span className="font-bold text-xs text-white">3. xGemeloDigital (xAgriTwin)</span>
+                      </div>
+                      <span className="text-[10px] text-emerald-200/70 font-sans block">Operación viva: animales, cultivos, energía y puente xEcosystemMonitor.</span>
+                    </div>
+                  </button>
+                </div>
+
+                {/* 4, 5, 6: xKeyline • xEcosystemMonitor • xVisionyVuelo */}
+                <div className="px-2 py-1.5 rounded-xl bg-emerald-950/50 border border-emerald-800/60 flex items-center justify-between gap-2 text-[10px] font-mono">
+                  <span className="text-emerald-200/80">
+                    4. xKeyline • 5. xEcosystemMonitor • 6. xVisionyVuelo
+                  </span>
+                  <button
+                    onClick={() => handleNavClick('vault')}
+                    className="text-amber-300 hover:text-white font-bold shrink-0"
+                  >
+                    Ver →
                   </button>
                 </div>
 
@@ -192,11 +205,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
                 {/* GRUPO: FASE 2 (Upgrade Físico IoT) */}
                 <div className="px-2 pt-0.5">
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-400">
-                    Fase 2 • Upgrade Físico IoT, Precisión & Teledetección
+                    Fase 2 • Upgrade IoT, Precisión & Teledetección
                   </span>
                 </div>
 
-                {/* 4. X Kits IoT */}
+                {/* xKitsIoT */}
                 <button
                   onClick={() => handleNavClick('hardware')}
                   className={`w-full flex items-start gap-2.5 p-2 rounded-xl text-left transition-colors ${
@@ -208,9 +221,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
                   </div>
                   <div>
                     <div className="flex items-center gap-1.5">
-                      <span className="font-bold text-xs text-white">X Kits IoT, Precisión & Teledetección</span>
+                      <span className="font-bold text-xs text-white">xKitsIoT (Solo Clientes Fase 1)</span>
                     </div>
-                    <span className="text-[10px] text-emerald-200/70 font-sans block">Agricultura de precisión, teledetección agrícola, sondas FDR y LoRaWAN.</span>
+                    <span className="text-[10px] text-emerald-200/70 font-sans block">Sondas FDR, LoRaWAN, solar LiFePO4 y drones/cámaras 4G.</span>
                   </div>
                 </button>
 
@@ -223,7 +236,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
                   </span>
                 </div>
 
-                {/* 5. X Territorio & Living Lab (Parral) */}
+                {/* xTerritorio */}
                 <button
                   onClick={() => handleNavClick('rewild-hub')}
                   className={`w-full flex items-start gap-2.5 p-2 rounded-xl text-left transition-colors ${
@@ -235,9 +248,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
                   </div>
                   <div>
                     <div className="flex items-center gap-1.5">
-                      <span className="font-bold text-xs text-white">X Territorio & Living Lab (Parral)</span>
+                      <span className="font-bold text-xs text-white">xTerritorio & Living Lab (Parral)</span>
                     </div>
-                    <span className="text-[10px] text-emerald-200/70 font-sans block">Centro I+D Parral (donde Rudi), cuencas B2G y agroecología.</span>
+                    <span className="text-[10px] text-emerald-200/70 font-sans block">Cuencas B2G (municipios/APRs/JVRL) y Living Lab donde Rudi.</span>
                   </div>
                 </button>
 
@@ -441,19 +454,19 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
             <span>Bóveda</span>
           </button>
 
-          {/* 1. AgroAlerta Pocket Bot (WhatsApp) */}
+          {/* 1. xAgroAlerta (WhatsApp) */}
           <div className="p-2.5 rounded-xl bg-gradient-to-r from-emerald-950 to-[#071810] border border-emerald-500/50 space-y-1.5">
             <div className="flex items-center gap-2 text-white font-bold">
               <Smartphone className="w-4 h-4 text-emerald-400" />
-              <span>AgroAlerta (WhatsApp)</span>
+              <span>1. xAgroAlerta (WhatsApp 60s)</span>
             </div>
             <div className="flex items-center justify-between pt-1 border-t border-emerald-900/60 text-[10px] font-mono">
               <button onClick={() => handleNavClick('landing')} className="text-emerald-300 hover:text-white flex items-center gap-1">
-                <span>Ver en Home</span>
+                <span>Ver Catálogo</span>
                 <ArrowRight className="w-3 h-3" />
               </button>
               <a 
-                href="https://wa.me/56976696142?text=Hola%20AgroTech,%20quiero%20activar%20AgroAlerta%20para%20mi%20predio" 
+                href="https://wa.me/56976696142?text=Hola%20AgroTech,%20quiero%20activar%20xAgroAlerta%20para%20mi%20predio" 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="text-emerald-300 hover:text-white flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40"
@@ -468,7 +481,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
           <div className="p-2.5 rounded-xl bg-emerald-950/60 border border-emerald-500/40 space-y-2">
             <button onClick={() => handleNavClick('agritwin')} className="w-full flex items-center gap-2 text-left text-white font-bold">
               <Cpu className="w-4 h-4 text-amber-400" />
-              <span>X AgriTwin Maestro (Gemelo 3D & Virtual)</span>
+              <span>3. xGemeloDigital (xAgriTwin)</span>
             </button>
             <div className="flex items-center justify-between pt-1 border-t border-emerald-900/60 text-[10px] font-mono">
               <button onClick={() => handleNavClick('agritwin')} className="text-emerald-300 hover:text-white flex items-center gap-1">
@@ -487,22 +500,22 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
             </div>
           </div>
 
-          {/* 3. X Agua & Incendios */}
+          {/* 2. xVisorSatelital */}
           <button onClick={() => handleNavClick('satellites')} className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-white hover:bg-emerald-900">
             <FileText className="w-4 h-4 text-blue-400" />
-            <span>X Agua & Incendios (Satélites & WUI)</span>
+            <span>2. xVisorSatelital (4 Elementos • 8.2b)</span>
           </button>
 
-          {/* 4. X Kits IoT Hardware */}
+          {/* Fase 2: xKitsIoT */}
           <button onClick={() => handleNavClick('hardware')} className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-white hover:bg-emerald-900">
             <Activity className="w-4 h-4 text-amber-400" />
-            <span>X Kits IoT, Precisión & Teledetección</span>
+            <span>xKitsIoT (Fase 2: Precisión & Teledetección)</span>
           </button>
 
-          {/* 5. X Territorio & Living Lab (Parral) */}
+          {/* Fase 3: xTerritorio */}
           <button onClick={() => handleNavClick('rewild-hub')} className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-white hover:bg-emerald-900">
             <Trees className="w-4 h-4 text-emerald-400" />
-            <span>X Territorio & Living Lab (Parral)</span>
+            <span>xTerritorio & Living Lab (Parral)</span>
           </button>
 
           {/* 6. Tienda */}

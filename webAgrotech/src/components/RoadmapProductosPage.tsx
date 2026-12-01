@@ -17,69 +17,68 @@ export const RoadmapProductosPage: React.FC<RoadmapProductosPageProps> = ({ onNa
   const stackLevels = [
     {
       level: 1,
-      tag: 'NIVEL 01 • ACCESO INMEDIATO (60 SEGUNDOS)',
-      title: 'X AgroAlerta (WhatsApp & Móvil)',
+      tag: 'NIVEL 01 • ENTRADA SIN FRICCIÓN (60 SEGUNDOS)',
+      title: '1. xAgroAlerta (WhatsApp & Móvil)',
       cost: 'Gancho Gratuito + Add-ons Pagos 1-Clic',
       time: 'Activación en 60 segundos',
       hw: 'Cero Hardware ($0 Inventario)',
-      desc: 'El agricultor no necesita descargar apps pesadas ni aprender interfaces complejas. Con solo enviar las coordenadas GPS o dibujar su polígono por WhatsApp, el sistema monitorea su predio 24/7 y emite alertas preventivas antes de heladas críticas (-1.8 °C), vientos Puelche y estrés hídrico.',
+      desc: 'Entrada gratuita sin descargar apps pesadas. Dibujando el polígono en 60s recibe alertas tempranas (heladas, Puelche, estrés hídrico y pulverización) y desbloquea compras integradas adentro en 1 clic: Informe Predial Express (24h), Pasaporte Verde EUDR y Carpeta Técnica.',
       features: [
-        'Alertas de helada katabática (-1.8 °C) con 72h de anticipación',
-        'Monitoreo satelital Sentinel-2 de vigor vegetal (NDVI / NDRE)',
-        'Avisos de estrés hídrico y ventanas seguras de pulverización',
-        'Desbloqueo en 1 clic: Informe Predial Express (24h), Pasaporte Verde EUDR y Carpeta CNR'
+        'Alertas tempranas de heladas katabáticas, viento Puelche y ventana de pulverización',
+        'Monitoreo satelital Sentinel-2 de vigor vegetal y estrés hídrico',
+        'Monetización integrada en 1 clic: Informe Predial Express (24h)',
+        'Monetización integrada en 1 clic: Pasaporte Verde EUDR y Carpeta Técnica'
       ],
       icon: Smartphone,
       color: 'emerald'
     },
     {
       level: 2,
-      tag: 'NIVEL 02 • MICRO-SAAS VERTICALES DE RIESGO',
-      title: 'X Agua, X Incendios & X Visión',
-      cost: 'Suscripción Micro-SaaS ($25k - $45k CLP/mes)',
+      tag: 'NIVEL 02 • SIMULADOR TERRITORIAL + PUENTE ECOLÓGICO',
+      title: '2. xVisorSatelital & 5. xEcosystemMonitor',
+      cost: 'SaaS Territorial & Puente Ecológico ($39k - $45k CLP/mes)',
       time: 'Activación Inmediata en la Nube',
-      hw: '100% Software (Aprovecha cámaras/drones existentes)',
-      desc: 'Herramientas especializadas de operación y mitigación de riesgo. Balance hídrico FAO-56 para ahorro en tarifas eléctricas de riego, monitoreo piro-vórtice 30-30-30 con órdenes de humectación preventiva, y conexión de cámaras IP/4G o drones que el cliente ya posee.',
+      hw: '100% Software (Modo Avatar • 4 Elementos)',
+      desc: 'Inteligencia territorial multiamenaza separada del predio (Modo Avatar 8.2b: Agua, Fuego, Aire y Tierra con modelación de suelos MONICA + DestinE + subrogados), conectada al campo por xEcosystemMonitor (ex-Wetland Monitor) capa a capa en el continuo suelo–planta–agua–atmósfera.',
       features: [
-        'X Agua & Riego: balance hídrico diario FAO-56 y ahorro en franjas eléctricas valle (-32%)',
-        'X Incendios: simulación de frentes de fuego Rothermel, viento Puelche y cortafuegos preventivo',
-        'X Visión & Vuelo: analítica IA con cámaras IP/4G del fundo y ortomosaicos NDVI con drones propios',
-        'Integración por Webhook / API a sistemas de bombeo y PLCs existentes en el predio'
+        'Agua y Fuego: precipitaciones, caudales, inundación, peligro de incendios y Piro-Vórtice WUI',
+        'Aire y Tierra: Puelche, heladas katabáticas, tornados, deslizamientos y suelos MONICA + DestinE',
+        'xEcosystemMonitor: traduce la grilla satelital gruesa + subrogados en capas verticales de suelo',
+        'Describe interacciones biogeoquímicas, biofísicas y meteorológicas suelo–planta–agua–atmósfera'
       ],
       icon: Globe,
       color: 'blue'
     },
     {
       level: 3,
-      tag: 'NIVEL 03 • SUITE MAESTRO & DISEÑO REGENERATIVO',
-      title: 'X AgriTwin Maestro & X Keyline',
-      cost: 'SaaS Pro / Enterprise ($85k - $160k CLP/mes)',
+      tag: 'NIVEL 03 • GEMELO OPERATIVO, PERMACULTURA & VISIÓN',
+      title: '3. xGemeloDigital, 4. xKeyline & 6. xVisionyVuelo',
+      cost: 'SaaS Pro / Enterprise & Diseño Predial',
       time: 'Modelado en 48 horas',
-      hw: 'Sensores Virtuales (Richards-MONICA 1D sin sondas)',
-      desc: 'El ápice tecnológico del software agropecuario. Calicata virtual profunda Richards-MONICA 1D para monitorear humedad radicular sin enterrar sondas físicas, visualización 3D en Three.js con drenaje katabático brote a brote, simulador What-If y diseño regenerativo permacultural Keyline desde cero.',
+      hw: '100% Software (Conecta cámaras/drones existentes)',
+      desc: 'Gestión operativa viva del predio (xGemeloDigital / xAgriTwin) separada del modo satelital: animales (peso, vacunas, rotación), cultivos (tratamientos, recomendaciones), recursos y energía (paneles solares, interruptores, sensores, cámaras). Se complementa con xKeyline (permacultura desde cero) y xVisionyVuelo (cámaras IP/4G y drones propios).',
       features: [
-        'Sensores Virtuales: calicata 1D Richards-MONICA sin costo ni mantenimiento de sondas',
-        'Malla 3D AMR con simulación de drenaje de aire frío e inversión térmica brote a brote',
-        'Simulador de escenarios What-If: cambios de cultivo, dotación hídrica y frentes climáticos',
-        'X Keyline: diseño integral bajo Escala de Permanencia, cosecha de agua, CutSheetRX y pastoreo PRV'
+        'xGemeloDigital (xAgriTwin): gestión de animales, cultivos, energía solar, interruptores y flujos hídricos',
+        'xKeyline: Escala de Permanencia, cosecha de agua, curvas a desnivel, tranques, CutSheetRX y PRV',
+        'xVisionyVuelo: conecta cámaras IP/4G y drones existentes para monitoreo, seguridad e índices espectrales',
+        'Alimentado capa a capa desde xVisorSatelital a través del puente xEcosystemMonitor'
       ],
       icon: Cpu,
       color: 'teal'
     },
     {
       level: 4,
-      tag: 'NIVEL 04 • UPGRADE IOT & VALIDACIÓN DE CUENCA',
-      title: 'X Kits IoT, Precisión & Teledetección',
-      cost: 'Hardware Just-In-Time & Contratos Territoriales B2G',
-      time: 'Instalación 48h / Convenios de Cuenca',
-      hw: 'Sondas FDR 3-Estratos + LiFePO4 + Estaciones LoRaWAN',
-      desc: 'Capa física y territorial desplegada exclusivamente sobre clientes que ya operan y confían en el software. Incorpora herramientas avanzadas de agricultura de precisión (zonificación y sondas FDR multinivel) y teledetección agrícola in-situ (cámaras solares y correlación espectral), junto con alianzas validadas en el Living Lab ubicado donde Rudi (Parral).',
+      tag: 'NIVEL 04 • FASE 2 (IOT & PRECISIÓN) + FASE 3 (TERRITORIO)',
+      title: 'xKitsIoT & xTerritorio (Living Lab Parral)',
+      cost: 'Hardware Just-In-Time & Proyectos Territoriales B2G',
+      time: 'Solo sobre clientes Fase 1 / Alianzas B2G',
+      hw: 'LiFePO4 + Sondas FDR + LoRaWAN + Drones/Cámaras 4G',
+      desc: 'Fase 2 (xKitsIoT): upgrade físico solo para clientes que ya usan Fase 1, con agricultura de precisión (sondas FDR tri-estrato, actuadores LoRaWAN) y teledetección agrícola en terreno (drones multiespectrales y cámaras 4G solares) conectados al Gemelo Digital. Fase 3 (xTerritorio): resiliencia de cuencas B2G y Living Lab ubicado donde Rudi (Parral).',
       features: [
-        'Agricultura de precisión: dosificación milimétrica de agua con sondas FDR tri-estrato (0-20, 20-60, 60-100 cm)',
-        'Teledetección agrícola: correlación in-situ entre firmas de satélite/dron y sensores de terreno',
-        'Actuadores físicos para activación remota de bombas, aspersores y electroválvulas vía LoRaWAN',
-        'Energía solar autónoma con baterías LiFePO4 de 15 días de autonomía sin sol directo',
-        'Validación agronómica en el Living Lab ubicado donde Rudi (Parral) y proyectos de cuenca B2G'
+        'xKitsIoT — Agricultura de precisión: sondas FDR tri-estrato y controladores físicos LoRaWAN de bombas y aspersores',
+        'xKitsIoT — Teledetección agrícola: despliegue de drones multiespectrales y cámaras 4G solares conectados al Gemelo',
+        'Estaciones solares autónomas LiFePO4 (fabricación Just-In-Time, $0 stock ocioso)',
+        'xTerritorio: resiliencia de cuencas (municipios, APRs, Juntas de Vigilancia) y Living Lab ubicado donde Rudi (Parral)'
       ],
       icon: Activity,
       color: 'amber'
@@ -405,60 +404,60 @@ export const RoadmapProductosPage: React.FC<RoadmapProductosPageProps> = ({ onNa
                       Fase 1: Ecosistema 100% Software & Micro-SaaS ($0 Inventario)
                     </h3>
                   </div>
-                  <span className="text-xs font-mono text-emerald-400 font-bold">6 Productos Operativos</span>
+                  <span className="text-xs font-mono text-emerald-400 font-bold">6 Productos • Prefijo Provisional "x"</span>
                 </div>
 
                 <p className="text-sm text-slate-300 font-serif leading-relaxed">
-                  Cero inventario propio ni compras forzadas a puerta fría. El agricultor entra gratis por WhatsApp en 60s con <strong>X AgroAlerta</strong>, desbloquea compras integradas en 1 clic (Informe Express, Pasaporte EUDR, Carpeta CNR), escala a micro-SaaS de riesgo y gestión predial avanzada con Sensores Virtuales (Richards-MONICA 1D), y diseña su campo desde cero con Keyline.
+                  Separamos explícitamente dos mundos que antes llamábamos <em>AgriTwin</em>: el <strong>simulador satelital territorial</strong> (<strong>2. xVisorSatelital</strong>) y el <strong>gemelo operativo vivo del predio</strong> (<strong>3. xGemeloDigital</strong> / <em>xAgriTwin</em>), unidos por el puente ecológico <strong>5. xEcosystemMonitor</strong>. Todo con $0 inventario propio y nomenclatura provisional <code>xNombre</code>.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2 font-sans text-xs">
                   <div className="p-3.5 rounded-xl bg-black/40 border border-emerald-500/30 space-y-1">
                     <div className="flex items-center gap-1.5 font-bold text-white">
                       <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-[10px] font-mono">1</span>
-                      <span>X AgroAlerta</span>
+                      <span>1. xAgroAlerta</span>
                     </div>
-                    <span className="text-slate-400 text-[11px] block">Gancho gratuito WhatsApp (60s) + add-ons pagos en 1 clic (Informe Express, EUDR, CNR).</span>
+                    <span className="text-slate-400 text-[11px] block">Gancho gratuito WhatsApp/móvil (60s) + add-ons en 1 clic: Informe Predial Express (24h), Pasaporte Verde EUDR y Carpeta Técnica.</span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-black/40 border border-emerald-500/30 space-y-1">
+                  <div className="p-3.5 rounded-xl bg-black/40 border border-blue-500/40 space-y-1">
                     <div className="flex items-center gap-1.5 font-bold text-white">
                       <span className="w-5 h-5 rounded-full bg-blue-500/20 text-blue-300 flex items-center justify-center text-[10px] font-mono">2</span>
-                      <span>X Agua & Riego</span>
+                      <span>2. xVisorSatelital (4 Elementos)</span>
                     </div>
-                    <span className="text-slate-400 text-[11px] block">Balance FAO-56 diario, reservas de tranque y ahorro de energía en tarifa eléctrica nocturna valle.</span>
+                    <span className="text-slate-400 text-[11px] block">Modo Avatar 8.2b separado del predio: Agua, Fuego (WUI), Aire (Puelche/heladas/tornados) y Tierra (suelos MONICA + DestinE).</span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-black/40 border border-emerald-500/30 space-y-1">
+                  <div className="p-3.5 rounded-xl bg-black/40 border border-emerald-500/40 space-y-1">
                     <div className="flex items-center gap-1.5 font-bold text-white">
-                      <span className="w-5 h-5 rounded-full bg-amber-500/20 text-amber-300 flex items-center justify-center text-[10px] font-mono">3</span>
-                      <span>X Incendios</span>
+                      <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-[10px] font-mono">3</span>
+                      <span>3. xGemeloDigital (xAgriTwin)</span>
                     </div>
-                    <span className="text-slate-400 text-[11px] block">Monitoreo WUI, viento Puelche 30-30-30, simulación Rothermel y humectación preventiva por API.</span>
+                    <span className="text-slate-400 text-[11px] block">Gestión operativa viva del predio: animales (peso, vacunas, rotación), cultivos (tratamientos) y recursos/energía (paneles, sensores, cámaras).</span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-black/40 border border-emerald-500/30 space-y-1">
+                  <div className="p-3.5 rounded-xl bg-black/40 border border-lime-500/30 space-y-1">
                     <div className="flex items-center gap-1.5 font-bold text-white">
-                      <span className="w-5 h-5 rounded-full bg-purple-500/20 text-purple-300 flex items-center justify-center text-[10px] font-mono">4</span>
-                      <span>X Visión & Vuelo</span>
+                      <span className="w-5 h-5 rounded-full bg-lime-500/20 text-lime-300 flex items-center justify-center text-[10px] font-mono">4</span>
+                      <span>4. xKeyline (Adaptación 3 + 4)</span>
                     </div>
-                    <span className="text-slate-400 text-[11px] block">Conecta cámaras IP/4G y drones existentes del productor para vigilancia IA y ortomosaicos NDVI.</span>
+                    <span className="text-slate-400 text-[11px] block">Permacultura y diseño desde cero: Escala de Permanencia, cosecha de agua, curvas a desnivel, tranques, CutSheetRX, cercos y PRV.</span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-black/40 border border-emerald-500/30 space-y-1">
+                  <div className="p-3.5 rounded-xl bg-black/40 border border-teal-500/40 space-y-1">
                     <div className="flex items-center gap-1.5 font-bold text-white">
-                      <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-[10px] font-mono">5</span>
-                      <span>X AgriTwin Maestro</span>
+                      <span className="w-5 h-5 rounded-full bg-teal-500/20 text-teal-300 flex items-center justify-center text-[10px] font-mono">5</span>
+                      <span>5. xEcosystemMonitor (Puente)</span>
                     </div>
-                    <span className="text-slate-400 text-[11px] block">Administración predial con Sensores Virtuales (Richards-MONICA 1D sin sondas), 3D AMR y What-If.</span>
+                    <span className="text-slate-400 text-[11px] block">Ex-Wetland Monitor: puente entre xVisorSatelital y xGemeloDigital con MONICA/DestinE por capas suelo–planta–agua–atmósfera.</span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-black/40 border border-emerald-500/30 space-y-1">
+                  <div className="p-3.5 rounded-xl bg-black/40 border border-purple-500/30 space-y-1">
                     <div className="flex items-center gap-1.5 font-bold text-white">
-                      <span className="w-5 h-5 rounded-full bg-teal-500/20 text-teal-300 flex items-center justify-center text-[10px] font-mono">6</span>
-                      <span>X Keyline</span>
+                      <span className="w-5 h-5 rounded-full bg-purple-500/20 text-purple-300 flex items-center justify-center text-[10px] font-mono">6</span>
+                      <span>6. xVisionyVuelo</span>
                     </div>
-                    <span className="text-slate-400 text-[11px] block">Diseño regenerativo desde cero bajo Escala de Permanencia, líneas clave, tranques y CutSheetRX.</span>
+                    <span className="text-slate-400 text-[11px] block">Software que conecta cámaras IP/4G y drones que el cliente ya posea para cultivos, seguridad e índices, integrado al Gemelo Digital.</span>
                   </div>
                 </div>
               </div>
@@ -471,28 +470,28 @@ export const RoadmapProductosPage: React.FC<RoadmapProductosPageProps> = ({ onNa
                       UPGRADE BAJO DEMANDA • FASE 2
                     </span>
                     <h3 className="text-xl sm:text-2xl font-bold text-white">
-                      Fase 2: X Kits IoT, Agricultura de Precisión & Teledetección Agrícola
+                      Fase 2: xKitsIoT — Agricultura de Precisión & Teledetección Agrícola
                     </h3>
                   </div>
                   <span className="text-xs font-mono text-amber-400 font-bold">Solo Clientes Validados de Fase 1</span>
                 </div>
 
                 <p className="text-sm text-slate-300 font-serif leading-relaxed">
-                  Para predios que ya operan y confían en nuestro software. Se despliega telemetría física in-situ de alta precisión y herramientas de <strong>agricultura de precisión</strong> y <strong>teledetección agrícola</strong> mediante fabricación Just-In-Time: sondas capacitivas FDR tri-estrato, controladores de bombas y aspersores LoRaWAN, cámaras solares 4G y estaciones solares LiFePO4 de 15 días de autonomía.
+                  Upgrade físico ofrecido únicamente a clientes que ya usan Fase 1: estaciones solares LiFePO4, sondas FDR tri-estrato, controladores físicos de bombas y aspersores LoRaWAN para <strong>agricultura de precisión</strong>, y despliegue de drones multiespectrales y cámaras 4G solares en terreno (<strong>teledetección agrícola</strong>) conectados a <strong>xGemeloDigital</strong>.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 font-sans text-xs">
                   <div className="p-3 rounded-xl bg-black/30 border border-amber-500/20 space-y-1">
                     <span className="font-bold text-white block">Agricultura de Precisión & FDR</span>
-                    <span className="text-slate-400 text-[11px]">Medición radicular en 3 profundidades (0-20, 20-60, 60-100 cm) y zonificación.</span>
+                    <span className="text-slate-400 text-[11px]">Sondas FDR tri-estrato (0-20, 20-60, 60-100 cm) y actuadores LoRaWAN.</span>
                   </div>
                   <div className="p-3 rounded-xl bg-black/30 border border-amber-500/20 space-y-1">
-                    <span className="font-bold text-white block">Teledetección Agrícola In-Situ</span>
-                    <span className="text-slate-400 text-[11px]">Cámaras solares 4G y correlación espectral de canopia con satélite/dron.</span>
+                    <span className="font-bold text-white block">Teledetección Agrícola en Terreno</span>
+                    <span className="text-slate-400 text-[11px]">Drones multiespectrales y cámaras 4G solares conectados a xGemeloDigital.</span>
                   </div>
                   <div className="p-3 rounded-xl bg-black/30 border border-amber-500/20 space-y-1">
-                    <span className="font-bold text-white block">Controladores LoRaWAN & Solar</span>
-                    <span className="text-slate-400 text-[11px]">Encendido remoto de electroválvulas y bombas con energía LiFePO4.</span>
+                    <span className="font-bold text-white block">Estaciones Solares LiFePO4</span>
+                    <span className="text-slate-400 text-[11px]">Autonomía energética off-grid con fabricación Just-In-Time ($0 stock).</span>
                   </div>
                 </div>
               </div>
@@ -505,28 +504,28 @@ export const RoadmapProductosPage: React.FC<RoadmapProductosPageProps> = ({ onNa
                       SERVICIOS TERRITORIALES • FASE 3
                     </span>
                     <h3 className="text-xl sm:text-2xl font-bold text-white">
-                      Fase 3: X Territorio, Cuencas & Living Lab
+                      Fase 3: xTerritorio — Cuencas B2G & Living Lab (Parral)
                     </h3>
                   </div>
-                  <span className="text-xs font-mono text-teal-400 font-bold">B2G & Validación Empírica</span>
+                  <span className="text-xs font-mono text-teal-400 font-bold">B2G & Impacto Territorial</span>
                 </div>
 
                 <p className="text-sm text-slate-300 font-serif leading-relaxed">
-                  Proyectos de resiliencia hídrica de cuencas para municipios, Juntas de Vigilancia (JVRL), comités de agua potable rural (APRs) e INDAP. Centro de investigación agronómica y demostración empírica en el <strong>Living Lab ubicado donde Rudi (Parral)</strong>, con validación de biopreparados, salud microbiológica de suelo y transferencia comunitaria.
+                  Proyectos de resiliencia de cuencas para municipios, Comités de Agua Potable Rural (APRs) y Juntas de Vigilancia, validación experimental en el <strong>Living Lab ubicado donde Rudi (Parral)</strong>, transición agroecológica y transferencia técnica.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 font-sans text-xs">
                   <div className="p-3 rounded-xl bg-black/30 border border-teal-500/20 space-y-1">
-                    <span className="font-bold text-white block">Living Lab en Parral (donde Rudi)</span>
-                    <span className="text-slate-400 text-[11px]">Validación empírica en campo de biopreparados, suelo y microclima.</span>
-                  </div>
-                  <div className="p-3 rounded-xl bg-black/30 border border-teal-500/20 space-y-1">
                     <span className="font-bold text-white block">Resiliencia de Cuencas B2G</span>
-                    <span className="text-slate-400 text-[11px]">Monitoreo hidrológico para Juntas de Vigilancia de Ríos y Comités APR.</span>
+                    <span className="text-slate-400 text-[11px]">Proyectos para municipios, APRs y Juntas de Vigilancia de Ríos.</span>
                   </div>
                   <div className="p-3 rounded-xl bg-black/30 border border-teal-500/20 space-y-1">
-                    <span className="font-bold text-white block">Transferencia Técnica</span>
-                    <span className="text-slate-400 text-[11px]">Capacitación agroecológica comunitaria y fondos CNR Ley 18.450 / GORE.</span>
+                    <span className="font-bold text-white block">Living Lab en Parral (donde Rudi)</span>
+                    <span className="text-slate-400 text-[11px]">Validación experimental en campo de suelos, microclima y agroecología.</span>
+                  </div>
+                  <div className="p-3 rounded-xl bg-black/30 border border-teal-500/20 space-y-1">
+                    <span className="font-bold text-white block">Transición & Transferencia Técnica</span>
+                    <span className="text-slate-400 text-[11px]">Acompañamiento agroecológico y transferencia técnica territorial.</span>
                   </div>
                 </div>
               </div>

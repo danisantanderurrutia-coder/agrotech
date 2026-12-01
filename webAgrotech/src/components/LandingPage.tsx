@@ -35,78 +35,106 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenPitchDeck, onNav
       <section className="max-w-7xl mx-auto px-4 lg:px-8 space-y-8">
         <div className="space-y-3 text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-sans font-bold">
-            <span>Roadmap de Despliegue Secuencial · Software First</span>
+            <span>Arquitectura Oficial en 3 Fases · Separación de Mundos (xNombre)</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B2519]">
-            Soluciones Estrella <span className="text-emerald-700">Agro-Precisión Maule</span>
+            Dos Mundos Separados, <span className="text-emerald-700">Un Puente Ecológico</span>
           </h2>
           <p className="text-slate-600 text-base font-serif">
-            Habilitamos el software de uno en uno: desde alertas de bolsillo en WhatsApp hasta el gemelo digital de cuenca. El hardware y el ecosistema físico se conectan como upgrade progresivo.
+            Separamos el simulador satelital territorial (<strong>xVisorSatelital</strong>) del gemelo operativo vivo del predio (<strong>xGemeloDigital</strong> / <em>xAgriTwin</em>), unidos por <strong>xEcosystemMonitor</strong>. Todo parte gratis en WhatsApp con <strong>xAgroAlerta</strong>.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-2 pt-2 text-[11px] font-mono text-slate-600">
-            <span className="px-2.5 py-1 rounded bg-blue-100 text-blue-800 font-bold">FASE 1: SOFTWARE & DATA FLYWHEEL (HOY)</span>
+            <span className="px-2.5 py-1 rounded bg-blue-100 text-blue-800 font-bold">FASE 1: 100% SOFTWARE ($0 INVENTARIO)</span>
             <span>→</span>
-            <span className="px-2.5 py-1 rounded bg-amber-100 text-amber-800 font-bold">FASE 2: HARDWARE IOT CONECTADO</span>
+            <span className="px-2.5 py-1 rounded bg-amber-100 text-amber-800 font-bold">FASE 2: xKitsIoT, PRECISIÓN & TELEDETECCIÓN</span>
             <span>→</span>
-            <span className="px-2.5 py-1 rounded bg-purple-100 text-purple-800 font-bold">FASE 3: ECOSISTEMA & LIVING LAB</span>
+            <span className="px-2.5 py-1 rounded bg-purple-100 text-purple-800 font-bold">FASE 3: xTerritorio & LIVING LAB PARRAL</span>
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           
-          {/* Card 1: AgroAlerta Pocket (Hero Micro-SaaS) */}
+          {/* Card 1: 1. xAgroAlerta */}
           <div className="glass-panel p-6 rounded-2xl border-2 border-emerald-500 hover:border-emerald-400 transition-all space-y-4 flex flex-col justify-between group shadow-lg bg-gradient-to-b from-emerald-50/40 via-white to-amber-50/20 relative overflow-hidden">
             <div className="absolute top-0 right-0 bg-gradient-to-r from-emerald-600 to-amber-500 text-white text-[9px] font-mono font-bold px-3 py-1 rounded-bl-xl uppercase tracking-wider">
-              MICRO-SAAS ESTRELLA · WHATSAPP 60S
+              GANCHO GRATUITO · WHATSAPP 60S
             </div>
 
             <div className="space-y-3 pt-2">
               <div className="flex items-center justify-between font-mono text-xs">
                 <span className="px-2.5 py-1 rounded bg-emerald-100 text-emerald-900 font-bold border border-emerald-300">
-                  DE BOLSILLO · CERO FRICCIÓN
+                  FASE 1 • ENTRADA 60S
                 </span>
-                <span className="text-emerald-700 font-bold">Gratis / $9.900 mes</span>
+                <span className="text-emerald-700 font-bold">Gratis + Add-ons 1-clic</span>
               </div>
 
               <h3 className="text-xl font-extrabold text-slate-900 group-hover:text-emerald-800 transition-colors">
-                AgroAlerta: Telemetría de Bolsillo
+                1. xAgroAlerta
               </h3>
 
               <p className="text-xs text-slate-600 font-serif leading-relaxed">
-                Alertas satelitales en 60 segundos directo a tu WhatsApp: heladas katabáticas (ColdFlow), piro-riesgo extremo de incendios (FWI), estrés hídrico radicular y ventanas de viento. Sin apps pesadas ni configuraciones.
+                Alertas tempranas en 60s por WhatsApp (heladas, Puelche, estrés hídrico y pulverización). Adentro desbloquea en 1 clic: <strong>Informe Predial Express (24h)</strong>, <strong>Pasaporte Verde EUDR</strong> y <strong>Carpeta Técnica</strong>.
               </p>
             </div>
 
             <div className="space-y-2 pt-2">
               <a
-                href="https://wa.me/56976696142?text=Hola%20AgroTech,%20quiero%20activar%20AgroAlerta%20para%20mi%20predio"
+                href="https://wa.me/56976696142?text=Hola%20AgroTech,%20quiero%20activar%20xAgroAlerta%20para%20mi%20predio"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-mono text-xs font-bold transition-colors flex items-center justify-center gap-1.5 shadow-md"
               >
-                <span>Activar Alertas por WhatsApp</span>
+                <span>Activar xAgroAlerta por WhatsApp</span>
                 <ArrowRight className="w-3.5 h-3.5 text-amber-300" />
               </a>
             </div>
           </div>
 
-          {/* Card 2: AgriTwin 3D Maestro */}
-          <div className="glass-panel p-6 rounded-2xl border border-slate-200 hover:border-emerald-500/50 transition-all space-y-4 flex flex-col justify-between group shadow-sm bg-white">
+          {/* Card 2: 2. xVisorSatelital (4 Elementos) */}
+          <div className="glass-panel p-6 rounded-2xl border border-slate-200 hover:border-blue-500/50 transition-all space-y-4 flex flex-col justify-between group shadow-sm bg-white">
             <div className="space-y-3">
               <div className="flex items-center justify-between font-mono text-xs">
                 <span className="px-2.5 py-1 rounded bg-blue-100 text-blue-900 font-bold border border-blue-300">
-                  EL TWIN MAESTRO
+                  MODO AVATAR • 4 ELEMENTOS
                 </span>
-                <span className="text-blue-800 font-bold">SaaS Cuencas & B2B</span>
+                <span className="text-blue-800 font-bold">Migración 8.2b</span>
               </div>
 
               <h3 className="text-xl font-bold text-slate-900 group-hover:text-blue-700 transition-colors">
-                AgriTwin 3D: Núcleo Biofísico
+                2. xVisorSatelital
               </h3>
 
               <p className="text-xs text-slate-600 font-serif leading-relaxed">
-                El Plan Maestro territorial que procesa topografía 3D WebGL, balance hídrico de cuenca completa y provee las APIs para el Feature Stacking de todos los módulos hijos.
+                Simulador satelital territorial multiamenaza separado del predio: <strong>Agua</strong> (caudales/inundación), <strong>Fuego</strong> (Piro-Vórtice WUI), <strong>Aire</strong> (Puelche/heladas/tornados) y <strong>Tierra</strong> (deslizamientos y suelos MONICA + DestinE).
+              </p>
+            </div>
+
+            <button
+              onClick={() => onNavigate('satellites')}
+              className="w-full py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-cyan-300 font-mono text-xs font-bold hover:bg-slate-800 transition-colors flex items-center justify-center gap-1.5"
+            >
+              <span>Explorar xVisorSatelital (4 Elementos)</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          {/* Card 3: 3. xGemeloDigital (xAgriTwin) */}
+          <div className="glass-panel p-6 rounded-2xl border border-slate-200 hover:border-emerald-600/50 transition-all space-y-4 flex flex-col justify-between group shadow-sm bg-white">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between font-mono text-xs">
+                <span className="px-2.5 py-1 rounded bg-emerald-950 text-emerald-300 font-bold">
+                  OPERACIÓN VIVA DEL PREDIO
+                </span>
+                <span className="text-emerald-800 font-bold">xAgriTwin + Puente</span>
+              </div>
+
+              <h3 className="text-xl font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
+                3. xGemeloDigital (xAgriTwin)
+              </h3>
+
+              <p className="text-xs text-slate-600 font-serif leading-relaxed">
+                Gestión operativa viva puertas adentro: <strong>animales</strong> (peso, vacunas, rotación), <strong>cultivos</strong> (tratamientos) y <strong>recursos/energía</strong> (paneles solares, interruptores, sensores, cámaras), unido al satélite vía <strong>xEcosystemMonitor</strong>.
               </p>
             </div>
 
@@ -114,35 +142,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenPitchDeck, onNav
               onClick={() => onNavigate('agritwin')}
               className="w-full py-2.5 rounded-xl bg-[#0B2519] border border-emerald-500/50 text-amber-300 font-mono text-xs font-bold hover:bg-[#123827] transition-colors flex items-center justify-center gap-1.5"
             >
-              <span>Explorar Gemelo 3D en Vivo</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-
-          {/* Card 3: Pasaporte Verde UE & Informes Terran */}
-          <div className="glass-panel p-6 rounded-2xl border border-slate-200 hover:border-emerald-600/50 transition-all space-y-4 flex flex-col justify-between group shadow-sm bg-white">
-            <div className="space-y-3">
-              <div className="flex items-center justify-between font-mono text-xs">
-                <span className="px-2.5 py-1 rounded bg-emerald-950 text-emerald-300 font-bold">
-                  EXPORTACIÓN & ESG
-                </span>
-                <span className="text-emerald-800 font-bold">Desde $85k / €650</span>
-              </div>
-
-              <h3 className="text-xl font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
-                Informes Terran & Pasaporte Verde
-              </h3>
-
-              <p className="text-xs text-slate-600 font-serif leading-relaxed">
-                Monetización inmediata en 24h: diagnóstico geofísico pre-compra de parcelas (agua y heladas) + auditoría satelital libre de deforestación EUDR con QR para aduanas europeas.
-              </p>
-            </div>
-
-            <button
-              onClick={() => onNavigate('satellites')}
-              className="w-full py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-emerald-300 font-mono text-xs font-bold hover:bg-slate-800 transition-colors flex items-center justify-center gap-1.5"
-            >
-              <span>Pedir Informe / Certificar</span>
+              <span>Explorar xGemeloDigital 3D</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>

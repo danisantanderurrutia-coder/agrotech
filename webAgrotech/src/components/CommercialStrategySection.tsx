@@ -154,17 +154,17 @@ export const CommercialStrategySection: React.FC<CommercialStrategySectionProps>
         </div>
       </div>
 
-      {/* Convención de Nombres Provisional ("X") */}
+      {/* Convención de Nombres Provisional ("xNombre") + Separación de Mundos */}
       <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-3">
         <div className="w-6 h-6 rounded-lg bg-amber-400 text-slate-950 font-black flex items-center justify-center shrink-0 font-mono text-xs">
-          X
+          x
         </div>
-        <div className="space-y-0.5">
+        <div className="space-y-1">
           <h4 className="text-xs font-bold text-amber-950 uppercase tracking-wide font-sans">
-            Convención de Nombres Provisional • Marcador "X"
+            Nomenclatura Provisional ("xNombre") & Separación de Dos Mundos
           </h4>
           <p className="text-xs text-amber-900/90 font-serif leading-relaxed">
-            Mientras consolidamos el <em>Naming</em> oficial de la marca madre, todos los productos y módulos de nuestro catálogo utilizan provisionalmente el prefijo <strong>"X"</strong> (p. ej. <em>X AgroAlerta</em>, <em>X AgriTwin Maestro</em>, <em>X Keyline</em>).
+            Mientras definimos el <em>Naming</em> definitivo de la empresa y cada línea, todos los productos llevan el prefijo <strong>"x"</strong> pegado adelante (<code>xAgroAlerta</code>, <code>xVisorSatelital</code>, <code>xGemeloDigital</code>, etc.). Además, antes llamábamos <em>AgriTwin</em> a todo; ahora separamos explícitamente el <strong>simulador satelital territorial</strong> (<code>xVisorSatelital</code>) del <strong>gemelo operativo vivo del predio</strong> (<code>xGemeloDigital</code> / <em>xAgriTwin</em>), unidos por el puente ecológico <strong><code>xEcosystemMonitor</code></strong>.
           </p>
         </div>
       </div>
@@ -175,7 +175,7 @@ export const CommercialStrategySection: React.FC<CommercialStrategySectionProps>
           <div className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-amber-400" />
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-300">
-              Estrategia Product-Led Growth (PLG) • Adopción sin Fricción
+              Estrategia Product-Led Growth (PLG) • Dos Mundos + Puente Ecológico
             </span>
           </div>
           <span className="text-[11px] font-mono text-amber-300 bg-amber-400/20 px-2.5 py-0.5 rounded-full border border-amber-400/30 font-bold">
@@ -184,7 +184,7 @@ export const CommercialStrategySection: React.FC<CommercialStrategySectionProps>
         </div>
 
         <p className="text-xs sm:text-sm text-emerald-100/90 font-serif leading-relaxed">
-          Nuestra arquitectura comercial rompe la barrera tradicional de ventas agrícolas. No forzamos al productor a comprar fierros costosos a puerta fría:
+          Nuestra arquitectura comercial rompe la barrera tradicional de ventas agrícolas. No forzamos al productor a comprar hardware a puerta fría ni mezclamos la escala satelital con la operación diaria del campo:
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs pt-1">
@@ -194,7 +194,7 @@ export const CommercialStrategySection: React.FC<CommercialStrategySectionProps>
               <span>Entrada Gratis (60s)</span>
             </div>
             <p className="text-[11px] text-slate-300 font-serif">
-              El agricultor entra gratis por WhatsApp o móvil con <strong>X AgroAlerta</strong>: dibuja su polígono y recibe alertas tempranas de helada y Puelche en 60 segundos.
+              El agricultor entra gratis por WhatsApp o móvil con <strong>1. xAgroAlerta</strong>: alertas de heladas, Puelche, estrés hídrico y pulverización.
             </p>
           </div>
 
@@ -204,17 +204,17 @@ export const CommercialStrategySection: React.FC<CommercialStrategySectionProps>
               <span>Add-ons en 1 Clic</span>
             </div>
             <p className="text-[11px] text-slate-300 font-serif">
-              Dentro del chat desbloquea documentos pagos sin fricción: <strong>Informe Predial Express 24h</strong>, <strong>Pasaporte Verde EUDR</strong> y <strong>Carpeta Técnica CNR (Ley 18.450)</strong>.
+              Adentro desbloquea compras integradas sin fricción: <strong>Informe Predial Express (24h)</strong>, <strong>Pasaporte Verde EUDR</strong> y <strong>Carpeta Técnica</strong>.
             </p>
           </div>
 
           <div className="p-3.5 rounded-xl bg-black/40 border border-emerald-500/30 space-y-1.5">
             <div className="flex items-center gap-1.5 text-teal-300 font-bold font-mono">
               <span className="w-5 h-5 rounded-full bg-teal-400/20 text-teal-300 flex items-center justify-center text-[11px]">3</span>
-              <span>Micro-SaaS & Maestro</span>
+              <span>Dos Mundos + Puente</span>
             </div>
             <p className="text-[11px] text-slate-300 font-serif">
-              Escala a verticales de riesgo (<strong>X Agua & Riego</strong>, <strong>X Incendios</strong>, <strong>X Visión & Vuelo</strong>), <strong>X AgriTwin Maestro</strong> con Sensores Virtuales, y permacultura con <strong>X Keyline</strong>.
+              Escala a <strong>2. xVisorSatelital</strong> (4 Elementos), <strong>3. xGemeloDigital</strong> (<em>xAgriTwin</em>), <strong>4. xKeyline</strong>, el puente <strong>5. xEcosystemMonitor</strong> y <strong>6. xVisionyVuelo</strong>.
             </p>
           </div>
 
@@ -224,7 +224,7 @@ export const CommercialStrategySection: React.FC<CommercialStrategySectionProps>
               <span>Fases 2 & 3 (IoT & Cuencas)</span>
             </div>
             <p className="text-[11px] text-slate-300 font-serif">
-              Solo cuando ya confía en el software se ofrece en <strong>Fase 2</strong> el upgrade físico IoT con <strong>agricultura de precisión</strong> (sondas FDR tri-estrato, actuadores) y <strong>teledetección agrícola</strong> (cámaras solares 4G, calibración in-situ), y en <strong>Fase 3</strong> servicios territoriales en el <strong>Living Lab (Parral)</strong>.
+              En <strong>Fase 2</strong> (solo clientes Fase 1): <strong>xKitsIoT</strong> (agricultura de precisión y teledetección agrícola). En <strong>Fase 3</strong>: <strong>xTerritorio</strong> y el <strong>Living Lab (Parral)</strong>.
             </p>
           </div>
         </div>
@@ -530,7 +530,7 @@ export const CommercialStrategySection: React.FC<CommercialStrategySectionProps>
                 </span>
                 <h3 className="text-2xl font-black text-[#0B2519] mt-2 flex items-center gap-2">
                   <Sparkles className="w-5 h-5 text-emerald-700" />
-                  <span>Suite de Software, Alertas & Administración Predial</span>
+                  <span>6 Líneas de Software: Satelital, Gemelo Operativo & Puente Ecológico</span>
                 </h3>
               </div>
               <span className="text-xs font-mono font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-xl border border-emerald-200">
@@ -538,17 +538,17 @@ export const CommercialStrategySection: React.FC<CommercialStrategySectionProps>
               </span>
             </div>
 
-            {/* 1. X AgroAlerta & Add-ons Pagos */}
+            {/* 1. xAgroAlerta & Add-ons Pagos */}
             <div className="rounded-3xl bg-gradient-to-br from-emerald-950 via-[#0B2519] to-teal-950 text-white p-6 sm:p-8 space-y-6 shadow-xl border border-emerald-500/40">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-emerald-800/60 pb-4">
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="w-6 h-6 rounded-lg bg-emerald-500 text-slate-950 font-black text-xs flex items-center justify-center font-mono">1</span>
-                    <h4 className="text-xl sm:text-2xl font-black text-white">X AgroAlerta</h4>
+                    <h4 className="text-xl sm:text-2xl font-black text-white">1. xAgroAlerta</h4>
                     <span className="text-[10px] bg-amber-400 text-slate-950 px-2 py-0.5 rounded font-black font-mono">GANCHO GRATUITO (60s)</span>
                   </div>
                   <p className="text-xs text-emerald-200/80 font-serif mt-1">
-                    Alertas predictivas vía WhatsApp/móvil: heladas katabáticas (-1.8 °C), viento Puelche, estrés hídrico y ventana de pulverización. Cero fricción, enrolamiento en 60s dibujando el polígono.
+                    Entrada sin fricción en 60 segundos por WhatsApp/móvil con alertas tempranas: heladas, viento Puelche, estrés hídrico y ventana de pulverización.
                   </p>
                 </div>
                 <div className="text-right">
@@ -557,10 +557,10 @@ export const CommercialStrategySection: React.FC<CommercialStrategySectionProps>
                 </div>
               </div>
 
-              {/* Add-ons 1-Clic dentro de X AgroAlerta */}
+              {/* Add-ons 1-Clic dentro de xAgroAlerta */}
               <div className="space-y-3">
                 <span className="text-xs font-mono uppercase tracking-wider text-amber-300 font-bold block">
-                  Compras Integradas en 1 Clic ($0 Inventario • Entrega Automatizada):
+                  Monetización Integrada Adentro (1 Clic • $0 Inventario):
                 </span>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -571,7 +571,7 @@ export const CommercialStrategySection: React.FC<CommercialStrategySectionProps>
                         <span className="text-xs font-mono text-amber-300 font-bold">$133.000 CLP</span>
                       </div>
                       <p className="text-[11px] text-slate-300 font-serif mt-1">
-                        Diagnóstico satelital completo en 24 horas: aptitud de suelo, historial de heladas de 5 años, estrés hídrico y balance de cuenca.
+                        Diagnóstico satelital completo en 24 horas: aptitud de suelo, historial de heladas, estrés hídrico y balance de cuenca.
                       </p>
                     </div>
                     <span className="text-[10px] font-mono text-emerald-400 font-bold pt-2 border-t border-emerald-900/60 block">85% Margen SpA</span>
@@ -593,11 +593,11 @@ export const CommercialStrategySection: React.FC<CommercialStrategySectionProps>
                   <div className="p-4 rounded-2xl bg-black/40 border border-emerald-500/30 space-y-2 flex flex-col justify-between">
                     <div>
                       <div className="flex justify-between items-start">
-                        <span className="text-xs font-bold text-emerald-300 font-mono">Carpeta Técnica CNR (Ley 18.450)</span>
+                        <span className="text-xs font-bold text-emerald-300 font-mono">Carpeta Técnica</span>
                         <span className="text-xs font-mono text-amber-300 font-bold">$350.000 CLP</span>
                       </div>
                       <p className="text-[11px] text-slate-300 font-serif mt-1">
-                        Expediente técnico hidrológico y topográfico para postulación a bonificación estatal de riego y tranques de la Comisión Nacional de Riego.
+                        Expediente técnico geoespacial, topográfico e hidrológico predial estructurado para proyectos, banca, seguros y postulaciones.
                       </p>
                     </div>
                     <span className="text-[10px] font-mono text-emerald-400 font-bold pt-2 border-t border-emerald-900/60 block">80% Margen SpA</span>
@@ -606,148 +606,80 @@ export const CommercialStrategySection: React.FC<CommercialStrategySectionProps>
               </div>
             </div>
 
-            {/* Grid 2 a 6: Micro-SaaS Especializados & Maestro */}
+            {/* Grid 2 a 6: Orden Oficial de Software Fase 1 */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-2">
               
-              {/* 2. X Agua & Riego */}
-              <div className="rounded-2xl border border-slate-200 p-6 space-y-4 hover:border-emerald-500 transition-all flex flex-col justify-between bg-white shadow-sm">
+              {/* 2. xVisorSatelital (Modo Avatar • 4 Elementos) */}
+              <div className="rounded-2xl border-2 border-blue-500/60 p-6 space-y-4 hover:border-blue-600 transition-all flex flex-col justify-between bg-blue-50/15 shadow-sm">
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
                     <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded bg-blue-100 text-blue-900">
-                      2 • MICRO-SAAS HÍDRICO
+                      2 • MODO AVATAR • 4 ELEMENTOS
                     </span>
-                    <span className="text-xs font-mono text-slate-400 font-bold">100% Software</span>
+                    <span className="text-xs font-mono text-blue-700 font-bold">Migración 8.2b</span>
                   </div>
-                  <h4 className="text-xl font-extrabold text-[#0B2519]">X Agua & Riego</h4>
+                  <h4 className="text-xl font-extrabold text-[#0B2519]">2. xVisorSatelital</h4>
                   <div className="font-mono text-2xl font-extrabold text-blue-800">
                     $45.000 <span className="text-xs font-normal text-slate-500">CLP / mes</span>
                   </div>
                   <p className="text-xs text-slate-600 font-serif leading-relaxed">
-                    Historial y pronóstico de precipitaciones, balance FAO-56 diario en estratos radiculares, reservas en tranques y programación nocturna de riego (-32% en la cuenta eléctrica). Cruza el déficit hídrico como predictor de incendios.
+                    Inteligencia territorial multiamenaza separada de la gestión predial, organizada en <strong>4 Elementos</strong>:
                   </p>
-                  <ul className="space-y-1.5 text-xs text-slate-700 pt-2 border-t border-slate-100">
-                    <li className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                      <span>Balance hídrico diario FAO-56 Penman-Monteith</span>
+                  <ul className="space-y-1.5 text-xs text-slate-700 pt-2 border-t border-blue-100">
+                    <li className="flex items-start gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 shrink-0 mt-0.5" />
+                      <span><strong>Agua:</strong> precipitaciones, caudales, riesgo de inundación y balance hídrico.</span>
                     </li>
-                    <li className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                      <span>Optimización en franjas valle de electricidad</span>
+                    <li className="flex items-start gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
+                      <span><strong>Fuego:</strong> peligro de incendios, Piro-Vórtice WUI y propagación.</span>
                     </li>
-                    <li className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                      <span>Monitoreo de tranques y caudales de canales DGA</span>
+                    <li className="flex items-start gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-cyan-600 shrink-0 mt-0.5" />
+                      <span><strong>Aire:</strong> viento, corrientes, Puelche, heladas katabáticas y riesgo de tornados.</span>
+                    </li>
+                    <li className="flex items-start gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
+                      <span><strong>Tierra:</strong> deslizamientos/deslindes y modelación de suelos (MONICA + DestinE + subrogados + satélite).</span>
                     </li>
                   </ul>
                 </div>
-                <div className="pt-3 border-t border-slate-100 text-center font-mono text-[11px] text-blue-800 font-bold">
-                  Anual: $459.000 CLP (15% off)
+                <div className="pt-3 border-t border-blue-100 text-center font-mono text-[11px] text-blue-800 font-bold">
+                  Escala Cuenca / Territorial • Anual: $459.000 CLP
                 </div>
               </div>
 
-              {/* 3. X Incendios */}
-              <div className="rounded-2xl border border-slate-200 p-6 space-y-4 hover:border-amber-500 transition-all flex flex-col justify-between bg-white shadow-sm">
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center">
-                    <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded bg-amber-100 text-amber-900">
-                      3 • DEFENSA CONTRA INCENDIOS
-                    </span>
-                    <span className="text-xs font-mono text-slate-400 font-bold">100% Software</span>
-                  </div>
-                  <h4 className="text-xl font-extrabold text-[#0B2519]">X Incendios</h4>
-                  <div className="font-mono text-2xl font-extrabold text-amber-700">
-                    $39.000 <span className="text-xs font-normal text-slate-500">CLP / mes</span>
-                  </div>
-                  <p className="text-xs text-slate-600 font-serif leading-relaxed">
-                    Monitoreo Piro-Vórtice WUI y viento Puelche con condición 30-30-30. Simulación Rothermel de propagación, cálculo de cortafuegos y orden de humectación preventiva integrable vía API a bombas existentes del predio.
-                  </p>
-                  <ul className="space-y-1.5 text-xs text-slate-700 pt-2 border-t border-slate-100">
-                    <li className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                      <span>Anomalías térmicas MODIS/VIIRS a 25 km</span>
-                    </li>
-                    <li className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                      <span>Alerta de viento Puelche y piro-vórtice WUI</span>
-                    </li>
-                    <li className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                      <span>Integración API a bombas y PLCs existentes</span>
-                    </li>
-                  </ul>
-                </div>
-                <div className="pt-3 border-t border-slate-100 text-center font-mono text-[11px] text-amber-800 font-bold">
-                  Estacional: $199.000 CLP (6 meses verano)
-                </div>
-              </div>
-
-              {/* 4. X Visión & Vuelo */}
-              <div className="rounded-2xl border border-slate-200 p-6 space-y-4 hover:border-purple-500 transition-all flex flex-col justify-between bg-white shadow-sm">
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center">
-                    <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded bg-purple-100 text-purple-900">
-                      4 • VÍDEO & DRONES
-                    </span>
-                    <span className="text-xs font-mono text-slate-400 font-bold">100% Software</span>
-                  </div>
-                  <h4 className="text-xl font-extrabold text-[#0B2519]">X Visión & Vuelo</h4>
-                  <div className="font-mono text-2xl font-extrabold text-purple-800">
-                    $25.000 <span className="text-xs font-normal text-slate-500">CLP / mes</span>
-                  </div>
-                  <p className="text-xs text-slate-600 font-serif leading-relaxed">
-                    Conecta cámaras IP/4G y drones comerciales que el agricultor ya posee. Analítica de video con IA (intrusión, aforo de canales, fauna) y procesamiento de ortomosaicos aéreos para calcular NDVI, NDRE y humo.
-                  </p>
-                  <ul className="space-y-1.5 text-xs text-slate-700 pt-2 border-t border-slate-100">
-                    <li className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-purple-600 shrink-0" />
-                      <span>Streaming WebRTC de baja latencia rural</span>
-                    </li>
-                    <li className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-purple-600 shrink-0" />
-                      <span>Inferencia YOLOv11 en bordes perimetrales</span>
-                    </li>
-                    <li className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-purple-600 shrink-0" />
-                      <span>Generación de ortomosaicos NDVI desde drones propios</span>
-                    </li>
-                  </ul>
-                </div>
-                <div className="pt-3 border-t border-slate-100 text-center font-mono text-[11px] text-purple-800 font-bold">
-                  Por flujo o cámara activa adicional: $12.000 CLP/mes
-                </div>
-              </div>
-
-              {/* 5. X AgriTwin Maestro */}
+              {/* 3. xGemeloDigital (xAgriTwin) */}
               <div className="rounded-2xl border-2 border-emerald-600 p-6 space-y-4 shadow-md bg-emerald-50/20 flex flex-col justify-between relative">
                 <div className="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-emerald-700 text-white font-sans text-[10px] font-extrabold uppercase tracking-wide">
-                  Suite Insignia • 3D
+                  Operación Predial • xAgriTwin
                 </div>
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
                     <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-900">
-                      5 • GEMELO DIGITAL & VIRTUAL SENSORS
+                      3 • GEMELO OPERATIVO VIVO
                     </span>
                     <span className="text-xs font-mono text-emerald-700 font-bold">Pro / Enterprise</span>
                   </div>
-                  <h4 className="text-xl font-extrabold text-[#0B2519]">X AgriTwin Maestro</h4>
+                  <h4 className="text-xl font-extrabold text-[#0B2519]">3. xGemeloDigital <span className="text-sm font-semibold text-emerald-800">(xAgriTwin)</span></h4>
                   <div className="font-mono text-2xl font-extrabold text-emerald-700">
                     $85.000 <span className="text-xs font-normal text-slate-500">CLP / mes (Pro)</span>
                   </div>
                   <p className="text-xs text-slate-600 font-serif leading-relaxed">
-                    Administración predial avanzada con <strong>Sensores Virtuales</strong> (calicata 1D Richards-MONICA sin enterrar sondas), malla topográfica AMR 2D/3D, drenaje katabático brote a brote y simulador de escenarios What-If.
+                    Gestión operativa viva del predio, separada del simulador satelital territorial:
                   </p>
                   <ul className="space-y-1.5 text-xs text-slate-700 pt-2 border-t border-slate-200">
-                    <li className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                      <span>Sensores Virtuales: calicata 1D Richards-MONICA</span>
+                    <li className="flex items-start gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                      <span><strong>Animales:</strong> control de peso, calendario de vacunas y rotación de potreros.</span>
                     </li>
-                    <li className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                      <span>Malla 3D AMR con drenaje katabático de heladas</span>
+                    <li className="flex items-start gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                      <span><strong>Cultivos:</strong> tratamientos, bitácora y recomendaciones por cuartel.</span>
                     </li>
-                    <li className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                      <span>Simulaciones What-If de riego, variedades y clima</span>
+                    <li className="flex items-start gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                      <span><strong>Recursos & Energía:</strong> paneles solares, interruptores, sensores, cámaras y flujos energéticos e hídricos.</span>
                     </li>
                   </ul>
                 </div>
@@ -756,39 +688,111 @@ export const CommercialStrategySection: React.FC<CommercialStrategySectionProps>
                 </div>
               </div>
 
-              {/* 6. X Keyline */}
+              {/* 4. xKeyline */}
               <div className="rounded-2xl border border-slate-200 p-6 space-y-4 hover:border-emerald-500 transition-all flex flex-col justify-between bg-white shadow-sm">
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-900">
-                      6 • DISEÑO PERMACULTURAL
+                    <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded bg-lime-100 text-lime-900">
+                      4 • ADAPTACIÓN 3 + 4 • PERMACULTURA
                     </span>
-                    <span className="text-xs font-mono text-slate-400 font-bold">Proyecto / SaaS</span>
+                    <span className="text-xs font-mono text-slate-400 font-bold">Diseño 0→1</span>
                   </div>
-                  <h4 className="text-xl font-extrabold text-[#0B2519]">X Keyline</h4>
+                  <h4 className="text-xl font-extrabold text-[#0B2519]">4. xKeyline</h4>
                   <div className="font-mono text-2xl font-extrabold text-emerald-900">
                     $350.000 <span className="text-xs font-normal text-slate-500">CLP / proyecto</span>
                   </div>
                   <p className="text-xs text-slate-600 font-serif leading-relaxed">
-                    Diseño predial integral desde cero bajo la Escala de Permanencia de Yeomans: siembra de agua, curvas a desnivel, tranques en cabecera, planos CutSheetRX para maquinaria, cercos móviles y pastoreo regenerativo PRV.
+                    Edición maestra de diseño predial desde cero bajo principios de permacultura y Escala de Permanencia de Yeomans.
                   </p>
                   <ul className="space-y-1.5 text-xs text-slate-700 pt-2 border-t border-slate-100">
                     <li className="flex items-center gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                      <span>Trazado de líneas clave (Keyline) y surcos a nivel</span>
+                      <span>Cosecha de agua, curvas a desnivel y tranques</span>
                     </li>
                     <li className="flex items-center gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                      <span>Planos CutSheetRX para operador de retroexcavadora</span>
+                      <span>Planos constructivos CutSheetRX para maquinaria</span>
                     </li>
                     <li className="flex items-center gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                      <span>Zonificación Zonas 0 a 5 y módulos PRV</span>
+                      <span>Cercos, sistemas agroforestales y pastoreo PRV</span>
                     </li>
                   </ul>
                 </div>
                 <div className="pt-3 border-t border-slate-100 text-center font-mono text-[11px] text-emerald-800 font-bold">
-                  Incluye soporte de diseño y exportación CAD/GIS
+                  Exportación CAD/GIS + migración a xGemeloDigital
+                </div>
+              </div>
+
+              {/* 5. xEcosystemMonitor (Puente Ecológico) */}
+              <div className="rounded-2xl border-2 border-teal-500/60 p-6 space-y-4 hover:border-teal-600 transition-all flex flex-col justify-between bg-teal-50/15 shadow-sm">
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center">
+                    <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded bg-teal-100 text-teal-900">
+                      5 • PUENTE ECOLÓGICO (EX-WETLAND)
+                    </span>
+                    <span className="text-xs font-mono text-teal-700 font-bold">2 ⇄ 3</span>
+                  </div>
+                  <h4 className="text-xl font-extrabold text-[#0B2519]">5. xEcosystemMonitor</h4>
+                  <div className="font-mono text-2xl font-extrabold text-teal-800">
+                    $39.000 <span className="text-xs font-normal text-slate-500">CLP / mes</span>
+                  </div>
+                  <p className="text-xs text-slate-600 font-serif leading-relaxed">
+                    El puente entre <strong>xVisorSatelital</strong> y <strong>xGemeloDigital</strong>: traduce la grilla gruesa satelital + modelos subrogados MONICA/DestinE + base de suelos en capas vivas.
+                  </p>
+                  <ul className="space-y-1.5 text-xs text-slate-700 pt-2 border-t border-teal-100">
+                    <li className="flex items-center gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-teal-600 shrink-0" />
+                      <span>Descripción por capas de lo que ocurre en el suelo</span>
+                    </li>
+                    <li className="flex items-center gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-teal-600 shrink-0" />
+                      <span>Interacciones biogeoquímicas, biofísicas y meteorológicas</span>
+                    </li>
+                    <li className="flex items-center gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-teal-600 shrink-0" />
+                      <span>Continuo suelo–planta–agua–atmósfera sin enterrar sondas</span>
+                    </li>
+                  </ul>
+                </div>
+                <div className="pt-3 border-t border-teal-100 text-center font-mono text-[11px] text-teal-800 font-bold">
+                  Incluido en bundle xVisorSatelital + xGemeloDigital
+                </div>
+              </div>
+
+              {/* 6. xVisionyVuelo */}
+              <div className="rounded-2xl border border-slate-200 p-6 space-y-4 hover:border-purple-500 transition-all flex flex-col justify-between bg-white shadow-sm">
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center">
+                    <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded bg-purple-100 text-purple-900">
+                      6 • CÁMARAS & DRONES (SOFTWARE)
+                    </span>
+                    <span className="text-xs font-mono text-slate-400 font-bold">Equipos Propios</span>
+                  </div>
+                  <h4 className="text-xl font-extrabold text-[#0B2519]">6. xVisionyVuelo</h4>
+                  <div className="font-mono text-2xl font-extrabold text-purple-800">
+                    $25.000 <span className="text-xs font-normal text-slate-500">CLP / mes</span>
+                  </div>
+                  <p className="text-xs text-slate-600 font-serif leading-relaxed">
+                    Conecta cámaras IP/4G y drones que el cliente ya posea para monitoreo de cultivos, seguridad perimetral e índices espectrales, integrado a <strong>xGemeloDigital</strong>.
+                  </p>
+                  <ul className="space-y-1.5 text-xs text-slate-700 pt-2 border-t border-slate-100">
+                    <li className="flex items-center gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-purple-600 shrink-0" />
+                      <span>Streaming WebRTC rural sobre cámaras IP/4G existentes</span>
+                    </li>
+                    <li className="flex items-center gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-purple-600 shrink-0" />
+                      <span>Vigilancia perimetral con IA y monitoreo de cultivos</span>
+                    </li>
+                    <li className="flex items-center gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-purple-600 shrink-0" />
+                      <span>Índices espectrales desde drones propios integrados al Gemelo</span>
+                    </li>
+                  </ul>
+                </div>
+                <div className="pt-3 border-t border-slate-100 text-center font-mono text-[11px] text-purple-800 font-bold">
+                  Por flujo o cámara activa adicional: $12.000 CLP/mes
                 </div>
               </div>
 
@@ -796,7 +800,7 @@ export const CommercialStrategySection: React.FC<CommercialStrategySectionProps>
           </div>
 
           {/* ========================================================================= */}
-          {/* FASE 2: UPGRADE FÍSICO IOT (SOLO CLIENTES QUE YA USAN FASE 1) */}
+          {/* FASE 2: UPGRADE FÍSICO IOT, AGRICULTURA DE PRECISIÓN & TELEDETECCIÓN */}
           {/* ========================================================================= */}
           <div className="space-y-6 pt-6 border-t border-slate-200">
             <div className="border-b border-amber-900/30 pb-3 flex flex-wrap items-center justify-between gap-3">
@@ -806,16 +810,16 @@ export const CommercialStrategySection: React.FC<CommercialStrategySectionProps>
                 </span>
                 <h3 className="text-2xl font-black text-[#0B2519] mt-2 flex items-center gap-2">
                   <Wrench className="w-5 h-5 text-amber-600" />
-                  <span>X Kits IoT, Actuadores & Teledetección Agrícola</span>
+                  <span>xKitsIoT — Precisión en Terreno & Teledetección Agrícola</span>
                 </h3>
               </div>
               <span className="text-xs font-mono font-bold text-amber-900 bg-amber-50 px-3 py-1 rounded-xl border border-amber-200">
-                Fabricación Just-In-Time • $0 Inventario Ocioso
+                Solo Clientes Fase 1 • Fabricación Just-In-Time
               </span>
             </div>
 
             <p className="text-xs text-slate-600 font-serif leading-relaxed max-w-3xl">
-              El hardware nunca se ofrece a puerta fría: se instala exclusivamente en campos que ya operan y confían en nuestro software, agregando herramientas de <strong>agricultura de precisión</strong> (zonificación, dosificación variable y sondas FDR 3-estratos), <strong>teledetección agrícola</strong> in-situ (cámaras 4G solares y validación espectral de canopia), controladores de bomba LoRaWAN y nodos solares LiFePO4.
+              El hardware nunca se ofrece a puerta fría: se instala únicamente sobre clientes que ya usan Fase 1. Incluye estaciones solares LiFePO4, sondas FDR tri-estrato, controladores físicos de bombas y aspersores LoRaWAN para <strong>agricultura de precisión</strong>, y despliegue de drones multiespectrales y cámaras 4G solares en terreno (<strong>teledetección agrícola</strong>) conectados directamente a <strong>xGemeloDigital</strong>.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -882,11 +886,11 @@ export const CommercialStrategySection: React.FC<CommercialStrategySectionProps>
                 </span>
                 <h3 className="text-2xl font-black text-[#0B2519] mt-2 flex items-center gap-2">
                   <Building2 className="w-5 h-5 text-teal-700" />
-                  <span>X Territorio, Cuencas & Living Lab</span>
+                  <span>xTerritorio — Cuencas, B2G & Living Lab</span>
                 </h3>
               </div>
               <span className="text-xs font-mono font-bold text-teal-900 bg-teal-50 px-3 py-1 rounded-xl border border-teal-200">
-                Alianzas Institucionales & Validación Empírica
+                Alianzas Institucionales & Validación Experimental
               </span>
             </div>
 
@@ -894,36 +898,36 @@ export const CommercialStrategySection: React.FC<CommercialStrategySectionProps>
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-teal-200 pb-3">
                 <div>
                   <h4 className="font-extrabold text-base text-teal-950">
-                    Proyectos de Resiliencia Territorial & Living Lab (Parral)
+                    xTerritorio: Resiliencia de Cuencas & Living Lab (Parral)
                   </h4>
                   <p className="text-xs text-slate-600 font-serif mt-1">
-                    Convenios con municipios, Comités de Agua Potable Rural (APRs), Juntas de Vigilancia de Ríos (JVRL) e INDAP. Centro de investigación y validación empírica en el <strong>Living Lab ubicado donde Rudi (Parral)</strong>.
+                    Proyectos de resiliencia de cuencas para municipios, Comités de Agua Potable Rural (APRs) y Juntas de Vigilancia. Validación experimental en terreno en el <strong>Living Lab ubicado donde Rudi (Parral)</strong>, transición agroecológica y transferencia técnica.
                   </p>
                 </div>
                 <span className="text-xs font-mono font-bold text-teal-800 bg-teal-100 px-3 py-1.5 rounded-xl border border-teal-300 shrink-0">
-                  Proyectos a Medida • Fondos CNR / GORE
+                  Proyectos a Medida • B2G & Impacto
                 </span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1 text-xs">
                 <div className="p-4 rounded-xl bg-white border border-teal-200 space-y-1.5">
-                  <span className="font-bold text-slate-900 block">Monitoreo Hidrológico de Cuenca</span>
+                  <span className="font-bold text-slate-900 block">Resiliencia de Cuencas (B2G)</span>
                   <p className="text-[11px] text-slate-600 font-serif">
-                    Malla territorial de 122.070 ha para balance de recarga y gestión de derechos de aprovechamiento.
+                    Proyectos territoriales de monitoreo y balance hídrico para municipios, APRs y Juntas de Vigilancia.
                   </p>
                 </div>
 
                 <div className="p-4 rounded-xl bg-white border border-teal-200 space-y-1.5">
                   <span className="font-bold text-slate-900 block">Living Lab en Parral (donde Rudi)</span>
                   <p className="text-[11px] text-slate-600 font-serif">
-                    Demostración en vivo de biopreparados, salud microbiológica de suelo, agroforestería y microclima.
+                    Validación experimental en campo de transición agroecológica, salud de suelos y biopreparados.
                   </p>
                 </div>
 
                 <div className="p-4 rounded-xl bg-white border border-teal-200 space-y-1.5">
-                  <span className="font-bold text-slate-900 block">Transferencia Técnica & Capacitación</span>
+                  <span className="font-bold text-slate-900 block">Transferencia Técnica Territorial</span>
                   <p className="text-[11px] text-slate-600 font-serif">
-                    Acompañamiento a comunidades agrícolas en transición agroecológica y postulación a subsidios de riego.
+                    Acompañamiento técnico en terreno a comunidades agrícolas y transición hacia manejo regenerativo.
                   </p>
                 </div>
               </div>

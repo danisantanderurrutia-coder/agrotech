@@ -442,94 +442,94 @@ export const DatawheelRoadmapSection: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               
-              {/* Tier 0 */}
-              <div className="rounded-2xl p-5 bg-slate-50 dark:bg-black/30 border border-slate-200 dark:border-emerald-900/60 space-y-3 relative">
-                <span className="text-[10px] font-mono font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded">NIVEL 0 • GANCHO</span>
-                <h3 className="font-bold text-base text-slate-900 dark:text-white flex items-center justify-between">
-                  <span>AgroAlerta Free</span>
-                  <span className="text-emerald-500 font-mono text-sm">$0</span>
-                </h3>
-                <p className="text-xs text-slate-600 dark:text-emerald-100/70 font-serif">
-                  Alertas meteorológicas generales de cuenca por WhatsApp. Obtiene el consentimiento, teléfono, rol y polígono del predio.
-                </p>
-                <div className="pt-2 border-t border-slate-200 dark:border-emerald-950 text-[11px] font-mono text-slate-500 dark:text-emerald-400">
-                  🎯 Meta: Captar 500 agricultores en Maule
-                </div>
-              </div>
-
               {/* Tier 1 */}
               <div className="rounded-2xl p-5 bg-emerald-50/50 dark:bg-emerald-950/30 border-2 border-emerald-500/60 space-y-3 relative shadow-md">
                 <div className="absolute top-3 right-3 w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
-                <span className="text-[10px] font-mono font-bold bg-emerald-500 text-slate-950 px-2 py-0.5 rounded">NIVEL 1 • HERO PRODUCT</span>
+                <span className="text-[10px] font-mono font-bold bg-emerald-500 text-slate-950 px-2 py-0.5 rounded">1 • GANCHO GRATUITO (60S)</span>
                 <h3 className="font-bold text-base text-slate-900 dark:text-white flex items-center justify-between">
-                  <span>AgroAlerta Pocket Pro</span>
-                  <span className="text-emerald-400 font-mono text-sm">$14.990 / mes</span>
+                  <span>1. xAgroAlerta</span>
+                  <span className="text-emerald-400 font-mono text-sm">$0 + Add-ons</span>
                 </h3>
                 <p className="text-xs text-slate-600 dark:text-emerald-100/70 font-serif">
-                  Alertas hiperlocales a nivel de cuartel. Ventanas de helada con 72h de anticipación y aviso de vientos críticos para pulverización.
+                  Alertas tempranas por WhatsApp (heladas, Puelche, estrés hídrico, pulverización) + compras en 1 clic: Informe Express (24h), Pasaporte EUDR y Carpeta Técnica.
                 </p>
                 <div className="pt-2 border-t border-emerald-500/30 text-[11px] font-mono text-emerald-400">
-                  ⚡ Margen bruto: 96%
+                  ⚡ Adopción sin fricción • $0 inventario
                 </div>
               </div>
 
               {/* Tier 2 */}
-              <div className="rounded-2xl p-5 bg-slate-50 dark:bg-black/30 border border-slate-200 dark:border-emerald-900/60 space-y-3 relative">
-                <span className="text-[10px] font-mono font-bold bg-teal-500/20 text-teal-300 px-2 py-0.5 rounded">NIVEL 2 • MÓDULO AGUA</span>
+              <div className="rounded-2xl p-5 bg-slate-50 dark:bg-black/30 border border-slate-200 dark:border-blue-500/40 space-y-3 relative">
+                <span className="text-[10px] font-mono font-bold bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded">2 • MODO AVATAR • 4 ELEMENTOS</span>
                 <h3 className="font-bold text-base text-slate-900 dark:text-white flex items-center justify-between">
-                  <span>BV Agua Satelital</span>
-                  <span className="text-teal-400 font-mono text-sm">$45.000 / mes</span>
+                  <span>2. xVisorSatelital</span>
+                  <span className="text-blue-400 font-mono text-sm">$45.000 / mes</span>
                 </h3>
                 <p className="text-xs text-slate-600 dark:text-emerald-100/70 font-serif">
-                  Evapotranspiración FAO-56 Penman-Monteith satelital, mapa de vigor NDVI/NDRE cada 5 días y horas de riego recomendadas.
+                  Inteligencia territorial separada del predio: Agua, Fuego (WUI), Aire (Puelche/heladas/tornados) y Tierra (suelos MONICA + DestinE + subrogados).
                 </p>
-                <div className="pt-2 border-t border-slate-200 dark:border-emerald-950 text-[11px] font-mono text-teal-400">
-                  💧 Ahorro hídrico: 18% a 32%
+                <div className="pt-2 border-t border-slate-200 dark:border-emerald-950 text-[11px] font-mono text-blue-400">
+                  🛰️ Migración 8.2b • Escala Territorial
                 </div>
               </div>
 
               {/* Tier 3 */}
-              <div className="rounded-2xl p-5 bg-slate-50 dark:bg-black/30 border border-slate-200 dark:border-emerald-900/60 space-y-3 relative">
-                <span className="text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded">NIVEL 3 • MÓDULO FUEGO</span>
+              <div className="rounded-2xl p-5 bg-slate-50 dark:bg-black/30 border border-slate-200 dark:border-emerald-500/40 space-y-3 relative">
+                <span className="text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded">3 • GEMELO OPERATIVO VIVO</span>
                 <h3 className="font-bold text-base text-slate-900 dark:text-white flex items-center justify-between">
-                  <span>BV Fuego & Cortafuegos</span>
-                  <span className="text-amber-400 font-mono text-sm">$60.000 / mes</span>
+                  <span>3. xGemeloDigital (xAgriTwin)</span>
+                  <span className="text-emerald-400 font-mono text-sm">$85.000 / mes</span>
                 </h3>
                 <p className="text-xs text-slate-600 dark:text-emerald-100/70 font-serif">
-                  Detección termográfica de focos NASA FIRMS en 20 km a la redonda y cálculo de humedad de combustible seco (Puelche).
+                  Operación viva puertas adentro (separada del satélite): animales (peso, vacunas, rotación), cultivos (tratamientos) y recursos/energía (paneles, sensores, cámaras).
                 </p>
-                <div className="pt-2 border-t border-slate-200 dark:border-emerald-950 text-[11px] font-mono text-amber-400">
-                  🔥 Protección perimetral activa
+                <div className="pt-2 border-t border-slate-200 dark:border-emerald-950 text-[11px] font-mono text-emerald-400">
+                  🏡 + 4. xKeyline & 6. xVisionyVuelo
                 </div>
               </div>
 
               {/* Tier 4 */}
-              <div className="rounded-2xl p-5 bg-slate-50 dark:bg-black/30 border border-slate-200 dark:border-emerald-900/60 space-y-3 relative">
-                <span className="text-[10px] font-mono font-bold bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded">NIVEL 4 • EXPORTACIÓN</span>
+              <div className="rounded-2xl p-5 bg-slate-50 dark:bg-black/30 border border-slate-200 dark:border-teal-500/40 space-y-3 relative">
+                <span className="text-[10px] font-mono font-bold bg-teal-500/20 text-teal-300 px-2 py-0.5 rounded">5 • PUENTE ECOLÓGICO</span>
                 <h3 className="font-bold text-base text-slate-900 dark:text-white flex items-center justify-between">
-                  <span>Pasaporte Verde EUDR</span>
-                  <span className="text-blue-400 font-mono text-sm">€1.100 / lote</span>
+                  <span>5. xEcosystemMonitor</span>
+                  <span className="text-teal-400 font-mono text-sm">$39.000 / mes</span>
                 </h3>
                 <p className="text-xs text-slate-600 dark:text-emerald-100/70 font-serif">
-                  Certificación satelital de no-deforestación requerida para exportar avellanas, cerezas y vino a la Unión Europea.
+                  Puente entre xVisorSatelital y xGemeloDigital (ex-Wetland Monitor): traduce grilla satelital + MONICA/DestinE + base de suelos en capas suelo–planta–agua–atmósfera.
                 </p>
-                <div className="pt-2 border-t border-slate-200 dark:border-emerald-950 text-[11px] font-mono text-blue-400">
-                  🇪🇺 Cumplimiento legal UE obligatorio
+                <div className="pt-2 border-t border-slate-200 dark:border-emerald-950 text-[11px] font-mono text-teal-400">
+                  🌱 Interacciones biogeoquímicas & biofísicas
                 </div>
               </div>
 
-              {/* Tier 5 (Upgrade Hardware) */}
+              {/* Tier 5 (Fase 2 Hardware) */}
               <div className="rounded-2xl p-5 bg-gradient-to-br from-amber-500/10 to-orange-500/10 border-2 border-amber-500/40 space-y-3 relative">
-                <span className="text-[10px] font-mono font-bold bg-amber-500 text-slate-950 px-2 py-0.5 rounded">FASE 2 • UPGRADE FÍSICO</span>
+                <span className="text-[10px] font-mono font-bold bg-amber-500 text-slate-950 px-2 py-0.5 rounded">FASE 2 • UPGRADE IOT & PRECISIÓN</span>
                 <h3 className="font-bold text-base text-slate-900 dark:text-white flex items-center justify-between">
-                  <span>KioT Estación IoT</span>
-                  <span className="text-amber-400 font-mono text-sm">$220.000 CLP</span>
+                  <span>xKitsIoT</span>
+                  <span className="text-amber-400 font-mono text-sm">$185k - $220k</span>
                 </h3>
                 <p className="text-xs text-slate-600 dark:text-emerald-100/70 font-serif">
-                  Estación física in-situ para calibrar en terreno el modelo de suelo, humedad por estratos y microclima sub-canopia.
+                  Estaciones solares LiFePO4, sondas FDR tri-estrato, actuadores LoRaWAN (agricultura de precisión) y drones/cámaras 4G solares (teledetección) conectados al Gemelo.
                 </p>
                 <div className="pt-2 border-t border-amber-500/30 text-[11px] font-mono text-amber-300">
-                  ⚙️ Se ofrece SOLO a usuarios de software
+                  ⚙️ Se ofrece SOLO a clientes de Fase 1
+                </div>
+              </div>
+
+              {/* Tier 6 (Fase 3 Territorio) */}
+              <div className="rounded-2xl p-5 bg-slate-50 dark:bg-black/30 border border-slate-200 dark:border-purple-500/40 space-y-3 relative">
+                <span className="text-[10px] font-mono font-bold bg-purple-500/20 text-purple-300 px-2 py-0.5 rounded">FASE 3 • B2G & LIVING LAB</span>
+                <h3 className="font-bold text-base text-slate-900 dark:text-white flex items-center justify-between">
+                  <span>xTerritorio</span>
+                  <span className="text-purple-400 font-mono text-sm">B2G / Impacto</span>
+                </h3>
+                <p className="text-xs text-slate-600 dark:text-emerald-100/70 font-serif">
+                  Resiliencia de cuencas para municipios, APRs y Juntas de Vigilancia, validación experimental en Living Lab ubicado donde Rudi (Parral) y transferencia técnica.
+                </p>
+                <div className="pt-2 border-t border-slate-200 dark:border-emerald-950 text-[11px] font-mono text-purple-400">
+                  🌊 Cuencas + Living Lab Parral
                 </div>
               </div>
 
@@ -556,32 +556,32 @@ export const DatawheelRoadmapSection: React.FC = () => {
                 </div>
 
                 <div className="space-y-1">
-                  <h3 className="text-2xl font-black text-slate-900 dark:text-white">Software First & Data Flywheel</h3>
-                  <p className="text-xs text-emerald-500 dark:text-emerald-400 font-mono font-bold">Pocket Micro-SaaS • Cero Hardware</p>
+                  <h3 className="text-2xl font-black text-slate-900 dark:text-white">Fase 1: 100% Software ($0 Inventario)</h3>
+                  <p className="text-xs text-emerald-500 dark:text-emerald-400 font-mono font-bold">Dos Mundos Separados + Puente Ecológico</p>
                 </div>
 
                 <p className="text-xs text-slate-600 dark:text-emerald-100/80 font-serif leading-relaxed">
-                  Lanzamiento y saturación en los valles del Maule (Curicó, Linares, Talca) y O'Higgins. El agricultor entra vía WhatsApp con AgroAlerta.
+                  Entrada gratuita en 60s vía WhatsApp con <strong>1. xAgroAlerta</strong>, escalando al simulador satelital <strong>2. xVisorSatelital</strong> (4 Elementos) y al gemelo operativo <strong>3. xGemeloDigital</strong> unidos por <strong>5. xEcosystemMonitor</strong>.
                 </p>
 
                 <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-emerald-900/60">
-                  <div className="text-[11px] font-mono uppercase text-slate-400 dark:text-emerald-300/70 font-bold">Habilitaciones en Fase 1:</div>
+                  <div className="text-[11px] font-mono uppercase text-slate-400 dark:text-emerald-300/70 font-bold">6 Productos Fase 1:</div>
                   <ul className="text-xs space-y-1.5 text-slate-700 dark:text-emerald-100/90 font-sans">
                     <li className="flex items-center gap-2">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                      <span>AgroAlerta WhatsApp (Heladas / Viento / Fuego)</span>
+                      <span>1. xAgroAlerta + Add-ons (Express 24h, EUDR, Carpeta Técnica)</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                      <span>Informes Satelitales Terran Express (24h)</span>
+                      <span>2. xVisorSatelital (Modo Avatar • 4 Elementos • 8.2b)</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                      <span>Módulos Satelitales BV Agua & BV Fuego</span>
+                      <span>3. xGemeloDigital (xAgriTwin) & 4. xKeyline (Permacultura)</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                      <span>Pasaporte Verde EUDR para Exportadores</span>
+                      <span>5. xEcosystemMonitor (Puente) & 6. xVisionyVuelo (Equipos propios)</span>
                     </li>
                   </ul>
                 </div>
@@ -602,12 +602,12 @@ export const DatawheelRoadmapSection: React.FC = () => {
                 </div>
 
                 <div className="space-y-1">
-                  <h3 className="text-2xl font-black text-slate-900 dark:text-white">Hardware, Precisión & Teledetección Agrícola</h3>
-                  <p className="text-xs text-amber-500 dark:text-amber-400 font-mono font-bold">KioT IoT Nodes • Agricultura de Precisión • Teledetección In-Situ</p>
+                  <h3 className="text-2xl font-black text-slate-900 dark:text-white">Fase 2: xKitsIoT, Precisión & Teledetección</h3>
+                  <p className="text-xs text-amber-500 dark:text-amber-400 font-mono font-bold">Solo Clientes Fase 1 • Agricultura de Precisión • Teledetección</p>
                 </div>
 
                 <p className="text-xs text-slate-600 dark:text-emerald-100/80 font-serif leading-relaxed">
-                  Solo cuando el cliente confía en el software y las alertas diarias, se le ofrece la estación física para agricultura de precisión y teledetección agrícola in-situ con sondas FDR y cámaras solares 4G.
+                  Solo sobre clientes que ya usan Fase 1: estaciones solares LiFePO4, sondas FDR tri-estrato, actuadores LoRaWAN y despliegue de drones multiespectrales y cámaras 4G solares conectados a xGemeloDigital.
                 </p>
 
                 <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-emerald-900/60">
@@ -648,8 +648,8 @@ export const DatawheelRoadmapSection: React.FC = () => {
                 </div>
 
                 <div className="space-y-1">
-                  <h3 className="text-2xl font-black text-slate-900 dark:text-white">Ecosistema & Living Lab Territorial</h3>
-                  <p className="text-xs text-teal-500 dark:text-teal-400 font-mono font-bold">Living Lab • Regeneración • Academia</p>
+                  <h3 className="text-2xl font-black text-slate-900 dark:text-white">Fase 3: xTerritorio & Living Lab</h3>
+                  <p className="text-xs text-teal-500 dark:text-teal-400 font-mono font-bold">B2G • Resiliencia de Cuencas • Living Lab Parral</p>
                 </div>
 
                 <p className="text-xs text-slate-600 dark:text-emerald-100/80 font-serif leading-relaxed">
@@ -887,7 +887,7 @@ export const DatawheelRoadmapSection: React.FC = () => {
                   <span>"¿Qué pasa con el Living Lab y la pata de permacultura/solarpunk?"</span>
                 </div>
                 <p className="text-xs text-slate-600 dark:text-emerald-100/80 font-serif pl-6 leading-relaxed">
-                  <strong>Respuesta:</strong> El Living Lab ubicado donde Rudi (Parral) es nuestro centro de validación empírica en terreno y nuestro campo de pruebas para levantar proyectos públicos (CORFO, FIA, CNR) y alianzas con universidades y comunidades de regantes. No se elimina: se ubica en la <strong>Fase 3</strong>, solventada por el flujo de caja del Micro-SaaS de la Fase 1 ($0 inventario propio). Así el proyecto se sostiene por sus propios méritos comerciales y no por caridad.
+                  <strong>Respuesta:</strong> El Living Lab ubicado donde Rudi (Parral) es nuestro centro de validación experimental en terreno dentro de <strong>xTerritorio (Fase 3)</strong>, para impulsar proyectos de resiliencia de cuencas con municipios, APRs y Juntas de Vigilancia, transición agroecológica y transferencia técnica, solventado por la tracción comercial 100% software de la Fase 1 ($0 inventario propio).
                 </p>
               </div>
 

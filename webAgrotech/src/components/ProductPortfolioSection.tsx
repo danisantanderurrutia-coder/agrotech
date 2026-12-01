@@ -44,15 +44,15 @@ export const ProductPortfolioSection: React.FC = () => {
           <div className="space-y-3 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-sans font-bold">
               <Sparkles className="w-3.5 h-3.5 text-emerald-700" />
-              <span>Línea Estratégica de Implementación · Software First</span>
+              <span>Arquitectura Oficial en 3 Fases · Separación de Mundos</span>
             </div>
             
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B2519]">
-              Arquitectura de Productos: <span className="text-amber-600">Del Software al Ecosistema</span>
+              Catálogo Oficial: <span className="text-amber-600">Satelital, Gemelo Operativo & Puente Ecológico</span>
             </h2>
             
             <p className="text-slate-600 text-base font-serif">
-              Habilitamos primero los softwares de forma secuencial para activar el <strong>Data Flywheel</strong> y el <strong>Feature Stacking</strong>. Luego conectamos el hardware en campo y finalmente desplegamos el ecosistema agroecológico total.
+              Antes llamábamos <em>AgriTwin</em> a todo. Hoy separamos explícitamente dos mundos: el simulador satelital territorial (<strong>xVisorSatelital</strong>) y la gestión operativa viva del predio (<strong>xGemeloDigital</strong> / <em>xAgriTwin</em>), conectados por el puente ecológico <strong>xEcosystemMonitor</strong>.
             </p>
           </div>
 
@@ -77,7 +77,7 @@ export const ProductPortfolioSection: React.FC = () => {
               }`}
             >
               <Zap className="w-3 h-3 text-amber-300" />
-              <span>Fase 1: Software & Micro-SaaS</span>
+              <span>Fase 1: Software ($0 Stock)</span>
             </button>
             <button
               onClick={() => setPhaseFilter(2)}
@@ -87,7 +87,7 @@ export const ProductPortfolioSection: React.FC = () => {
                   : 'text-slate-600 hover:text-amber-700'
               }`}
             >
-              <span>Fase 2: Hardware IoT</span>
+              <span>Fase 2: xKitsIoT & Precisión</span>
             </button>
             <button
               onClick={() => setPhaseFilter(3)}
@@ -97,34 +97,49 @@ export const ProductPortfolioSection: React.FC = () => {
                   : 'text-slate-600 hover:text-purple-700'
               }`}
             >
-              <span>Fase 3: Ecosistema</span>
+              <span>Fase 3: xTerritorio</span>
             </button>
+          </div>
+        </div>
+
+        {/* Nomenclatura Provisional ("xNombre") + Separación de Mundos */}
+        <div className="p-4 rounded-2xl bg-amber-50 border border-amber-300/80 flex items-start gap-3">
+          <div className="w-7 h-7 rounded-lg bg-amber-400 text-slate-950 font-black flex items-center justify-center shrink-0 font-mono text-xs">
+            x
+          </div>
+          <div className="space-y-0.5 text-xs">
+            <h4 className="font-bold text-amber-950 uppercase tracking-wide font-sans">
+              Nomenclatura Provisional (xNombre) & Arquitectura de Dos Mundos
+            </h4>
+            <p className="text-amber-900/90 font-serif leading-relaxed">
+              Mientras cerramos el <em>Naming</em> definitivo de la empresa y cada línea, todos los productos llevan el prefijo <strong>"x"</strong> pegado adelante (<code>xAgroAlerta</code>, <code>xVisorSatelital</code>, <code>xGemeloDigital</code>, etc.). La arquitectura separa la <strong>inteligencia satelital territorial de 4 Elementos</strong> (<code>xVisorSatelital</code>) de la <strong>operación viva puertas adentro del predio</strong> (<code>xGemeloDigital</code>), unidos capa a capa por <code>xEcosystemMonitor</code>.
+            </p>
           </div>
         </div>
 
         {/* ROADMAP / DATA FLYWHEEL STRATEGY BANNER */}
         <div className="p-6 rounded-2xl bg-gradient-to-r from-[#0B2519] via-[#0D3322] to-[#0A1A12] text-white border border-emerald-500/30 shadow-lg grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
           <div className="space-y-1">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold block">1. ADQUISICIÓN RÁPIDA</span>
-            <h4 className="text-lg font-bold">AgroAlerta de Bolsillo</h4>
+            <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold block">1. ENTRADA SIN FRICCIÓN (60S)</span>
+            <h4 className="text-lg font-bold">1. xAgroAlerta (WhatsApp)</h4>
             <p className="text-xs text-emerald-200/80 font-serif leading-relaxed">
-              El agricultor entra por WhatsApp en 60s para protegerse de heladas e incendios sin descargar apps pesadas.
+              Entrada gratuita con alertas tempranas y monetización en 1 clic adentro: Informe Predial Express (24h), Pasaporte Verde EUDR y Carpeta Técnica.
             </p>
           </div>
 
           <div className="space-y-1 border-y lg:border-y-0 lg:border-x border-white/10 py-4 lg:py-0 lg:px-6">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-cyan-400 font-bold block">2. DATA FLYWHEEL & STACKING</span>
-            <h4 className="text-lg font-bold">El Twin Maestro</h4>
+            <span className="text-[10px] font-mono uppercase tracking-widest text-cyan-400 font-bold block">2. DOS MUNDOS + PUENTE ECOLÓGICO</span>
+            <h4 className="text-lg font-bold">xVisorSatelital ⇄ xGemeloDigital</h4>
             <p className="text-xs text-emerald-200/80 font-serif leading-relaxed">
-              Cada alerta delimita predios y acumula datos de suelo y cuenca. El cliente activa módulos de Riego (Agua), Fuego o Pasaporte UE.
+              4 Elementos territoriales (Agua, Fuego, Aire, Tierra) separados del gemelo operativo (animales, cultivos, energía), enlazados por <strong>xEcosystemMonitor</strong>, <strong>xKeyline</strong> y <strong>xVisionyVuelo</strong>.
             </p>
           </div>
 
           <div className="space-y-1">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-400 font-bold block">3. UPGRADE DE HARDWARE</span>
-            <h4 className="text-lg font-bold">Fase 2: Conexión Física</h4>
+            <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-400 font-bold block">3. FASES 2 & 3 (IOT & CUENCAS)</span>
+            <h4 className="text-lg font-bold">xKitsIoT & xTerritorio</h4>
             <p className="text-xs text-emerald-200/80 font-serif leading-relaxed">
-              No vendemos fierros en frío. El cliente de software adquiere los kits KioT para calibrar su surco con precisión milimétrica.
+              Hardware IoT de precisión y teledetección agrícola solo para clientes de Fase 1; resiliencia de cuencas B2G y Living Lab en Parral (donde Rudi) en Fase 3.
             </p>
           </div>
         </div>
