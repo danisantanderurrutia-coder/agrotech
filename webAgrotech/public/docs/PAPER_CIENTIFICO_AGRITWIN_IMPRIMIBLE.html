@@ -1167,7 +1167,7 @@
                 <li>3.4. Contrastación Cuantitativa de la Hipótesis 3 H3: Colapso de Varianza con el Sensor Crítico Mínimo</li>
                 <li>3.5. Contrastación Cuantitativa de la Hipótesis 4 H4: Amortiguación Pirogénica bajo Diseño Keyline</li>
                 <li>3.6. Síntesis Canónica del Banco de Pruebas y Matriz Cruzada de Desempeño</li>
-                <li>3.7. Contrastación Empírica de la Hipótesis 5 (H5): Resultados Reales v3.3.1 (ERA5-Land, DMC y DGA)</li>
+                <li>3.7. Contrastación Empírica de la Hipótesis 5 (H5): Resultados Reales v3.3.1 (ERA5-Land (Muñoz-Sabater et al., 2021), DMC y DGA)</li>
             </ul>
 
             <strong>PARTE IV: DISCUSIÓN</strong>
@@ -1256,7 +1256,7 @@
             <li><strong>4. Asimilación Dinámica Continua y Nudging Frugal:</strong> 
                 Superación de la «trampa del hardware» mediante el Filtro de Kalman discreto (Kálmán, 1960) y la asimilación progresiva <em>Prior → Posterior</em>, permitiendo arrancar desde el día 1 con datos abiertos y colapsar la incertidumbre edáfica con lecturas periódicas de bajo costo.</li>
             <li><strong>5. Megamigración Arquitectónica v3.3.1 (DGGS H3 + Física Multicapa + Orquestación Offline):</strong>
-                Consolida la plataforma en producción con soporte oficial <strong>OGC DGGS / H3</strong> (<code>h3-js</code>, 122.070 ha), topografía y <strong>HAND</strong> real de <strong>Copernicus DEM GLO-90</strong> precalculados vía <code>scripts/offline-pipelines/run_all.py</code> (Rennó et al., 2008), solver <strong>Richards 1D-MONICA</strong> (Nendel et al., 2011) (5 estratos con CFL) + difusión térmica <strong>Fourier 1D</strong>, operador lluvia-escorrentía continuo <strong>HBV-lite</strong> (Bergström, 1992), asimilación <strong>Kalman persistente</strong> por celda H3 con visor de <strong>Calicata Digital 0–100 cm</strong>, y auditoría desacoplada en <strong>AgriTwin VSD Standalone</strong> (<code>:7799</code>).</li>
+                Consolida la plataforma en producción con soporte oficial <strong>OGC DGGS (Sahr et al., 2003) / H3</strong> (<code>h3-js</code>, 122.070 ha), topografía y <strong>HAND</strong> real de <strong>Copernicus DEM GLO-90</strong> precalculados vía <code>scripts/offline-pipelines/run_all.py</code> (Rennó et al., 2008), solver <strong>Richards 1D-MONICA</strong> (Nendel et al., 2011) (5 estratos con CFL) + difusión térmica <strong>Fourier 1D</strong>, operador lluvia-escorrentía continuo <strong>HBV-lite</strong> (Bergström, 1992), asimilación <strong>Kalman persistente</strong> por celda H3 con visor de <strong>Calicata Digital 0–100 cm</strong>, y auditoría desacoplada en <strong>AgriTwin VSD Standalone</strong> (<code>:7799</code>).</li>
         </ul>
 
         <h2 class="section-title">1.5. El Sistema Canónico de Cinco Hipótesis Científicas</h2>
@@ -1608,7 +1608,7 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
 
         <h3 style="font-size: 1.15rem; color: #1e3a8a; margin-top: 1.5rem; margin-bottom: 0.5rem;">2.3.1. Propagación Cuasi-Estacionaria del Frente de Fuego según Modelo Físico de Rothermel</h3>
         <p>
-            La propagación de incendios forestales en la interfase urbano-rural y agrícola se modela mediante la ecuación semieconómica de conservación de energía de Rothermel (1972), que evalúa el balance entre la energía radiativa transmitida hacia delante por el combustible en ignición y la energía requerida para elevar el combustible receptor adyacente hasta su temperatura de pirólisis:
+            La propagación de incendios forestales en la interfase urbano-rural y agrícola se modela mediante la ecuación semieconómica de conservación de energía de Rothermel (1972; Andrews, 2014), que evalúa el balance entre la energía radiativa transmitida hacia delante por el combustible en ignición y la energía requerida para elevar el combustible receptor adyacente hasta su temperatura de pirólisis:
         </p>
 
         <div class="formula-card">
@@ -1899,7 +1899,7 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
 
         <h3 style="font-size: 1.15rem; color: #1e3a8a; margin-top: 1.5rem; margin-bottom: 0.5rem;">2.9.1. Análisis Global de Sensibilidad por Descomposición de Varianza según Sobol</h3>
         <p>
-            Para determinar con rigor matemático cuáles parámetros del gemelo digital demandan calibración empírica en terreno y cuáles pueden mantenerse fijos a valores de literatura sin comprometer la certidumbre de salida, se implementó el método de descomposición funcional ortogonal de la varianza total de Sobol (2001):
+            Para determinar con rigor matemático cuáles parámetros del gemelo digital demandan calibración empírica en terreno y cuáles pueden mantenerse fijos a valores de literatura sin comprometer la certidumbre de salida, se implementó el método de descomposición funcional ortogonal de la varianza total de Sobol (2001; Saltelli et al., 2008):
         </p>
 
         <div class="formula-card">
