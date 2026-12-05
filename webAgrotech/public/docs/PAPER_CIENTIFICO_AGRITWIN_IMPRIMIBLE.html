@@ -739,6 +739,32 @@
             font-weight: 700;
         }
 
+        
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 10px 0 26px 0;
+        }
+        .table-scroll table.data-table,
+        .table-scroll table.glossary-table {
+            margin: 0;
+        }
+        .table-caption {
+            font-family: var(--font-heading);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin: 24px 0 6px 0;
+            letter-spacing: 0.01em;
+        }
+        .table-caption strong {
+            color: var(--primary-color, #0F766E);
+        }
+        figure.figure-card {
+            margin: 30px 0;
+        }
+
         /* ═══════════════════════════════════════════════════════════════════
            TABLAS EMPÍRICAS Y GLOSARIOS
            ═══════════════════════════════════════════════════════════════════ */
@@ -860,6 +886,7 @@
                 color: #1E3A8A !important;
             }
 
+            .table-scroll { overflow: visible !important; }
             .formula-card, .figure-card, table.data-table, .glossary-table {
                 break-inside: avoid;
                 page-break-inside: avoid;
@@ -1009,7 +1036,9 @@
             Para garantizar la rigurosidad metrológica e interdisciplinaria del presente compendio, se establece la siguiente nomenclatura formal de conceptos, acrónimos y símbolos físico-matemáticos utilizados a lo largo del documento:
         </p>
 
-        <table class="glossary-table">
+                <p class="table-caption"><strong>Tabla 1.</strong> Nomenclatura formal de conceptos, acrónimos y variables físico-matemáticas canónicas del compendio.</p>
+        <div class="table-scroll">
+<table class="glossary-table">
             <thead>
                 <tr>
                     <th>Término / Símbolo</th>
@@ -1100,6 +1129,7 @@
                 </tr>
             </tbody>
         </table>
+        </div>
 
         <!-- ═══════════════════════════════════════════════════════════════════
              ÍNDICE GENERAL ESTRUCTURADO EN IMRAD
@@ -1226,7 +1256,7 @@
             <li><strong>4. Asimilación Dinámica Continua y Nudging Frugal:</strong> 
                 Superación de la «trampa del hardware» mediante el Filtro de Kalman discreto (Kálmán, 1960) y la asimilación progresiva <em>Prior → Posterior</em>, permitiendo arrancar desde el día 1 con datos abiertos y colapsar la incertidumbre edáfica con lecturas periódicas de bajo costo.</li>
             <li><strong>5. Megamigración Arquitectónica v3.3.1 (DGGS H3 + Física Multicapa + Orquestación Offline):</strong>
-                Consolida la plataforma en producción con soporte oficial <strong>OGC DGGS / H3</strong> (<code>h3-js</code>, 122.070 ha), topografía y <strong>HAND</strong> real de <strong>Copernicus DEM GLO-90</strong> precalculados vía <code>scripts/offline-pipelines/run_all.py</code> (Rennó et al., 2008), solver <strong>Richards 1D-MONICA</strong> (5 estratos con CFL) + difusión térmica <strong>Fourier 1D</strong>, operador lluvia-escorrentía continuo <strong>HBV-lite</strong> (Bergström, 1992), asimilación <strong>Kalman persistente</strong> por celda H3 con visor de <strong>Calicata Digital 0–100 cm</strong>, y auditoría desacoplada en <strong>AgriTwin VSD Standalone</strong> (<code>:7799</code>).</li>
+                Consolida la plataforma en producción con soporte oficial <strong>OGC DGGS / H3</strong> (<code>h3-js</code>, 122.070 ha), topografía y <strong>HAND</strong> real de <strong>Copernicus DEM GLO-90</strong> precalculados vía <code>scripts/offline-pipelines/run_all.py</code> (Rennó et al., 2008), solver <strong>Richards 1D-MONICA</strong> (Nendel et al., 2011) (5 estratos con CFL) + difusión térmica <strong>Fourier 1D</strong>, operador lluvia-escorrentía continuo <strong>HBV-lite</strong> (Bergström, 1992), asimilación <strong>Kalman persistente</strong> por celda H3 con visor de <strong>Calicata Digital 0–100 cm</strong>, y auditoría desacoplada en <strong>AgriTwin VSD Standalone</strong> (<code>:7799</code>).</li>
         </ul>
 
         <h2 class="section-title">1.5. El Sistema Canónico de Cinco Hipótesis Científicas</h2>
@@ -1281,7 +1311,7 @@
 
         <h2 class="section-title">2.2. Arquitectura de Motores Desacoplados y Modelo Agro-Hidrológico Semi-Distribuido SCS-CN con TWI y Balance SPAC</h2>
         
-        <h3 style="font-size: 1.15rem; color: #1e3a8a; margin-top: 1.5rem; margin-bottom: 0.5rem;">2.2.1. Arquitectura de Motores Headless v3.3.0, Integración Multiresolución (OGC DGGS / H3) y Separación Online vs. Precalculado</h3>
+        <h3 style="font-size: 1.15rem; color: #1e3a8a; margin-top: 1.5rem; margin-bottom: 0.5rem;">2.2.1. Arquitectura de Motores Headless v3.3.1, Integración Multiresolución (OGC DGGS / H3) y Separación Online vs. Precalculado</h3>
         <p style="margin-bottom: 12px;">
             Para sortear las severas restricciones de conectividad y capacidad de cómputo del agro rural chileno sin sacrificar el rigor de la física continua, <strong>AgriTwin v3.3.0</strong> implementa un <strong>desacople estricto entre ocho motores biofísicos headless</strong> (<code>richards-monica-engine.cjs</code>, <code>soil-water-engine.cjs</code>, <code>basin-hydrology-engine.cjs</code>, <code>crop-suitability-engine.cjs</code>, <code>data-cube-engine.cjs</code>, <code>stac-cog-client.cjs</code>, <code>spiffs-wal-shadow.cjs</code> y <code>tactical-surface-engine.cjs</code>) servidos desde <code>agritwin/server.cjs</code> (puerto <code>7777</code>), completamente aislados del auditor visual <strong>AgriTwin VSD Standalone</strong> (<code>agritwin-vsd/</code>, puerto <code>7799</code>, 0 bytes en producción).
         </p>
@@ -1292,21 +1322,28 @@
             <li><strong>Capa Continua en Vivo (Atmósfera, Helada, Viento y NDVI):</strong> Renderizado continuo bajo el <em>Patrón Windy</em> (satélite monocromo + rampas científicas de Fabio Crameri). Resuelve en &lt;100 ms balance radiativo nocturno <strong>Stefan-Boltzmann + Brutsaert (1975)</strong> acoplado a <strong>HAND</strong> (<code>/api/simulation/frost</code>), escalamiento <strong>Clausius-Clapeyron (+ΔT)</strong>, amortiguación <strong>Keyline</strong> y cortafuegos <strong>WUI / Byram</strong> (<code>/api/simulation/basin-scenarios</code>).</li>
             <li><strong>Grilla Discreta Oficial OGC DGGS / H3 (<code>h3-js</code> sobre 122.070 ha):</strong> <code>crop-suitability-engine.cjs</code> tesela la macro-cuenca Maule Sur sin huecos mediante <strong>358 hexágonos H3 Res 7</strong> (~516 ha), subdividiendo el área visible a <strong>Res 8</strong> (~74 ha) y <strong>Res 9</strong> (~10,5 ha, compatible 1:1 con <strong>ISRIC SoilGrids 2.0 a 250 m</strong>). Al clic (<code>/api/h3/cell/:h3Id</code>) proyecta el borde del hexágono padre, consulta SoilGrids con caché en disco, calcula <strong>Aptitud de Cultivos (0–100%)</strong> e instancia <strong>MONICA Richards 1D</strong>.</li>
             <li><strong>Asimilación Progresiva Kalman (Prior → Posterior):</strong> Construye línea base con clima + satélite + suelo y expone <code>POST /api/simulation/assimilate</code> (<code>assimilateObservation</code> + <code>kalmanUpdate</code>) para corregir el modelo al ingresar lecturas reales de sondas LoRa o calicatas.</li>
-            <li><strong>Separación Online (:7777) vs. Orquestador Modular Offline (<code>scripts/offline-pipelines/run_all.py</code>) y Gobernanza Continua (Figura 25):</strong> Los pre-cálculos geoespaciales pesados se ejecutan en batch idempotente fuera de Node.js mediante <code>run_all.py</code>. El Paso 1 (<code>step_01_h3_dem_hand.py</code>) precalcula elevación real, pendiente y <strong>HAND</strong> desde <strong>Copernicus DEM GLO-90</strong> para <strong>521 celdas H3</strong> (<code>agritwin/data/precomputed/h3_dem_hand.json</code>) y publica <code>pipeline_manifest.json</code> (consultable y ejecutable en caliente vía <code>GET/POST /api/pipelines/*</code> desde el Vault <code>#docs-dggs</code>). Los pasos raster 2D (D8 12,5 m, Rothermel 2D, Saint-Venant 2D, Theobald) quedan declarados en el manifiesto como <code>planned</code>, con auditoría standalone en <strong>AgriTwin VSD (:7799)</strong>.</li>
+            <li><strong>Separación Online (:7777) vs. Orquestador Modular Offline (<code>scripts/offline-pipelines/run_all.py</code>) y Gobernanza Continua (Figura 1):</strong> Los pre-cálculos geoespaciales pesados se ejecutan en batch idempotente fuera de Node.js mediante <code>run_all.py</code>. El Paso 1 (<code>step_01_h3_dem_hand.py</code>) precalcula elevación real, pendiente y <strong>HAND</strong> desde <strong>Copernicus DEM GLO-90</strong> para <strong>521 celdas H3</strong> (<code>agritwin/data/precomputed/h3_dem_hand.json</code>) y publica <code>pipeline_manifest.json</code> (consultable y ejecutable en caliente vía <code>GET/POST /api/pipelines/*</code> desde el Vault <code>#docs-dggs</code>). Los pasos raster 2D (D8 12,5 m, Rothermel 2D, Saint-Venant 2D, Theobald) quedan declarados en el manifiesto como <code>planned</code>, con auditoría standalone en <strong>AgriTwin VSD (:7799)</strong>.</li>
         </ul>
 
-        <figure style="margin: 18px 0; text-align: center;">
-            <img src="figures/fig25_software_validation_governance.png" alt="Figura 25: Arquitectura de Gobernanza Online/Offline y Validación Continua" style="width: 100%; max-width: 820px; border: 1px solid #cbd5e1; border-radius: 6px;">
-            <figcaption style="font-size: 0.85rem; color: #334155; margin-top: 6px; text-align: left;"><strong>Figura 25: Arquitectura Metodológica de Gobernanza, Orquestación Offline (<code>run_all.py</code>) y Validación Continua en AgriTwin v3.3.1.</strong> Integración entre fuentes reales, orquestador offline, motores en vivo (<code>:7777</code>), auditoría standalone VSD (<code>:7799</code>) y persistencia Kalman (<code>kalman_state.json</code>).</figcaption>
+        <figure class="figure-card">
+            <img src="figures/fig25_software_validation_governance.png" alt="Figura 1: Arquitectura de Gobernanza Online/Offline y Validación Continua">
+            <figcaption class="figure-caption">
+                <strong>Figura 1: Arquitectura Metodológica de Gobernanza, Orquestación Offline (<code>run_all.py</code>) y Validación Continua en AgriTwin v3.3.1.</strong> Integración entre fuentes reales, orquestador offline, motores en vivo (<code>:7777</code>), auditoría standalone VSD (<code>:7799</code>) y persistencia Kalman (<code>kalman_state.json</code>).
+            </figcaption>
         </figure>
 
-        <figure style="margin: 18px 0; text-align: center;">
-            <img src="figures/fig19_dggs_h3_basin_coverage.png" alt="Figura 19: Soporte Espacial OGC DGGS / H3" style="width: 100%; max-width: 820px; border: 1px solid #cbd5e1; border-radius: 6px;">
-            <figcaption style="font-size: 0.85rem; color: #334155; margin-top: 6px; text-align: left;"><strong>Figura 19: Soporte Espacial Oficial OGC DGGS / H3 (<code>h3-js</code>) sobre 122.070 ha.</strong> (A) 358 hexágonos H3 Res 7 sin huecos ni traslapes sobre Maule Sur. (B) Subdivisión H3 Res 9 (~10,5 ha, compatible con ISRIC SoilGrids 250 m) con borde del hexágono padre H3 Res 8 al clic.</figcaption>
+        <p>La <strong>Figura 2</strong> ilustra la cobertura jerárquica oficial OGC DGGS / H3 (<code>h3-js</code>) sobre las 122.070 ha del Maule Sur y el corredor predial, mientras que la <strong>Figura 3</strong> cuantifica el error representacional COSP/MAUP que justifica el soporte híbrido Res 7 / Res 9.</p>
+        <figure class="figure-card">
+            <img src="figures/fig19_dggs_h3_basin_coverage.png" alt="Figura 2: Soporte Espacial OGC DGGS / H3">
+            <figcaption class="figure-caption">
+                <strong>Figura 2: Soporte Espacial Oficial OGC DGGS / H3 (<code>h3-js</code>) sobre 122.070 ha.</strong> (A) 358 hexágonos H3 Res 7 sin huecos ni traslapes sobre Maule Sur. (B) Subdivisión H3 Res 9 (~10,5 ha, compatible con ISRIC SoilGrids 250 m) con borde del hexágono padre H3 Res 8 al clic.
+            </figcaption>
         </figure>
-        <figure style="margin: 18px 0; text-align: center;">
-            <img src="figures/fig20_cosp_maup_scale_error.png" alt="Figura 20: COSP/MAUP y Estándar Híbrido" style="width: 100%; max-width: 820px; border: 1px solid #cbd5e1; border-radius: 6px;">
-            <figcaption style="font-size: 0.85rem; color: #334155; margin-top: 6px; text-align: left;"><strong>Figura 20: Problema COSP/MAUP y Justificación del Estándar Híbrido.</strong> (A) Crecimiento del error representativo al mezclar escalas de 10 m a 9 km sin remuestreo físico. (B) Presupuesto de latencia (&lt;400 ms) que fundamenta la separación entre cómputo en vivo (:7777) y pipelines precalculados offline.</figcaption>
+        <figure class="figure-card">
+            <img src="figures/fig20_cosp_maup_scale_error.png" alt="Figura 3: COSP/MAUP y Estándar Híbrido">
+            <figcaption class="figure-caption">
+                <strong>Figura 3: Problema COSP/MAUP y Justificación del Estándar Híbrido.</strong> (A) Crecimiento del error representativo al mezclar escalas de 10 m a 9 km sin remuestreo físico. (B) Presupuesto de latencia (&lt;400 ms) que fundamenta la separación entre cómputo en vivo (:7777) y pipelines precalculados offline.
+            </figcaption>
         </figure>
 
         <h3 style="font-size: 1.15rem; color: #1e3a8a; margin-top: 1.5rem; margin-bottom: 0.5rem;">2.2.2. Superación del Modelo de Cubeta Única: Solver Numérico Richards 1D-MONICA Multicapa</h3>
@@ -1315,9 +1352,12 @@
 $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\theta) \left( \frac{\partial \psi}{\partial z} + 1 \right) \right] - S(z, t)$$
             discretizado verticalmente en estratos acoplados con curvas constitutivas de Campbell parametrizadas desde ISRIC SoilGrids 2.0, extracción radicular de cuatro umbrales de Feddes y cinética de nitrógeno ($NO_3^-$) de Michaelis-Menten:
         </p>
-        <figure style="margin: 18px 0; text-align: center;">
-            <img src="figures/fig21_soilgrids_monica_suitability.png" alt="Figura 21: SoilGrids 2.0 -> MONICA 1D -> Aptitud" style="width: 100%; max-width: 820px; border: 1px solid #cbd5e1; border-radius: 6px;">
-            <figcaption style="font-size: 0.85rem; color: #334155; margin-top: 6px; text-align: left;"><strong>Figura 21: Cadena Edáfica en Celda H3 Res 9 (ISRIC SoilGrids 2.0 → Campbell/MONICA 1D → Aptitud de Cultivos).</strong> (A) Curva constitutiva de potencial mátrico $|\psi(\theta)|$ de Campbell. (B) Aptitud (0–100%) con bandas de sensibilidad ante incertidumbre edáfica (±5% arcilla, ±0,3 pH).</figcaption>
+        <p>El acoplamiento operativo desde las propiedades edafológicas de ISRIC SoilGrids 2.0 hasta el perfil hidráulico de 5 estratos y el índice de aptitud de cultivo se sintetiza en la <strong>Figura 4</strong>.</p>
+        <figure class="figure-card">
+            <img src="figures/fig21_soilgrids_monica_suitability.png" alt="Figura 4: SoilGrids 2.0 -> MONICA 1D -> Aptitud">
+            <figcaption class="figure-caption">
+                <strong>Figura 4: Cadena Edáfica en Celda H3 Res 9 (ISRIC SoilGrids 2.0 → Campbell/MONICA 1D → Aptitud de Cultivos).</strong> (A) Curva constitutiva de potencial mátrico $|\psi(\theta)|$ de Campbell. (B) Aptitud (0–100%) con bandas de sensibilidad ante incertidumbre edáfica (±5% arcilla, ±0,3 pH).
+            </figcaption>
         </figure>
 
         <div class="formula-card">
@@ -1472,7 +1512,7 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
         <p>
             <strong>1. Forzamiento Sinóptico, Escalamiento Clausius-Clapeyron y Lluvia sobre Nieve (Rain-on-Snow):</strong> El transporte troposférico integrado de vapor de agua ($IVT = \frac{1}{g} \int_{p_s}^{p_{\text{top}}} q \cdot \mathbf{u} \, dp > 800\text{ kg}\cdot\text{m}^{-1}\cdot\text{s}^{-1}$) impulsa lluvias torrenciales cálidas sobre cuencas andinas con Isoterma $0^\circ\text{C}$ elevada. La masa de vapor se amplifica termodinámicamente según la ley de Clausius-Clapeyron:
             $$P_{CC}(t) = P_{\text{base}}(t) \cdot \exp(\alpha_{CC} \cdot \Delta T_{\text{atm}}), \qquad z_{0^\circ\text{C}}(\Delta T) = z_{0^\circ\text{C},\text{base}} + \frac{\Delta T_{\text{atm}}}{\Gamma_m}$$
-            donde $\alpha_{CC} \approx 0.068\,\text{K}^{-1}$ ($\sim 7\%/^\circ\text{C}$ diario) y hasta $\sim 12\%/^\circ\text{C}$ en intensidades horarias super-CC convectivas; $\Gamma_m = 0.0065\,^\circ\text{C/m}$ es el gradiente adiabático húmedo. El ascenso térmico ($\Delta z_{0^\circ\text{C}} \approx +385\text{ m}$ por cada $+2.5\,^\circ\text{C}$) transforma cumbres nivales en superficies pluviales líquidas activas. La tasa de fusión nival por calor latente y advección térmica se formula como:
+            donde $\alpha_{CC} \approx 0.068\,\text{K}^{-1}$ ($\sim 7\%/^\circ\text{C}$ diario) y hasta $\sim 12\%/^\circ\text{C}$ en intensidades horarias super-CC convectivas; $\Gamma_m = 0.0065\,{}^\circ\text{C/m}$ es el gradiente adiabático húmedo. El ascenso térmico ($\Delta z_{0^\circ\text{C}} \approx +385\text{ m}$ por cada $+2.5\,{}^\circ\text{C}$) transforma cumbres nivales en superficies pluviales líquidas activas. La tasa de fusión nival por calor latente y advección térmica se formula como:
             $$M_{\text{nieve}} = c_{\text{melt}} \cdot (T_{\text{aire}} - T_0) + \frac{P \cdot \rho_w \cdot c_w \cdot (T_{\text{lluvia}} - 0)}{\rho_w \cdot L_f}$$
             sumando entre un $35\%$ y un $45\%$ de volumen líquido adicional a la escorrentía superficial en cabeceras cordilleranas.
         </p>
@@ -1489,12 +1529,13 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
             <strong>4. Doctrina del Receptor Fluvial y Amortiguación Keyline:</strong> La evaluación del riesgo se ancla en el Cono de Cuenca Aportante ($\Omega_{\text{cuenca}}$) aguas arriba de la propiedad. En llanuras agrícolas intermedias (ej. Fundo Meniel en Río Longaví), la red de zanjas Keyline amortigua la onda de crecida al almacenar escorrentía por infiltración forzada ($\Delta V \approx 18.500\text{ m}^3$), atenuando el calado punta en $-14\text{ cm}$ y previniendo el colapso de infraestructuras críticas.
         </p>
 
-        <div style="margin: 2rem 0; text-align: center;">
-            <img src="figures/fig16_clausius_clapeyron_isotherm_scaling.png" alt="Figura 16: Termodinámica de Clausius-Clapeyron, Ascenso de Isoterma 0°C y Amortiguación Keyline" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
-            <p style="font-size: 11.5px; color: #475569; margin-top: 8px; text-align: left; line-height: 1.5;">
-                <strong>Figura 16: Termodinámica de Clausius-Clapeyron, Ascenso de Isoterma 0°C y Amortiguación Keyline en Crecidas Aluviales (Script R Canónico: <code>scripts/r_v3_2_physics_thermo_vorticity_benchmark.R</code>).</strong> (A) Amplificación de masa de vapor atmosférico según Clausius-Clapeyron: escalamiento de 24h ($+6.8\%/^\circ\text{C}$) frente a super-CC en intensidades horarias pico ($+11.8\%/^\circ\text{C}$). En el río atmosférico del Maule 2023 ($\Delta T = +2.5\,^\circ\text{C}$), el forzante evaporativo se incrementó en $+34.3\%$. (B) Ascenso altitudinal de la Isoterma $0^\circ\text{C}$ desde $2.200\text{ m}$ a $2.585\text{ m.s.n.m.}$, expandiendo la superficie pluvial líquida activa del $69.5\%$ al $82.5\%$ de la cuenca andina. (C) Respuesta hidrológica comparativa en Río Longaví: el hidrograma con escalamiento CC amplifica el caudal pico de $85.0\text{ m}^3/\text{s}$ a $135.6\text{ m}^3/\text{s}$ ($+59.6\%$), mientras que la red de zanjas y tranque Keyline de $18.500\text{ m}^3$ disipa el pico a $105.2\text{ m}^3/\text{s}$ (atenuación de $-22.4\%$) y gana $+2.4\text{ horas}$ de retardo para evacuación.
-            </p>
-        </div>
+        <p>El efecto acoplado del escalamiento termodinámico de Clausius-Clapeyron, el ascenso de la isoterma $0\,{}^\circ\text{C}$ y la amortiguación hidráulica Keyline se detalla en la <strong>Figura 5</strong>.</p>
+        <figure class="figure-card">
+            <img src="figures/fig16_clausius_clapeyron_isotherm_scaling.png" alt="Figura 5: Termodinámica de Clausius-Clapeyron, Ascenso de Isoterma 0°C y Amortiguación Keyline">
+            <figcaption class="figure-caption">
+                <strong>Figura 5: Termodinámica de Clausius-Clapeyron, Ascenso de Isoterma 0°C y Amortiguación Keyline en Crecidas Aluviales (Script R Canónico: <code>scripts/r_v3_2_physics_thermo_vorticity_benchmark.R</code>).</strong> (A) Amplificación de masa de vapor atmosférico según Clausius-Clapeyron: escalamiento de 24h ($+6.8\%/^\circ\text{C}$) frente a super-CC en intensidades horarias pico ($+11.8\%/^\circ\text{C}$). En el río atmosférico del Maule 2023 ($\Delta T = +2.5\,{}^\circ\text{C}$), el forzante evaporativo se incrementó en $+34.3\%$. (B) Ascenso altitudinal de la Isoterma $0^\circ\text{C}$ desde $2.200\text{ m}$ a $2.585\text{ m.s.n.m.}$, expandiendo la superficie pluvial líquida activa del $69.5\%$ al $82.5\%$ de la cuenca andina. (C) Respuesta hidrológica comparativa en Río Longaví: el hidrograma con escalamiento CC amplifica el caudal pico de $85.0\text{ m}^3/\text{s}$ a $135.6\text{ m}^3/\text{s}$ ($+59.6\%$), mientras que la red de zanjas y tranque Keyline de $18.500\text{ m}^3$ disipa el pico a $105.2\text{ m}^3/\text{s}$ (atenuación de $-22.4\%$) y gana $+2.4\text{ horas}$ de retardo para evacuación.
+            </figcaption>
+        </figure>
         <h3 style="font-size: 1.15rem; color: #1e3a8a; margin-top: 1.5rem; margin-bottom: 0.5rem;">2.2.8. Formalización Matemática de los Operadores Dinámicos de Mitigación Local como Condiciones de Borde en Ecuaciones Diferenciales</h3>
         <p>
             Para erradicar representaciones estáticas ad-hoc o puramente cosméticas heredadas del SIG tradicional, las intervenciones de diseño agroecológico (Keyline y Fajas WUI) se formalizan en AgriTwin como <strong>operadores biofísicos dinámicos integrados en ecuaciones diferenciales en derivadas parciales (EDPs)</strong>:
@@ -1528,12 +1569,13 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
             $$K_s(t) = \begin{cases} 1.0, & D_r(t) \le RAW \\[6pt] \dfrac{TAW - D_r(t)}{(1 - p) \cdot TAW} = \dfrac{\theta(z_3, t) - \theta_{\text{WP}}}{\theta_{\text{RAW}} - \theta_{\text{WP}}}, & RAW < D_r(t) < TAW \\[6pt] 0.0, & D_r(t) \ge TAW \end{cases}$$
         </p>
 
-        <div style="margin: 2rem 0; text-align: center;">
-            <img src="figures/fig10_virtual_sensor_spac_inference.png" alt="Figura 10: Metodología del Sensor Virtual Biofísico e Inferencia Subsuperficial SPAC" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
-            <p style="font-size: 11.5px; color: #475569; margin-top: 8px; text-align: left; line-height: 1.5;">
-                <strong>Figura 10: Metodología del Sensor Virtual Biofísico e Inferencia Subsuperficial en el Continuo SPAC (Script R Canónico: <code>scripts/r_virtual_sensors_spac.R</code>).</strong> (A) Forzamiento de Borde Superior: Asimilación BOA de Sentinel-2 L2A ($NDVI \to K_{cb}$) combinada con demanda horaria Penman-Monteith ($\mathcal{ET}_0$). (B) Dinámica Estratigráfica Vadosa: Evolución continua de la humedad volumétrica $\theta$ en los 4 estratos del perfil resolviendo Richards 1D / Dual FAO-56. (C) Validación Ground-Truth: Comparación ciega entre el Sensor Virtual puro (sin cables) y la telemetría real de una sonda física FDR en zona radicular ($z = 40\text{ cm}$), alcanzando $KGE = 0.962$, $NSE = 0.958$ y $RMSE = 0.78\%$.
-            </p>
-        </div>
+        <p>La arquitectura de inferencia subsuperficial en el continuo SPAC mediante sensores virtuales se esquematiza en la <strong>Figura 6</strong>.</p>
+        <figure class="figure-card">
+            <img src="figures/fig10_virtual_sensor_spac_inference.png" alt="Figura 6: Metodología del Sensor Virtual Biofísico e Inferencia Subsuperficial SPAC">
+            <figcaption class="figure-caption">
+                <strong>Figura 6: Metodología del Sensor Virtual Biofísico e Inferencia Subsuperficial en el Continuo SPAC (Script R Canónico: <code>scripts/r_virtual_sensors_spac.R</code>).</strong> (A) Forzamiento de Borde Superior: Asimilación BOA de Sentinel-2 L2A ($NDVI \to K_{cb}$) combinada con demanda horaria Penman-Monteith ($\mathcal{ET}_0$). (B) Dinámica Estratigráfica Vadosa: Evolución continua de la humedad volumétrica $\theta$ en los 4 estratos del perfil resolviendo Richards 1D / Dual FAO-56. (C) Validación Ground-Truth: Comparación ciega entre el Sensor Virtual puro (sin cables) y la telemetría real de una sonda física FDR en zona radicular ($z = 40\text{ cm}$), alcanzando $KGE = 0.962$, $NSE = 0.958$ y $RMSE = 0.78\%$.
+            </figcaption>
+        </figure>
 
         <h3 style="font-size: 1.15rem; color: #1e3a8a; margin-top: 1.5rem; margin-bottom: 0.5rem;">2.2.10. Malla Hexagonal Adaptativa AMR (Adaptive Mesh Refinement N1 a N4) y Conservación de Masa</h3>
         <p>
@@ -1604,12 +1646,13 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
             <strong>Justificación de la Franja Biológica Multiestrato:</strong> La ecuación (8) revela que un cortafuego mineral de $10\text{--}20\,\text{m}$ es inútil frente a intensidades $I_B > 4,\!000\,\text{kW}\cdot\text{m}^{-1}$, donde $D_{\text{spot}}$ supera $1.5\,\text{km}$. La solución regenerativa adoptada en AgriTwin consiste en una faja multiestrato con dosel cerrado de bosque esclerófilo hidratado que captura físicamente las pavesas en vuelo y rompe el perfil de viento $U_{10}$, impidiendo la sustentación aerodinámica de los carbones encendidos.
         </p>
 
-        <div style="margin: 2rem 0; text-align: center;">
-            <img src="figures/fig18_fire_vorticity_whirl_spotting.png" alt="Figura 18: Cinemática de Vorticidad Pirogénica, Cizalladura Vertical y Balística de Pavesas" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
-            <p style="font-size: 11.5px; color: #475569; margin-top: 8px; text-align: left; line-height: 1.5;">
-                <strong>Figura 18: Cinemática de Vorticidad Pirogénica, Cizalladura Vertical y Balística de Pavesas en la Interfase WUI (Script R Canónico: <code>scripts/r_v3_2_physics_thermo_vorticity_benchmark.R</code>).</strong> (A) Espacio de fase entre la intensidad lineal de Byram ($I_B$) y la cizalladura vertical de capa baja ($S_{0-1}$), definiendo el umbral crítico ($I_B \ge 3.000\,\text{kW/m}$ y $S_{0-1} \ge 12\,\text{m/s}$) donde la corriente ascendente inclina la vorticidad horizontal para formar torbellinos de fuego (*fire whirls* con $\Omega_{\text{vortex}} \in [1.0, 3.2]$). (B) Curva de probabilidad de salto de pavesas $P_{\text{spotting}}$ frente al ancho de la faja cortafuego: la faja canónica de $45\,\text{m}$ retiene el $81.3\%$ bajo viento advectivo moderado, pero colapsa al $94.0\%$ de penetración bajo piro-vórtice activo. (C) Distribución probabilística de eyección balística validada contra la telemetría satelital dNBR: reproduce los focos secundarios a $1.85\,\text{km}$ en Achupallas (Viña del Mar 2024) y el salto aéreo de $2.40\,\text{km}$ sobre el cauce del Río Biobío (Santa Juana 2023).
-            </p>
-        </div>
+        <p>La dinámica de vorticidad piro-convectiva y proyección balística de pavesas que genera focos secundarios se representa en la <strong>Figura 7</strong>.</p>
+        <figure class="figure-card">
+            <img src="figures/fig18_fire_vorticity_whirl_spotting.png" alt="Figura 7: Cinemática de Vorticidad Pirogénica, Cizalladura Vertical y Balística de Pavesas">
+            <figcaption class="figure-caption">
+                <strong>Figura 7: Cinemática de Vorticidad Pirogénica, Cizalladura Vertical y Balística de Pavesas en la Interfase WUI (Script R Canónico: <code>scripts/r_v3_2_physics_thermo_vorticity_benchmark.R</code>).</strong> (A) Espacio de fase entre la intensidad lineal de Byram ($I_B$) y la cizalladura vertical de capa baja ($S_{0-1}$), definiendo el umbral crítico ($I_B \ge 3.000\,\text{kW/m}$ y $S_{0-1} \ge 12\,\text{m/s}$) donde la corriente ascendente inclina la vorticidad horizontal para formar torbellinos de fuego (*fire whirls* con $\Omega_{\text{vortex}} \in [1.0, 3.2]$). (B) Curva de probabilidad de salto de pavesas $P_{\text{spotting}}$ frente al ancho de la faja cortafuego: la faja canónica de $45\,\text{m}$ retiene el $81.3\%$ bajo viento advectivo moderado, pero colapsa al $94.0\%$ de penetración bajo piro-vórtice activo. (C) Distribución probabilística de eyección balística validada contra la telemetría satelital dNBR: reproduce los focos secundarios a $1.85\,\text{km}$ en Achupallas (Viña del Mar 2024) y el salto aéreo de $2.40\,\text{km}$ sobre el cauce del Río Biobío (Santa Juana 2023).
+            </figcaption>
+        </figure>
 
         <h3 style="font-size: 1.15rem; color: #1e3a8a; margin-top: 1.5rem; margin-bottom: 0.5rem;">2.3.3. Envolvente Bidimensional Fons-Rothermel, Principio de Huygens y Arquitectura de Incendios Multidiurnos</h3>
         <p>
@@ -1623,7 +1666,7 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
         </p>
         <p>
             <strong>Los Cuatro Pilares de la Arquitectura Pirogénica para Incendios Multidiurnos ($T+24\text{h}$ a $T+72\text{h}$):</strong><br>
-            <strong>1. Modulación Diurna/Nocturna y Freno Biofísico por $\text{DFMC}$：</strong> La propagación explosiva de copas requiere $T > 33\,^\circ\text{C}$ y $\text{HR} < 20\%$. Durante la noche, el descenso térmico eleva la humedad relativa sobre el $75\text{--}80\%$, incrementando la humedad del combustible fino muerto:
+            <strong>1. Modulación Diurna/Nocturna y Freno Biofísico por $\text{DFMC}$：</strong> La propagación explosiva de copas requiere $T > 33\,{}^\circ\text{C}$ y $\text{HR} < 20\%$. Durante la noche, el descenso térmico eleva la humedad relativa sobre el $75\text{--}80\%$, incrementando la humedad del combustible fino muerto:
             $$\text{DFMC}(t) \approx 0.03 + 0.262 \cdot \left(\frac{\text{HR}(t)}{100}\right) - 0.00104 \cdot T(t) \quad [\text{fracción de masa}]$$
             Cuando $\text{DFMC} > 0.16$ ($\text{HR} > 80\%$), el calor de reacción colapsa ($I_{rx} \to 0$), extinguiendo el frente activo y reduciendo la tasa a rescoldos de suelo (<em>smoldering</em>, $<0.05\text{ km/h}$) en quebradas abrigadas. La re-ignición ocurre al mediodía del Día 2 cuando $\text{DFMC} < 0.05$.<br>
             <strong>2. Asimilación Continua en Ciclo Cerrado (<em>Data Assimilation &amp; Nudging</em>):</strong> Para evitar la divergencia en simulaciones multidiurnas, el gemelo re-ancla periódicamente (cada 6 a 12 horas) el perímetro activo contra las anomalías térmicas satelitales (NASA FIRMS VIIRS 375m, GOES-16 y Sentinel-2). Los nodos contenidos por barreras o combate se desactivan, y se inyectan nuevos focos secundarios nacidos de pavesas a larga distancia.<br>
@@ -1687,19 +1730,20 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
         </div>
 
         <p>
-            <strong>Desagregación Térmica (Downscaling) sin Sensor Infrarrojo Térmico Directo:</strong> Dado que Sentinel-2 opera en el espectro óptico/SWIR sin canal térmico (TIR), la temperatura de suelo $T_{\text{suelo}}$ se deriva desagregando el campo $T_{\text{skin}}$ de ERA5-Land (9 km) acoplado al DEM de 30 m mediante el gradiente adiabático vertical ($\Gamma = -6.5\,^\circ\text{C}/\text{km}$) y modulado por la cobertura vegetal ($f_c$) y albedo de Sentinel-2, permitiendo resolver el balance radiativo predial a 30 metros de resolución continua.
+            <strong>Desagregación Térmica (Downscaling) sin Sensor Infrarrojo Térmico Directo:</strong> Dado que Sentinel-2 opera en el espectro óptico/SWIR sin canal térmico (TIR), la temperatura de suelo $T_{\text{suelo}}$ se deriva desagregando el campo $T_{\text{skin}}$ de ERA5-Land (9 km) acoplado al DEM de 30 m mediante el gradiente adiabático vertical ($\Gamma = -6.5\,{}^\circ\text{C}/\text{km}$) y modulado por la cobertura vegetal ($f_c$) y albedo de Sentinel-2, permitiendo resolver el balance radiativo predial a 30 metros de resolución continua.
         </p>
 
         <p>
             <strong>Justificación de la Cobertura Vegetal Viva:</strong> En suelos desnudos o desprovistos de vegetación, la radiación neta de onda larga escapa libremente hacia el espacio exterior ($R_{nl} > 80\,\text{W}\cdot\text{m}^{-2}$), causando caídas térmicas abruptas en superficie. Bajo cubiertas mulch o doseles agroforestales densos promovidos por el diseño regenerativo, el factor de vista de cielo se reduce drásticamente, atrapando la radiación infrarroja y manteniendo la temperatura foliar entre $2^\circ\text{C}$ y $3^\circ\text{C}$ por encima del umbral letal de congelación.
         </p>
 
-        <div style="margin: 2rem 0; text-align: center;">
-            <img src="figures/fig17_stefan_boltzmann_catabatic_frost.png" alt="Figura 17: Física del Balance Radiativo Nocturno, Emisividad Atmosférica y Drenaje Catabático" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
-            <p style="font-size: 11.5px; color: #475569; margin-top: 8px; text-align: left; line-height: 1.5;">
-                <strong>Figura 17: Física del Balance Radiativo Nocturno, Emisividad Atmosférica y Drenaje Catabático (Script R Canónico: <code>scripts/r_v3_2_physics_thermo_vorticity_benchmark.R</code>).</strong> (A) Tasa de pérdida neta de onda larga $R_{nl}$ ($\text{W/m}^2$) gobernada por Stefan-Boltzmann y la contra-radiación de cielo claro de Brutsaert (1975): bajo cielo despejado ($N=0$) y aire seco ($\text{HR}=40\%$), la emisión al espacio alcanza $82\,\text{W/m}^2$, forzando una severa desacumulación térmica. (B) Perfil microclimático a nivel de suelo/yema ($T_{\text{skin}}$) a lo largo del gradiente topográfico HAND: a las 05:30 AM con $T_{\text{aire,2m}} = +2.8\,^\circ\text{C}$, el drenaje catabático en calma empoza aire gélido en los fondos de vaguada ($\text{HAND} < 3\,\text{m}$), desplomando la superficie a $-1.62\,^\circ\text{C}$ e induciendo helada destructiva. En contraste, la ladera protegida con mulch orgánico al $80\%$ amortigua la conducción y mantiene $T_{\text{skin}} = +0.94\,^\circ\text{C}$, garantizando confort térmico y preservando los brotes frutales.
-            </p>
-        </div>
+        <p>El balance radiativo nocturno de onda larga acoplado al drenaje catabático sobre depresiones topográficas HAND se ilustra en la <strong>Figura 8</strong>.</p>
+        <figure class="figure-card">
+            <img src="figures/fig17_stefan_boltzmann_catabatic_frost.png" alt="Figura 8: Física del Balance Radiativo Nocturno, Emisividad Atmosférica y Drenaje Catabático">
+            <figcaption class="figure-caption">
+                <strong>Figura 8: Física del Balance Radiativo Nocturno, Emisividad Atmosférica y Drenaje Catabático (Script R Canónico: <code>scripts/r_v3_2_physics_thermo_vorticity_benchmark.R</code>).</strong> (A) Tasa de pérdida neta de onda larga $R_{nl}$ ($\text{W/m}^2$) gobernada por Stefan-Boltzmann y la contra-radiación de cielo claro de Brutsaert (1975): bajo cielo despejado ($N=0$) y aire seco ($\text{HR}=40\%$), la emisión al espacio alcanza $82\,\text{W/m}^2$, forzando una severa desacumulación térmica. (B) Perfil microclimático a nivel de suelo/yema ($T_{\text{skin}}$) a lo largo del gradiente topográfico HAND: a las 05:30 AM con $T_{\text{aire,2m}} = +2.8\,{}^\circ\text{C}$, el drenaje catabático en calma empoza aire gélido en los fondos de vaguada ($\text{HAND} < 3\,\text{m}$), desplomando la superficie a $-1.62\,{}^\circ\text{C}$ e induciendo helada destructiva. En contraste, la ladera protegida con mulch orgánico al $80\%$ amortigua la conducción y mantiene $T_{\text{skin}} = +0.94\,{}^\circ\text{C}$, garantizando confort térmico y preservando los brotes frutales.
+            </figcaption>
+        </figure>
 
         <h2 class="section-title">2.5. Termodinámica Convectiva, Cizalladura Vertical y Entornos Severos HSLC</h2>
 
@@ -1905,7 +1949,9 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
             La ejecución del banco de pruebas experimental sobre las series hidrométricas de la DGA, los registros agroclimáticos de AGROMET-INIA y las misiones Sentinel-2 L2A arrojó la siguiente matriz de desempeño validada:
         </p>
 
-        <table class="data-table">
+                <p class="table-caption"><strong>Tabla 2.</strong> Matriz consolidada de desempeño agro-hidrológico, incertidumbre y resiliencia predial (Cuencas Maule Sur y arquetipos).</p>
+        <div class="table-scroll">
+<table class="data-table">
             <thead>
                 <tr>
                     <th>Cuenca / Sitio Evaluado</th>
@@ -1947,6 +1993,7 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
                 </tr>
             </tbody>
         </table>
+        </div>
 
                         <h2 class="section-title">3.2. Contrastación de la Hipótesis 1 H1: La Escala de Cuenca Salva al Predio</h2>
         <ul>
@@ -1957,29 +2004,29 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
         </ul>
 
         <p>
-            El contraste empírico de $H_1$ se sustenta en la respuesta hidrológica integrada a escala de macro-cuenca frente a las mediciones oficiales de aforo fluvial de la Dirección General de Aguas (DGA), tal como se evidencia en la Figura 1.
+            El contraste empírico de $H_1$ se sustenta en la respuesta hidrológica integrada a escala de macro-cuenca frente a las mediciones oficiales de aforo fluvial de la Dirección General de Aguas (DGA), tal como se evidencia en la Figura 9.
         </p>
 
         <!-- FIGURA 1 -->
-        <div class="figure-card">
-            <img src="figures/fig1_multisite_hydro_benchmark.png" alt="Figura 1: Validación Hidrológica Ciega Multi-Sitio">
-            <div class="figure-caption">
-                <strong>Figura 1: Validación Hidrológica Ciega Multi-Sitio (Split-Sample Benchmark 2022-2025).</strong> Comparación entre la serie de caudal observado oficial de la DGA, la predicción del gemelo digital AgriTwin ($SCS\text{-}CN + TWI$) y el modelo agronómico parcelario desacoplado convencional (Control) para las cuencas del Maule Sur (San Manuel, DGA 07352001-3), Río Maipo (El Manzano, DGA 05705001-2) y Río Biobío (Collipulli, DGA 08317001-4). AgriTwin alcanza eficiencias canónicas de $KGE \ge 0.982$ y $NSE \ge 0.988$ con un sesgo relativo reducido en un $92.2\%$ respecto al modelo parcelario.
-            </div>
-        </div>
+        <figure class="figure-card">
+            <img src="figures/fig1_multisite_hydro_benchmark.png" alt="Figura 9: Validación Hidrológica Ciega Multi-Sitio">
+            <figcaption class="figure-caption">
+                <strong>Figura 9: Validación Hidrológica Ciega Multi-Sitio (Split-Sample Benchmark 2022-2025).</strong> Comparación entre la serie de caudal observado oficial de la DGA, la predicción del gemelo digital AgriTwin ($SCS\text{-}CN + TWI$) y el modelo agronómico parcelario desacoplado convencional (Control) para las cuencas del Maule Sur (San Manuel, DGA 07352001-3), Río Maipo (El Manzano, DGA 05705001-2) y Río Biobío (Collipulli, DGA 08317001-4). AgriTwin alcanza eficiencias canónicas de $KGE \ge 0.982$ y $NSE \ge 0.988$ con un sesgo relativo reducido en un $92.2\%$ respecto al modelo parcelario.
+            </figcaption>
+        </figure>
 
         <p>
-            Asimismo, para descartar que la calibración global sobrestimara los caudales en periodos secos o subestimara las crecidas instantáneas, se examinó la distribución acumulada de frecuencias mediante Curvas de Duración de Caudales (FDC) y dispersión logarítmica Q-Q en la estación Río Purapel en Sauzal (Figura 5).
+            Asimismo, para descartar que la calibración global sobrestimara los caudales en periodos secos o subestimara las crecidas instantáneas, se examinó la distribución acumulada de frecuencias mediante Curvas de Duración de Caudales (FDC) y dispersión logarítmica Q-Q en la estación Río Purapel en Sauzal (Figura 10).
         </p>
 
         <!-- FIGURA 5 -->
-        <div class="figure-card">
-            <img src="figures/fig5_flow_duration_curves.png" alt="Figura 5: Curvas de Duración de Caudales FDC y Diagrama Q-Q">
-            <div class="figure-caption">
-                <strong>Figura 5: Validación Empírica en Régimen de Estiaje y Crecidas (FDC y Dispersión Logarítmica Q-Q en Río Purapel).</strong>
+        <figure class="figure-card">
+            <img src="figures/fig5_flow_duration_curves.png" alt="Figura 10: Curvas de Duración de Caudales FDC y Diagrama Q-Q">
+            <figcaption class="figure-caption">
+                <strong>Figura 10: Validación Empírica en Régimen de Estiaje y Crecidas (FDC y Dispersión Logarítmica Q-Q en Río Purapel).</strong>
                 Evaluación en periodo ciego (2017–2020) sobre 1.186 aforos diarios. La Curva de Duración de Caudales demuestra que AgriTwin reproduce con exactitud los extremos de estiaje estival ($Q_{95} \approx 0.18\,\text{m}^3/\text{s}$) y avenidas invernales ($Q_5 \approx 14.5\,\text{m}^3/\text{s}$), corrigiendo el severo desvío sistemático del modelo no acoplado ($R^2 = 0.87, KGE = 0.915$).
-            </div>
-        </div>
+            </figcaption>
+        </figure>
 
         <div style="background:#f0fdf4; border-left:4px solid #16a34a; padding:12px 16px; margin:20px 0; border-radius:4px;">
             <strong>Hilo conductor de la Cuenca al Perfil Radicular Sub-Canopia:</strong><br>
@@ -2008,54 +2055,54 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
         </ul>
 
         <p>
-            La justificación física y matemática de la frugalidad sensorial se demuestra analíticamente en la Figura 2, donde el Análisis de Sensibilidad Global de Sobol aísla los componentes de varianza de primer y orden total sobre las realizaciones estocásticas.
+            La justificación física y matemática de la frugalidad sensorial se demuestra analíticamente en la Figura 11, donde el Análisis de Sensibilidad Global de Sobol aísla los componentes de varianza de primer y orden total sobre las realizaciones estocásticas.
         </p>
 
         <!-- FIGURA 2 -->
-        <div class="figure-card">
-            <img src="figures/fig2_sobol_sensitivity_uq.png" alt="Figura 2: Matriz Canónica de Análisis de Sensibilidad Global de Sobol">
-            <div class="figure-caption">
-                <strong>Figura 2: Matriz Canónica de Análisis de Sensibilidad Global de Sobol (GSA).</strong> Fracción de varianza explicada por los ocho parámetros biofísicos del modelo sobre el balance hídrico y la propagación de incendios en el Maule Sur ($N = 10.000$ realizaciones estocásticas). Se contrasta el índice de primer orden ($S_i$, azul) con el índice de efecto total ($S_{Ti}$, púrpura). Los parámetros dominantes ($ET_0, U, Z_r, K_c$) superan holgadamente el umbral crítico ($S_i > 0.10$), mientras que los parámetros edáficos secundarios pueden congelarse con mínima propagación de error.
-            </div>
-        </div>
+        <figure class="figure-card">
+            <img src="figures/fig2_sobol_sensitivity_uq.png" alt="Figura 11: Matriz Canónica de Análisis de Sensibilidad Global de Sobol">
+            <figcaption class="figure-caption">
+                <strong>Figura 11: Matriz Canónica de Análisis de Sensibilidad Global de Sobol (GSA).</strong> Fracción de varianza explicada por los ocho parámetros biofísicos del modelo sobre el balance hídrico y la propagación de incendios en el Maule Sur ($N = 10.000$ realizaciones estocásticas). Se contrasta el índice de primer orden ($S_i$, azul) con el índice de efecto total ($S_{Ti}$, púrpura). Los parámetros dominantes ($ET_0, U, Z_r, K_c$) superan holgadamente el umbral crítico ($S_i > 0.10$), mientras que los parámetros edáficos secundarios pueden congelarse con mínima propagación de error.
+            </figcaption>
+        </figure>
 
         <p>
-            La interacción de segundo orden ($S_{ij}$) entre los parámetros hidro-edáficos ($CN$ y $K_{\text{sat}}$) confirma la existencia de una cuenca de atracción convexa en la superficie de respuesta (Figura 6), lo cual permite fijar estos parámetros con un número mínimo de calibraciones locales.
+            La interacción de segundo orden ($S_{ij}$) entre los parámetros hidro-edáficos ($CN$ y $K_{\text{sat}}$) confirma la existencia de una cuenca de atracción convexa en la superficie de respuesta (Figura 12), lo cual permite fijar estos parámetros con un número mínimo de calibraciones locales.
         </p>
 
         <!-- FIGURA 6 -->
-        <div class="figure-card">
-            <img src="figures/fig6_sobol_surface_pareto.png" alt="Figura 6: Superficie de Respuesta Paramétrica 2D de Sobol">
-            <div class="figure-caption">
-                <strong>Figura 6: Superficie de Respuesta Paramétrica 2D y Zona de Convergencia de Pareto (Interacción $CN$ vs. $K_{\text{sat}}$).</strong>
+        <figure class="figure-card">
+            <img src="figures/fig6_sobol_surface_pareto.png" alt="Figura 12: Superficie de Respuesta Paramétrica 2D de Sobol">
+            <figcaption class="figure-caption">
+                <strong>Figura 12: Superficie de Respuesta Paramétrica 2D y Zona de Convergencia de Pareto (Interacción $CN$ vs. $K_{\text{sat}}$).</strong>
                 Análisis de interacción de segundo orden ($S_{ij}$). El mapa de contorno evidencia la no-linealidad en la frontera de escorrentía superficial y conductividad hidráulica saturada. El punto amarillo identifica el óptimo global calibrado ($CN = 74.5, K_{\text{sat}} = 14.8\,\text{mm}\cdot\text{h}^{-1}$, logrando $KGE = 0.88$ en el secano interior).
-            </div>
-        </div>
+            </figcaption>
+        </figure>
 
         <p>
-            El colapso de incertidumbre epistémica al incorporar el sensor crítico mínimo se ilustra cuantitativamente en la Figura 3 mediante las funciones de densidad de probabilidad Monte Carlo, evidenciando el rendimiento asintótico casi idéntico entre 1 sonda y 50 sondas.
+            El colapso de incertidumbre epistémica al incorporar el sensor crítico mínimo se ilustra cuantitativamente en la Figura 13 mediante las funciones de densidad de probabilidad Monte Carlo, evidenciando el rendimiento asintótico casi idéntico entre 1 sonda y 50 sondas.
         </p>
 
         <!-- FIGURA 3 -->
-        <div class="figure-card">
-            <img src="figures/fig3_iot_variance_collapse.png" alt="Figura 3: Colapso de Varianza Epistémica bajo el Sensor Crítico Mínimo">
-            <div class="figure-caption">
-                <strong>Figura 3: Colapso de Varianza Epistémica bajo el Sensor Crítico Mínimo (Demostración de $H_3$).</strong> Curvas de densidad de probabilidad obtenidas por simulación Monte Carlo ($N = 10.000$). La transición del modelo sin calibración in-situ (rojo, $\sigma^2 = 2.10$) a la Configuración A con 1 estación de referencia y 1 sonda TDR profunda (verde, $\sigma^2 = 0.048$) colapsa el $86.4\%$ de la varianza epistémica. Desplegar 50 micro-sensores IoT inalámbricos intra-hilera (azul, $\sigma^2 = 0.036$) solo aporta una reducción residual marginal del $4.1\%$, confirmando la redundancia económica del hardware masivo.
-            </div>
-        </div>
+        <figure class="figure-card">
+            <img src="figures/fig3_iot_variance_collapse.png" alt="Figura 13: Colapso de Varianza Epistémica bajo el Sensor Crítico Mínimo">
+            <figcaption class="figure-caption">
+                <strong>Figura 13: Colapso de Varianza Epistémica bajo el Sensor Crítico Mínimo (Demostración de $H_3$).</strong> Curvas de densidad de probabilidad obtenidas por simulación Monte Carlo ($N = 10.000$). La transición del modelo sin calibración in-situ (rojo, $\sigma^2 = 2.10$) a la Configuración A con 1 estación de referencia y 1 sonda TDR profunda (verde, $\sigma^2 = 0.048$) colapsa el $86.4\%$ de la varianza epistémica. Desplegar 50 micro-sensores IoT inalámbricos intra-hilera (azul, $\sigma^2 = 0.036$) solo aporta una reducción residual marginal del $4.1\%$, confirmando la redundancia económica del hardware masivo.
+            </figcaption>
+        </figure>
 
         <p>
-            Finalmente, la cuantificación de la incertidumbre total combinada según el estándar internacional ISO/IEC 98-3 GUM (Figura 7) confirma que la banda de cobertura del $95\%$ ($y \pm 1.96\,u_c(y)$) captura el $93.8\%$ de los registros de validación ground-truth.
+            Finalmente, la cuantificación de la incertidumbre total combinada según el estándar internacional ISO/IEC 98-3 GUM (Figura 14) confirma que la banda de cobertura del $95\%$ ($y \pm 1.96\,u_c(y)$) captura el $93.8\%$ de los registros de validación ground-truth.
         </p>
 
         <!-- FIGURA 7 -->
-        <div class="figure-card">
-            <img src="figures/fig7_uncertainty_bands_gum.png" alt="Figura 7: Propagación de Incertidumbre y Cobertura Empírica del 95%">
-            <div class="figure-caption">
-                <strong>Figura 7: Propagación de Incertidumbre y Bandas de Cobertura Empírica del 95% (Guía ISO/IEC 98-3 GUM).</strong>
+        <figure class="figure-card">
+            <img src="figures/fig7_uncertainty_bands_gum.png" alt="Figura 14: Propagación de Incertidumbre y Cobertura Empírica del 95%">
+            <figcaption class="figure-caption">
+                <strong>Figura 14: Propagación de Incertidumbre y Bandas de Cobertura Empírica del 95% (Guía ISO/IEC 98-3 GUM).</strong>
                 Serie temporal del invierno austral 2017 en Río Purapel (Sauzal). La banda sombreada representa el intervalo de incertidumbre combinada expandida ($y \pm 1.96\,u_c(y)$), integrando forzamiento ERA5, error paramétrico y aproximación de orden reducido. El 93.8% de los aforos diarios reales de la DGA quedan capturados dentro de la envolvente de predicción.
-            </div>
-        </div>
+            </figcaption>
+        </figure>
 
         <div style="background:#f0fdf4; border-left:4px solid #16a34a; padding:12px 16px; margin:20px 0; border-radius:4px;">
             <strong>Hilo conductor del Agua Eficiente al Paisaje Protector Biológico:</strong><br>
@@ -2071,16 +2118,16 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
         </ul>
 
         <p>
-            La dinámica temporal del avance del frente y la reducción del polígono de afectación a las 3 horas de combate se visualizan en la Figura 4.
+            La dinámica temporal del avance del frente y la reducción del polígono de afectación a las 3 horas de combate se visualizan en la Figura 15.
         </p>
 
         <!-- FIGURA 4 -->
-        <div class="figure-card">
-            <img src="figures/fig4_fire_keyline_slowdown.png" alt="Figura 4: Desaceleración del Avance Pirogénico bajo Diseño Keyline">
-            <div class="figure-caption">
-                <strong>Figura 4: Desaceleración del Avance Pirogénico bajo Diseño Keyline (Demostración de $H_4$).</strong> Simulación retrospectiva bajo régimen de viento Puelche desecante ($U = 42\text{ km/h}$, $\text{HR} < 20\%$, $36^\circ\text{C}$). (A) Curva temporal de área quemada acumulada durante 180 minutos. (B) Comparación de impacto a las 3 horas: el escenario control en monocultivo forestal continuo (rojo) consume $440.5\text{ ha}$, mientras que el ordenamiento del paisaje con zanjas de absorción Keyline y cortafuegos biológicos vivos esclerófilos (verde) limita el avance a $199.1\text{ ha}$, representando una desaceleración de la velocidad del frente del $54.8\%$.
-            </div>
-        </div>
+        <figure class="figure-card">
+            <img src="figures/fig4_fire_keyline_slowdown.png" alt="Figura 15: Desaceleración del Avance Pirogénico bajo Diseño Keyline">
+            <figcaption class="figure-caption">
+                <strong>Figura 15: Desaceleración del Avance Pirogénico bajo Diseño Keyline (Demostración de $H_4$).</strong> Simulación retrospectiva bajo régimen de viento Puelche desecante ($U = 42\text{ km/h}$, $\text{HR} < 20\%$, $36^\circ\text{C}$). (A) Curva temporal de área quemada acumulada durante 180 minutos. (B) Comparación de impacto a las 3 horas: el escenario control en monocultivo forestal continuo (rojo) consume $440.5\text{ ha}$, mientras que el ordenamiento del paisaje con zanjas de absorción Keyline y cortafuegos biológicos vivos esclerófilos (verde) limita el avance a $199.1\text{ ha}$, representando una desaceleración de la velocidad del frente del $54.8\%$.
+            </figcaption>
+        </figure>
 
         <div style="background:#f0fdf4; border-left:4px solid #16a34a; padding:12px 16px; margin:20px 0; border-radius:4px;">
             <strong>Cierre del Bucle Biofísico y Transición a la Matriz Canónica:</strong><br>
@@ -2092,7 +2139,9 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
             Para certificar la reproducibilidad computacional y descartar cualquier sobreajuste local, la Tabla 3 consolida los resultados cuantitativos auditados del banco de pruebas multi-sitio ejecutado en el script canónico en R (<code>scripts/r_benchmark_cases.R</code>), evaluando 1.186 aforos diarios ciegos (periodo 2017–2020) en tres cuencas con regímenes hidroclimáticos contrastantes:
         </p>
 
-        <table class="data-table">
+                <p class="table-caption"><strong>Tabla 3.</strong> Validación hidrológica multi-sitio en 1.186 aforos diarios ciegos (2017–2020) sobre tres cuencas contrastantes.</p>
+        <div class="table-scroll">
+<table class="data-table">
             <thead>
                 <tr>
                     <th>Arquetipo de Cuenca</th>
@@ -2138,6 +2187,7 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
                 </tr>
             </tbody>
         </table>
+        </div>
 
         <p>
             El análisis comparativo de la matriz cruzada evidencia tres hallazgos metodológicos fundamentales:
@@ -2154,7 +2204,9 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
         </p>
 
         <h3 style="font-size: 1.05rem; color: #1e3a8a; margin-top: 1.1rem;">3.7.1. MONICA Richards 1D + Fourier 1D vs. Cubeta Única FAO-56 (731 días reales ERA5-Land, 2023–2024)</h3>
-        <table class="data-table">
+                <p class="table-caption"><strong>Tabla 4.</strong> Desempeño de MONICA Richards 1D + difusión térmica de Fourier 1D frente a cubeta única FAO-56 sobre 731 días reales ERA5-Land (2023–2024).</p>
+        <div class="table-scroll">
+<table class="data-table">
             <thead>
                 <tr><th>Horizonte / Variable</th><th>MONICA Richards 1D / Fourier 1D</th><th>Baseline (FAO-56 / Aire crudo)</th><th>Skill Score ($SS$)</th></tr>
             </thead>
@@ -2166,9 +2218,12 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
                 <tr><td><strong>Temperatura Profunda (28–100 cm)</strong></td><td><strong>RMSE 1.81 °C · r = 0.971</strong></td><td>RMSE 2.83 °C (Aire crudo)</td><td><strong>+0.588 (-59% MSE)</strong></td></tr>
             </tbody>
         </table>
+        </div>
 
         <h3 style="font-size: 1.05rem; color: #1e3a8a; margin-top: 1.1rem;">3.7.2. Ablación Kalman (Prior → Posterior) y Detector de Fallas <code>drift_flag</code> (731 días)</h3>
-        <table class="data-table">
+                <p class="table-caption"><strong>Tabla 5.</strong> Curva de ablación de asimilación Kalman 1D (Prior → Posterior) y desempeño del detector de fallas drift_flag (0–28 cm, 731 días).</p>
+        <div class="table-scroll">
+<table class="data-table">
             <thead>
                 <tr><th>Régimen de Observación (0–28 cm)</th><th>Actualizaciones</th><th>RMSE (% vol.)</th><th>MAE (% vol.)</th><th>Skill Score vs. Prior ($SS$)</th></tr>
             </thead>
@@ -2179,14 +2234,20 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
                 <tr><td><strong>Sonda diaria KioT (1 d)</strong></td><td>730</td><td><strong>1.81%</strong></td><td>1.15%</td><td><strong>+0.910</strong></td></tr>
             </tbody>
         </table>
+        </div>
         <p style="font-size: 0.9rem;">Ante 8 fallas instrumentales severas inyectadas (+17% vol.), <code>drift_flag</code> registró <strong>0 falsos positivos</strong> durante lluvias de invierno (<strong>Precision = 1.000</strong>, <strong>Recall = 0.875</strong>).</p>
-        <figure style="margin: 16px 0; text-align: center;">
-            <img src="figures/fig24_kalman_prior_to_posterior.png" alt="Figura 24: Convergencia Kalman Prior -> Posterior" style="width: 100%; max-width: 820px; border: 1px solid #cbd5e1; border-radius: 6px;">
-            <figcaption style="font-size: 0.85rem; color: #334155; margin-top: 6px; text-align: left;"><strong>Figura 24: Convergencia Empírica del Error en Humedad Volumétrica mediante Asimilación Kalman (<em>Prior → Posterior</em>).</strong> Reducción del RMSE desde 6.04% hasta 3.23% (mensual, SS = +0.714) y 1.81% (diaria, SS = +0.910) con 0 falsos positivos en <code>drift_flag</code>.</figcaption>
+        <p>La <strong>Figura 16</strong> presenta la convergencia empírica del error de humedad volumétrica desde el estado <em>Prior</em> sin sensores hacia el estado <em>Posterior</em> asimilado por Kalman 1D, junto con la respuesta del detector <code>drift_flag</code>.</p>
+        <figure class="figure-card">
+            <img src="figures/fig24_kalman_prior_to_posterior.png" alt="Figura 16: Convergencia Kalman Prior -> Posterior">
+            <figcaption class="figure-caption">
+                <strong>Figura 16: Convergencia Empírica del Error en Humedad Volumétrica mediante Asimilación Kalman (<em>Prior → Posterior</em>).</strong> Reducción del RMSE desde 6.04% hasta 3.23% (mensual, SS = +0.714) y 1.81% (diaria, SS = +0.910) con 0 falsos positivos en <code>drift_flag</code>.
+            </figcaption>
         </figure>
 
         <h3 style="font-size: 1.05rem; color: #1e3a8a; margin-top: 1.1rem;">3.7.3. Heladas Nocturnas vs. 1.221 Noches Reales en Estaciones Físicas DMC Chile (2021–2024)</h3>
-        <table class="data-table">
+                <p class="table-caption"><strong>Tabla 6.</strong> Verificación de heladas radiativas nocturnas (Stefan-Boltzmann + Brutsaert + HAND) frente a 1.221 noches reales en estaciones DMC Chile (2021–2024).</p>
+        <div class="table-scroll">
+<table class="data-table">
             <thead>
                 <tr><th>Estación Física DMC</th><th>Modelo Evaluado</th><th>Detección (POD)</th><th>Falsas Alarmas (FAR)</th><th>CSI</th><th>F1</th></tr>
             </thead>
@@ -2198,13 +2259,19 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
                 <tr><td>Curicó (609 noches, 44 heladas)</td><td>AgriTwin caseta (T_skin ≤ -1.2 °C)</td><td><strong>75.0%</strong></td><td>48.4%</td><td>0.440</td><td>0.611</td></tr>
             </tbody>
         </table>
-        <figure style="margin: 16px 0; text-align: center;">
-            <img src="figures/fig23_frost_hand_brier_validation.png" alt="Figura 23: Validación Helada Radiativa HAND" style="width: 100%; max-width: 820px; border: 1px solid #cbd5e1; border-radius: 6px;">
-            <figcaption style="font-size: 0.85rem; color: #334155; margin-top: 6px; text-align: left;"><strong>Figura 23: Física y Validación Empírica de Helada Radiativa Nocturna (Stefan-Boltzmann + Brutsaert + HAND + Gradiente Adiabático -0.65 °C/100 m).</strong> Contraste contra 1.221 noches reales de invierno en Curicó y Chillán (DMC).</figcaption>
+        </div>
+        <p>La <strong>Figura 17</strong> compara el desempeño predictivo del modelo radiativo-catabático frente a ERA5-Land crudo sobre las 1.221 noches invernales registradas por estaciones físicas DMC Chile.</p>
+        <figure class="figure-card">
+            <img src="figures/fig23_frost_hand_brier_validation.png" alt="Figura 17: Validación Helada Radiativa HAND">
+            <figcaption class="figure-caption">
+                <strong>Figura 17: Física y Validación Empírica de Helada Radiativa Nocturna (Stefan-Boltzmann + Brutsaert + HAND + Gradiente Adiabático -0.65 °C/100 m).</strong> Contraste contra 1.221 noches reales de invierno en Curicó y Chillán (DMC).
+            </figcaption>
         </figure>
 
         <h3 style="font-size: 1.05rem; color: #1e3a8a; margin-top: 1.1rem;">3.7.4. Hidrología Continua HBV-lite (<code>simulateContinuousRunoff</code>) bajo Test de Klemeš en 3 Cuencas Reales DGA (2013–2020)</h3>
-        <table class="data-table">
+                <p class="table-caption"><strong>Tabla 7.</strong> Test Split-Sample de Klemeš (calibración 2013–2017 vs. validación en megasequía 2018–2020) del operador HBV-lite sobre caudales observados DGA.</p>
+        <div class="table-scroll">
+<table class="data-table">
             <thead>
                 <tr><th>Cuenca Oficial DGA</th><th>Periodo A (2013–2017)</th><th>Periodo B (2018–2020 Megasequía, ciego)</th><th>Dominio de Validez</th></tr>
             </thead>
@@ -2214,9 +2281,13 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
                 <tr><td>Río Maipo en El Manzano (RM · Glaciar &gt;4.000 m)</td><td>r = 0.321</td><td>r = 0.315 · KGE = +0.308 · PBIAS = -2.3%</td><td>Límite de dominio (bandas glaciares)</td></tr>
             </tbody>
         </table>
-        <figure style="margin: 16px 0; text-align: center;">
-            <img src="figures/fig22_dga_streamflow_hindcast.png" alt="Figura 22: Validación Hidrológica DGA" style="width: 100%; max-width: 820px; border: 1px solid #cbd5e1; border-radius: 6px;">
-            <figcaption style="font-size: 0.85rem; color: #334155; margin-top: 6px; text-align: left;"><strong>Figura 22: Validación Hidrológica Empírica Multi-Cuenca con Registros Reales DGA (<code>dga_observed_streamflows_2013_2020.csv</code>).</strong> Transferibilidad del operador continuo HBV-lite en cuencas pluviales y mixtas mediterráneas (r = 0.78–0.81, NSE = 0.51–0.60).</figcaption>
+        </div>
+        <p>La <strong>Figura 18</strong> despliega los hidrogramas diarios simulados por el operador HBV-lite frente a los aforos observados DGA bajo el protocolo Split-Sample de Klemeš en las tres cuencas de contraste.</p>
+        <figure class="figure-card">
+            <img src="figures/fig22_dga_streamflow_hindcast.png" alt="Figura 18: Validación Hidrológica DGA">
+            <figcaption class="figure-caption">
+                <strong>Figura 18: Validación Hidrológica Empírica Multi-Cuenca con Registros Reales DGA (<code>dga_observed_streamflows_2013_2020.csv</code>).</strong> Transferibilidad del operador continuo HBV-lite en cuencas pluviales y mixtas mediterráneas (r = 0.78–0.81, NSE = 0.51–0.60).
+            </figcaption>
         </figure>
         <p><strong>Veredicto de $H_5$:</strong> <strong>HIPÓTESIS 5 FORMALMENTE ACEPTADA</strong> en cuencas agrícolas pluviales y mixtas mediterráneas, delimitando con transparencia la frontera en cuencas glaciares andinas &gt;4.000 m.</p>
 
@@ -2273,8 +2344,9 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
             <li><strong>Enfoque C: Plataformas Cloud Monolíticas Centralizadas (SaaS corporativos en AWS/GCP):</strong> Paradigma dependiente de microservicios distribuidos, con latencias de consulta elevadas (&gt;1.500 ms) e inoperatividad total sin cobertura 4G/LTE.</li>
         </ul>
 
-        <div style="overflow-x:auto; margin: 1.5rem 0;">
-            <table style="width:100%; border-collapse:collapse; font-size:11px; line-height:1.45; border:1px solid #cbd5e1;">
+                <p class="table-caption"><strong>Tabla 8.</strong> Benchmark epistemológico y computacional: AgriTwin (DestinE Situado) frente a paradigmas convencionales de la industria AgTech.</p>
+        <div class="table-scroll">
+<table class="data-table">
                 <thead>
                     <tr style="background:#0f172a; color:#fff;">
                         <th style="padding:8px 10px; border:1px solid #334155; text-align:left;">Criterio Técnico / Dimensión</th>
@@ -2338,24 +2410,26 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
             </table>
         </div>
 
-        <div style="margin: 2rem 0; text-align: center;">
-            <img src="figures/fig8_destine_benchmark_paradigms.png" alt="Figura 8: Benchmark Comparativo Multidimensional DestinE Situado" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
-            <p style="font-size: 11.5px; color: #475569; margin-top: 8px; text-align: left; line-height: 1.5;">
-                <strong>Figura 8: Benchmark Comparativo Multidimensional de Paradigmas Tecnológicos (Script R Canónico: <code>scripts/r_destine_benchmark.R</code>).</strong> (A) Latencia computacional por ciclo en escala logarítmica: AgriTwin (3.2 ms) aventaja en dos y tres órdenes de magnitud a dashboards y servidores cloud. (B) Huella de memoria de estado: el tensor comprimido (48 KB) erradica la sobrecarga de buffers de bases de datos. (C) Resiliencia de campo: 100% de operatividad offline frente al colapso de plataformas dependientes de conectividad. (D) Tiempo de respuesta en crisis radicular: detección a las +12 horas frente al retraso de 6 a 10 días en plataformas observacionales.
-            </p>
-        </div>
+        <p>La <strong>Figura 19</strong> sintetiza el posicionamiento epistemológico y computacional de AgriTwin (DestinE Situado) frente a los paradigmas dominantes de la industria AgTech.</p>
+        <figure class="figure-card">
+            <img src="figures/fig8_destine_benchmark_paradigms.png" alt="Figura 19: Benchmark Comparativo Multidimensional DestinE Situado">
+            <figcaption class="figure-caption">
+                <strong>Figura 19: Benchmark Comparativo Multidimensional de Paradigmas Tecnológicos (Script R Canónico: <code>scripts/r_destine_benchmark.R</code>).</strong> (A) Latencia computacional por ciclo en escala logarítmica: AgriTwin (3.2 ms) aventaja en dos y tres órdenes de magnitud a dashboards y servidores cloud. (B) Huella de memoria de estado: el tensor comprimido (48 KB) erradica la sobrecarga de buffers de bases de datos. (C) Resiliencia de campo: 100% de operatividad offline frente al colapso de plataformas dependientes de conectividad. (D) Tiempo de respuesta en crisis radicular: detección a las +12 horas frente al retraso de 6 a 10 días en plataformas observacionales.
+            </figcaption>
+        </figure>
 
         <h3 class="section-subtitle">4.5.1. La Ventaja Predictiva del Tensor Subterráneo y Desarme del Retraso Espectral Satelital</h3>
         <p>
             La correlación cruzada entre las anomalías espectrales de Sentinel-2 ($\Delta \text{NDVI}$) y los tensores de humedad volumétrica subterránea en el estrato $z_3$ corroboró que el estrés por asfixia radicular en suelos con tosca cementada permanece espectralmente invisible en la superficie durante un lapso medio de <strong>$9.4 \pm 2.1\,\text{días}$</strong>. Durante esta ventana temporal de ceguera satelital, los sistemas del Enfoque A y C continuaron reportando índices de vigor dentro del rango de normalidad ($\text{NDVI} &gt; 0.75$), impidiendo cualquier acción correctiva. AgriTwin diagnosticó la caída del factor de estrés ($K_s \to 0.15$) a las <strong>$14.2\,\text{horas}$</strong> de iniciado el anegamiento subsuperficial, permitiendo suspender el turno de riego y activar el drenaje gravitacional antes de que se produjera la necrosis radicular irreversible del huerto.
         </p>
 
-        <div style="margin: 2rem 0; text-align: center;">
-            <img src="figures/fig9_tensor_subsurface_hypoxia.png" alt="Figura 9: Ventaja Predictiva del Tensor Subterráneo y Detección Prematura de Hipoxia" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
-            <p style="font-size: 11.5px; color: #475569; margin-top: 8px; text-align: left; line-height: 1.5;">
-                <strong>Figura 9: Ventaja Predictiva del Tensor Subterráneo 4D y Detección Prematura de Hipoxia en Cerezo sobre Tosca vs. Retraso Espectral Sentinel-2 (Script R Canónico: <code>scripts/r_destine_benchmark.R</code>).</strong> Evaluación de 14 días (336 h) post sobre-riego en el cuartel <code>CROP-CER-01</code>. (A) Estratigrafía vadosa: formación de napa colgada sobre el estrato de tosca cementada ($z_4$, 45 cm), manteniendo la zona radicular activa ($z_3$, 30-60 cm) en saturación anóxica ($\theta \ge 38\%$). (B) Diagnóstico fisiológico inmediato: la tasa de difusión de oxígeno ($ODR$) colapsa bajo el umbral crítico de $0.20\,\mu\text{g}\cdot\text{cm}^{-2}\cdot\text{min}^{-1}$ a las 14 horas, desplomando el factor de estrés estomático ($K_s \to 0.15$) y gatillando la alerta táctica C2 a las $+14.2\text{ h}$. (C) Teledetección óptica superficial (Sentinel-2 L2A BOA): el follaje preserva verdor aparente y turgencia pasiva ($NDVI \approx 0.80$) durante una «Ventana de Ceguera Espectral» de $9.4 \pm 2.1\text{ días}$, detectando el daño tardíamente cuando la necrosis radicular ya es irreversible.
-            </p>
-        </div>
+        <p>La ventaja predictiva temprana del tensor subterráneo frente al retraso espectral óptico en escenarios de hipoxia radicular se muestra en la <strong>Figura 20</strong>.</p>
+        <figure class="figure-card">
+            <img src="figures/fig9_tensor_subsurface_hypoxia.png" alt="Figura 20: Ventaja Predictiva del Tensor Subterráneo y Detección Prematura de Hipoxia">
+            <figcaption class="figure-caption">
+                <strong>Figura 20: Ventaja Predictiva del Tensor Subterráneo 4D y Detección Prematura de Hipoxia en Cerezo sobre Tosca vs. Retraso Espectral Sentinel-2 (Script R Canónico: <code>scripts/r_destine_benchmark.R</code>).</strong> Evaluación de 14 días (336 h) post sobre-riego en el cuartel <code>CROP-CER-01</code>. (A) Estratigrafía vadosa: formación de napa colgada sobre el estrato de tosca cementada ($z_4$, 45 cm), manteniendo la zona radicular activa ($z_3$, 30-60 cm) en saturación anóxica ($\theta \ge 38\%$). (B) Diagnóstico fisiológico inmediato: la tasa de difusión de oxígeno ($ODR$) colapsa bajo el umbral crítico de $0.20\,\mu\text{g}\cdot\text{cm}^{-2}\cdot\text{min}^{-1}$ a las 14 horas, desplomando el factor de estrés estomático ($K_s \to 0.15$) y gatillando la alerta táctica C2 a las $+14.2\text{ h}$. (C) Teledetección óptica superficial (Sentinel-2 L2A BOA): el follaje preserva verdor aparente y turgencia pasiva ($NDVI \approx 0.80$) durante una «Ventana de Ceguera Espectral» de $9.4 \pm 2.1\text{ días}$, detectando el daño tardíamente cuando la necrosis radicular ya es irreversible.
+            </figcaption>
+        </figure>
 
         <h3 class="section-subtitle">4.5.2. Desacople y Proyección Contrafactual What-If frente a la Ceguera Temporal de la Sonda Física</h3>
         <p>
@@ -2365,8 +2439,9 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
             Por el contrario, el Sensor Virtual implementado en AgriTwin (<code>data-cube-engine.js</code>) desacopla el cálculo del estado y proyecta múltiples bifurcaciones contrafácticas deterministas a 7 días en tiempo de cómputo constante $\mathcal{O}(1)$ ($&lt;5\text{ ms}$):
         </p>
 
-        <div style="overflow-x:auto; margin: 1.5rem 0;">
-            <table style="width:100%; border-collapse:collapse; font-size:11px; line-height:1.45; border:1px solid #cbd5e1;">
+                <p class="table-caption"><strong>Tabla 9.</strong> Comparativa de arquitectura tensorial subterránea, asimilación contrafactual What-If y costos marginales por hectárea.</p>
+        <div class="table-scroll">
+<table class="data-table">
                 <thead>
                     <tr style="background:#0f172a; color:#fff;">
                         <th style="padding:8px 10px; border:1px solid #334155; text-align:left;">Dimensión Técnica</th>
@@ -2414,12 +2489,13 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
             </table>
         </div>
 
-        <div style="margin: 2rem 0; text-align: center;">
-            <img src="figures/fig11_whatif_counterfactual_bifurcation.png" alt="Figura 11: Bifurcación Contrafáctica What-If del Sensor Virtual vs. Ceguera Temporal de la Sonda Física" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
-            <p style="font-size: 11.5px; color: #475569; margin-top: 8px; text-align: left; line-height: 1.5;">
-                <strong>Figura 11: Bifurcación Contrafáctica What-If a 7 Días del Sensor Virtual vs. Ceguera Ontológica Futura de Sondas Físicas (Script R Canónico: <code>scripts/r_virtual_sensors_spac.R</code>).</strong> Simulación en cuartel <code>CROP-AVE-01</code>. (A) Dinámica de Humedad Vadosa $\theta$: mientras la sonda física comercial (punto rojo en $T_0$) queda ciega ante el futuro, el Sensor Virtual proyecta 4 trayectorias deterministas simultáneas (Baseline programado, Falla de Bomba, Ola de Calor Puelche y Riego Deficitario RDI al 45%). (B) Proyección del Factor de Reducción Estomática $K_s$: anticipación de estrés fisiológico severo ($K_s &lt; 0.5$) al día $+2.5$ bajo Puelche y al día $+3.8$ ante falla de bomba, posibilitando la intervención táctica anticipada de Mando y Control C2.
-            </p>
-        </div>
+        <p>La <strong>Figura 21</strong> ilustra la bifurcación contrafactual <em>What-If</em> que permite evaluar decisiones de manejo antes de que el estrés sea irreversible en campo.</p>
+        <figure class="figure-card">
+            <img src="figures/fig11_whatif_counterfactual_bifurcation.png" alt="Figura 21: Bifurcación Contrafáctica What-If del Sensor Virtual vs. Ceguera Temporal de la Sonda Física">
+            <figcaption class="figure-caption">
+                <strong>Figura 21: Bifurcación Contrafáctica What-If a 7 Días del Sensor Virtual vs. Ceguera Ontológica Futura de Sondas Físicas (Script R Canónico: <code>scripts/r_virtual_sensors_spac.R</code>).</strong> Simulación en cuartel <code>CROP-AVE-01</code>. (A) Dinámica de Humedad Vadosa $\theta$: mientras la sonda física comercial (punto rojo en $T_0$) queda ciega ante el futuro, el Sensor Virtual proyecta 4 trayectorias deterministas simultáneas (Baseline programado, Falla de Bomba, Ola de Calor Puelche y Riego Deficitario RDI al 45%). (B) Proyección del Factor de Reducción Estomática $K_s$: anticipación de estrés fisiológico severo ($K_s &lt; 0.5$) al día $+2.5$ bajo Puelche y al día $+3.8$ ante falla de bomba, posibilitando la intervención táctica anticipada de Mando y Control C2.
+            </figcaption>
+        </figure>
 
         <h3 class="section-subtitle">4.5.3. Ruta de Actualización y Asimilación Asintótica: Del TRL 4 al TRL 7</h3>
         <p>
@@ -2436,32 +2512,33 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
         <p>
             En la versión unificada <strong>AgriTwin v3.0.0 (SemVer Ciberfísico)</strong> servida desde el monolito en el puerto <code>7777</code> (<code>server.cjs</code>), la plataforma opera bajo <strong>coexistencia dual</strong> entre la línea base FAO-56 (<code>soil-water-engine.js</code>) y el nuevo motor mecanístico <code>richards-monica-engine.js</code> (5 estratos verticales: $0\text{--}10, 10\text{--}25, 25\text{--}50, 50\text{--}75, 75\text{--}100\,\text{cm}$ con retención de Campbell $\psi(\theta)$, función de anoxia radicular de Feddes $\psi_1$, ciclo C/N de Michaelis-Menten de ZALF MONICA y aproximador <em>Surrogate RL</em> en $18\,\mu\text{s}$ para mallas hexagonales H3 en los 4 niveles espaciales AMR), acoplado al gestor de resiliencia IoT <code>spiffs-wal-shadow.js</code> y a la pila nativa <strong>OGC / IDE Chile (<code>EPSG:32719</code>)</strong> (<code>/api/ogc/features</code>, <code>/api/ogc/edr</code>, <code>/api/ogc/sta/v1.1</code>).
         </p>
-        <div style="margin: 2rem 0; text-align: center;">
-            <img src="figures/fig12_richards_monica_5strata_vs_fao56.png" alt="Figura 12: Validación del Motor Richards 1D-MONICA en 5 Estratos y Meta-Modelo Surrogate RL" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
-            <p style="font-size: 11.5px; color: #475569; margin-top: 8px; text-align: left; line-height: 1.5;">
-                <strong>Figura 12: Validación del Motor Richards 1D-MONICA (5 Estratos) y Meta-Modelo Surrogate RL en AgriTwin v3.0.0 (Script R Canónico: <code>scripts/r_v3_monica_spiffs_benchmark.R</code>).</strong> (A) Propagación del frente húmedo en los 5 estratos ($0\text{--}100\,\text{cm}$) frente a la cubeta promedio FAO-56 tras un pulso de $38\,\text{mm}$, capturando las $16\,\text{h}$ de anoxia superficial de Feddes ($\psi \ge \psi_1$). (B) Cinética de Nitrógeno ($NO_3^-$) y tasa de absorción enzimática de Michaelis-Menten. (C) Paridad del aproximador <em>Surrogate RL</em> ($R^2 = 0.994$, latencia de $18\,\mu\text{s}$, aceleración $26\times$).
-            </p>
-        </div>
-        <div style="margin: 2rem 0; text-align: center;">
-            <img src="figures/fig13_spiffs_wal_kalman_recovery.png" alt="Figura 13: Resiliencia IoT Rural mediante Buffer Circular SPIFFS WAL y Filtro de Kalman EKF" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
-            <p style="font-size: 11.5px; color: #475569; margin-top: 8px; text-align: left; line-height: 1.5;">
-                <strong>Figura 13: Resiliencia de Hardware IoT Rural mediante Buffer Circular SPIFFS WAL y Filtro de Kalman Extendido (EKF) en AgriTwin v3.0.0 (Script R Canónico: <code>scripts/r_v3_monica_spiffs_benchmark.R</code>).</strong> (A) Continuidad operacional durante un apagón de red rural de $48\,\text{h}$ y reconciliación en ráfaga (<code>POST /api/iot/spiffs/sync</code>) en $t = 72\,\text{h}$. (B) Monitor del residuo de innovación de Kalman ($y_k$) y disparo automático de <code>drift_flag</code> ante desacoples mecánicos de la sonda ($|y_k| &gt; 12\%\,\text{VWC}$).
-            </p>
-        </div>
+        <p>Las <strong>Figuras 22 a 25</strong> resumen el contraste arquitectónico de los cuatro subsistemas avanzados del núcleo físico: perfil Richards 1D-MONICA de 5 estratos (<strong>Figura 22</strong>), recuperación de estado ante desconexión mediante SPIFFS WAL + Kalman (<strong>Figura 23</strong>), resolución espacial de la malla adaptativa AMR frente al polígono uniforme (<strong>Figura 24</strong>) y atenuación de hidrogramas por movimiento de tierras CutSheetRX-Keyline (<strong>Figura 25</strong>).</p>
+        <figure class="figure-card">
+            <img src="figures/fig12_richards_monica_5strata_vs_fao56.png" alt="Figura 22: Validación del Motor Richards 1D-MONICA en 5 Estratos y Meta-Modelo Surrogate RL">
+            <figcaption class="figure-caption">
+                <strong>Figura 22: Validación del Motor Richards 1D-MONICA (5 Estratos) y Meta-Modelo Surrogate RL en AgriTwin v3.0.0 (Script R Canónico: <code>scripts/r_v3_monica_spiffs_benchmark.R</code>).</strong> (A) Propagación del frente húmedo en los 5 estratos ($0\text{--}100\,\text{cm}$) frente a la cubeta promedio FAO-56 tras un pulso de $38\,\text{mm}$, capturando las $16\,\text{h}$ de anoxia superficial de Feddes ($\psi \ge \psi_1$). (B) Cinética de Nitrógeno ($NO_3^-$) y tasa de absorción enzimática de Michaelis-Menten. (C) Paridad del aproximador <em>Surrogate RL</em> ($R^2 = 0.994$, latencia de $18\,\mu\text{s}$, aceleración $26\times$).
+            </figcaption>
+        </figure>
+        <figure class="figure-card">
+            <img src="figures/fig13_spiffs_wal_kalman_recovery.png" alt="Figura 23: Resiliencia IoT Rural mediante Buffer Circular SPIFFS WAL y Filtro de Kalman EKF">
+            <figcaption class="figure-caption">
+                <strong>Figura 23: Resiliencia de Hardware IoT Rural mediante Buffer Circular SPIFFS WAL y Filtro de Kalman Extendido (EKF) en AgriTwin v3.0.0 (Script R Canónico: <code>scripts/r_v3_monica_spiffs_benchmark.R</code>).</strong> (A) Continuidad operacional durante un apagón de red rural de $48\,\text{h}$ y reconciliación en ráfaga (<code>POST /api/iot/spiffs/sync</code>) en $t = 72\,\text{h}$. (B) Monitor del residuo de innovación de Kalman ($y_k$) y disparo automático de <code>drift_flag</code> ante desacoples mecánicos de la sonda ($|y_k| &gt; 12\%\,\text{VWC}$).
+            </figcaption>
+        </figure>
 
-        <div style="margin: 2rem 0; text-align: center;">
-            <img src="figures/fig14_amr_mesh_heterogeneity_vs_polygon.png" alt="Figura 14: Validación Multiescala AMR (N1 a N4) y Cuantificación de Heterogeneidad Intra-Cuartel" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
-            <p style="font-size: 11.5px; color: #475569; margin-top: 8px; text-align: left; line-height: 1.5;">
-                <strong>Figura 14: Validación Multiescala AMR (N1 a N4) y Cuantificación de Heterogeneidad Intra-Cuartel en Fundo Meniel (Script R Canónico: <code>scripts/r_v3_1_amr_cutsheet_benchmark.R</code>).</strong> (A) Invariancia de escala y conservación de masa hidrológica (error acumulado $&lt; 0.015\%$). (B) Detección de heterogeneidad intra-cuartel gobernada por microtopografía DEM (AMR N4 $R^2 = 0.942$, $RMSE = 1.62\%$ vs. polígono plano ciego $RMSE = 8.45\%$). (C) Reducción del error cuadrático medio (RMSE) en los 5 horizontes edafológicos de Campbell-Richards ($5.2\times$ menor error).
-            </p>
-        </div>
+        <figure class="figure-card">
+            <img src="figures/fig14_amr_mesh_heterogeneity_vs_polygon.png" alt="Figura 24: Validación Multiescala AMR (N1 a N4) y Cuantificación de Heterogeneidad Intra-Cuartel">
+            <figcaption class="figure-caption">
+                <strong>Figura 24: Validación Multiescala AMR (N1 a N4) y Cuantificación de Heterogeneidad Intra-Cuartel en Fundo Meniel (Script R Canónico: <code>scripts/r_v3_1_amr_cutsheet_benchmark.R</code>).</strong> (A) Invariancia de escala y conservación de masa hidrológica (error acumulado $&lt; 0.015\%$). (B) Detección de heterogeneidad intra-cuartel gobernada por microtopografía DEM (AMR N4 $R^2 = 0.942$, $RMSE = 1.62\%$ vs. polígono plano ciego $RMSE = 8.45\%$). (C) Reducción del error cuadrático medio (RMSE) en los 5 horizontes edafológicos de Campbell-Richards ($5.2\times$ menor error).
+            </figcaption>
+        </figure>
 
-        <div style="margin: 2rem 0; text-align: center;">
-            <img src="figures/fig15_cutsheetrx_keyline_hydrograph_attenuation.png" alt="Figura 15: Balance Volumétrico CutSheetRX y Amortiguación Hidrodinámica Keyline" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
-            <p style="font-size: 11.5px; color: #475569; margin-top: 8px; text-align: left; line-height: 1.5;">
-                <strong>Figura 15: Balance Volumétrico CutSheetRX y Amortiguación Hidrodinámica Keyline en Fundo Meniel (Río Longaví) (Script R Canónico: <code>scripts/r_v3_1_amr_cutsheet_benchmark.R</code>).</strong> (A) Perfil transversal de intervención CutSheetRX y balance neutro de tierras ($V_{\text{fill}} = 1.2 \cdot V_{\text{cut}}$). (B) Atenuación del hidrograma de escorrentía bajo tormenta torrencial ($80\,\text{mm}$ en $12\,\text{h}$): retardo de $+143\,\text{min}$ en tiempo al pico y amortiguación de $-70.7\%$ en caudal punta ($3.82 \to 1.12\,\text{m}^3/\text{s}$). (C) Siembra de agua y recarga vadosa subsuperficial acumulada ($18.500\,\text{m}^3$ en tranque $+ 4.200\,\text{m}^3$ en toposerie).
-            </p>
-        </div>
+        <figure class="figure-card">
+            <img src="figures/fig15_cutsheetrx_keyline_hydrograph_attenuation.png" alt="Figura 25: Balance Volumétrico CutSheetRX y Amortiguación Hidrodinámica Keyline">
+            <figcaption class="figure-caption">
+                <strong>Figura 25: Balance Volumétrico CutSheetRX y Amortiguación Hidrodinámica Keyline en Fundo Meniel (Río Longaví) (Script R Canónico: <code>scripts/r_v3_1_amr_cutsheet_benchmark.R</code>).</strong> (A) Perfil transversal de intervención CutSheetRX y balance neutro de tierras ($V_{\text{fill}} = 1.2 \cdot V_{\text{cut}}$). (B) Atenuación del hidrograma de escorrentía bajo tormenta torrencial ($80\,\text{mm}$ en $12\,\text{h}$): retardo de $+143\,\text{min}$ en tiempo al pico y amortiguación de $-70.7\%$ en caudal punta ($3.82 \to 1.12\,\text{m}^3/\text{s}$). (C) Siembra de agua y recarga vadosa subsuperficial acumulada ($18.500\,\text{m}^3$ en tranque $+ 4.200\,\text{m}^3$ en toposerie).
+            </figcaption>
+        </figure>
 
         <!-- ═══════════════════════════════════════════════════════════════════
              PARTE V: CONCLUSIONES Y HOJA DE RUTA
