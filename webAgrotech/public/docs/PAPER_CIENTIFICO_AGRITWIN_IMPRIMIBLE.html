@@ -38,12 +38,6 @@
                 next
             );
         }
-            var savedTheme = localStorage.getItem('agritwin_theme') || 'light';
-            var savedFormat = localStorage.getItem('agritwin_format') || 'hombros';
-            document.documentElement.setAttribute('data-theme', savedTheme);
-            document.documentElement.setAttribute('data-format', savedFormat);
-            updateControlsUI(savedTheme, savedFormat);
-        }
 
         function toggleTheme() {
             var current = document.documentElement.getAttribute('data-theme') || 'light';
@@ -91,26 +85,36 @@
             }
         }
 
+        function runKaTeXRender() {
+            if (typeof renderMathInElement === "function") {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        {left: "$$", right: "$$", display: true},
+                        {left: "\\[", right: "\\]", display: true},
+                        {left: "$", right: "$", display: false},
+                        {left: "\\(", right: "\\)", display: false}
+                    ],
+                    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
+                    throwOnError: false,
+                    errorColor: "#ef4444"
+                });
+                return true;
+            }
+            return false;
+        }
+
         document.addEventListener("DOMContentLoaded", function() {
             initThemeAndFormat();
             var retries = 0;
             function initKaTeX() {
-                if (typeof renderMathInElement === "function") {
-                    renderMathInElement(document.body, {
-                        delimiters: [
-                            {left: "$$", right: "$$", display: true},
-                            {left: "$", right: "$", display: false}
-                        ],
-                        throwOnError: false,
-                        errorColor: "#ef4444"
-                    });
-                } else if (retries < 50) {
+                if (!runKaTeXRender() && retries < 80) {
                     retries++;
                     setTimeout(initKaTeX, 60);
                 }
             }
             initKaTeX();
         });
+        window.addEventListener("load", runKaTeXRender);
     </script>
 
         <style>
@@ -674,6 +678,33 @@
             border-top: 1px dashed var(--border-subtle);
         }
 
+        /* Renderizado KaTeX visible y de alto contraste (Inline y Display) */
+        .katex {
+            font-size: 1.05em;
+            color: var(--text-main);
+        }
+
+        .katex-display {
+            background: var(--formula-bg);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--formula-border);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 18px 0 !important;
+            overflow-x: auto;
+            overflow-y: hidden;
+            color: var(--text-main);
+        }
+
+        .formula-body .katex-display {
+            background: transparent;
+            border: none;
+            border-left: none;
+            border-radius: 0;
+            padding: 6px 0;
+            margin: 8px 0 !important;
+        }
+
         /* ═══════════════════════════════════════════════════════════════════
            FIGURAS CIENTÍFICAS
            ═══════════════════════════════════════════════════════════════════ */
@@ -1139,7 +1170,7 @@
 
         <h2 class="section-title">1.2. Crítica al Sesgo de Atomización Parcelaria y Desarme de la «Trampa del Hardware»</h2>
         <p>
-            Ante esta crisis, la respuesta hegemónica de la agroindustria ha sido la promoción acrítica de la denominada "agricultura de precisión". Este enfoque sufre de un <strong>error ontológico de escala</strong>: asume que el cuartel productivo es un sistema termodinámico cerrado y autosuficiente. Se instalan redes densas de micro-sensores IoT intra-hilera (sondas capacitivas, micro-estaciones inalámbricas de bajo costo) con inversiones que oscilan entre $USD 5.000$ y $USD 12.000\text{ USD}$ por predio, incurriendo además en costos recurrentes de mantenimiento por deriva de calibración, ensuciamiento salino y recambio de baterías.
+            Ante esta crisis, la respuesta hegemónica de la agroindustria ha sido la promoción acrítica de la denominada "agricultura de precisión". Este enfoque sufre de un <strong>error ontológico de escala</strong>: asume que el cuartel productivo es un sistema termodinámico cerrado y autosuficiente. Se instalan redes densas de micro-sensores IoT intra-hilera (sondas capacitivas, micro-estaciones inalámbricas de bajo costo) con inversiones que oscilan entre USD 5.000 y USD 12.000 por predio, incurriendo además en costos recurrentes de mantenimiento por deriva de calibración, ensuciamiento salino y recambio de baterías.
         </p>
         <p>
             Esta <em>trampa del hardware</em> excluye al $85\%$ de los pequeños y medianos agricultores (usuarios INDAP y asociaciones de canalistas) y fracasa operativamente: un sensor clavado en una hilera detecta el estrés cuando los estomas del cultivo ya se han cerrado y el daño celular es irreversible, ignorando que el $80\%$ de la recarga freática, la presión de vapor ambiental y el riesgo de fuego o helada se originan en los procesos ecológicos y geomorfológicos de toda la cuenca hidrográfica aguas arriba.
@@ -1241,28 +1272,39 @@
 
         <h2 class="section-title">2.2. Arquitectura de Motores Desacoplados y Modelo Agro-Hidrológico Semi-Distribuido SCS-CN con TWI y Balance SPAC</h2>
         
-        <h3 style="font-size: 1.15rem; color: #1e3a8a; margin-top: 1.5rem; margin-bottom: 0.5rem;">2.2.1. Arquitectura de Motores Headless Isomórficos, Jerarquía de Tres Escalas y Ramificación Contrafáctica What-If</h3>
+        <h3 style="font-size: 1.15rem; color: #1e3a8a; margin-top: 1.5rem; margin-bottom: 0.5rem;">2.2.1. Arquitectura de Motores Headless v3.3.0, Integración Multiresolución (OGC DGGS / H3) y Separación Online vs. Precalculado</h3>
         <p style="margin-bottom: 12px;">
-            Para sortear las severas restricciones de conectividad y capacidad de cómputo del agro rural chileno sin sacrificar el rigor de la física continua, AgriTwin implementa un <strong>desacople estricto entre motores biofísicos headless y las interfaces de visualización</strong>. Toda la lógica determinista se codifica en funciones matemáticas puras (carentes de estado mutable o dependencias del DOM, Three.js o Leaflet) mediante JavaScript/Node.js isomórfico (<code>js/engines/soil-water-engine.js</code>, <code>basin-hydrology-engine.js</code> y <code>data-cube-engine.js</code>). Esta propiedad permite que los motores corran indistintamente en servidores backend, en nodos de borde o directamente en el navegador web del usuario a una velocidad inferior a 5 milisegundos por ciclo anual simulado.
+            Para sortear las severas restricciones de conectividad y capacidad de cómputo del agro rural chileno sin sacrificar el rigor de la física continua, <strong>AgriTwin v3.3.0</strong> implementa un <strong>desacople estricto entre ocho motores biofísicos headless</strong> (<code>richards-monica-engine.cjs</code>, <code>soil-water-engine.cjs</code>, <code>basin-hydrology-engine.cjs</code>, <code>crop-suitability-engine.cjs</code>, <code>data-cube-engine.cjs</code>, <code>stac-cog-client.cjs</code>, <code>spiffs-wal-shadow.cjs</code> y <code>tactical-surface-engine.cjs</code>) servidos desde <code>agritwin/server.cjs</code> (puerto <code>7777</code>), completamente aislados del auditor visual <strong>AgriTwin VSD Standalone</strong> (<code>agritwin-vsd/</code>, puerto <code>7799</code>, 0 bytes en producción).
         </p>
         <p style="margin-bottom: 12px;">
-            El gemelo opera a través de una <strong>jerarquía biofísica de tres escalas espaciales acopladas</strong> mediante transferencia direccional de condiciones de contorno:
+            Para resolver el <strong>Problema de Cambio de Soporte Espacial (COSP / MAUP)</strong> al cruzar fuentes de resolución nativa heterogénea (Open-Meteo ~9 km, ISRIC SoilGrids 250 m, DEM 12,5–30 m, Sentinel-2 10–20 m y columnas 1D), la plataforma adopta el <strong>Estándar Híbrido</strong> y una separación explícita entre cómputo en vivo y precalculado:
         </p>
         <ul style="margin-left: 20px; margin-bottom: 15px; line-height: 1.55;">
-            <li><strong>Macroescala de Cuenca (Forzamiento Sinóptico y Cordillera):</strong> El motor <code>basin-hydrology-engine.js</code> parametriza la cabecera andina del Río Longaví y el Embalse Bullileo ($110\,	ext{Hm}^3$) a partir de reanálisis ERA5-Land y precipitaciones satelitales GPM IMERG, modelando $1.220\,	ext{km}^2$ con un tiempo de concentración de 14 horas hacia los valles regados.</li>
-            <li><strong>Mesoescala de Distribución y Vectores Multiamenaza:</strong> Modela las reglas institucionales de la Junta de Vigilancia del Río Longaví para los aforos de compuertas DGA (entrega al $100\%$ sobre $12\,	ext{m}^3/	ext{s}$, $75\%$ en estiaje y $45\%$ en estiaje severo), alimentando la contabilidad del Tranque Keyline de $18.500\,	ext{m}^3$, mientras que <code>js/hub/geo-layers.js</code> proyecta frentes de fuego acoplados al viento Puelche y drenajes catabáticos nocturnos de ladera.</li>
-            <li><strong>Microescala Vadosa y Fisiológica ($SPAC$):</strong> El motor <code>soil-water-engine.js</code> simula la columna estratificada de suelo ($0	ext{--}100\,	ext{cm}$) resolviendo la tasa de transpiración, la ascensión capilar y el estrés hídrico de raíces celda a celda.</li>
+            <li><strong>Capa Continua en Vivo (Atmósfera, Helada, Viento y NDVI):</strong> Renderizado continuo bajo el <em>Patrón Windy</em> (satélite monocromo + rampas científicas de Fabio Crameri). Resuelve en &lt;100 ms balance radiativo nocturno <strong>Stefan-Boltzmann + Brutsaert (1975)</strong> acoplado a <strong>HAND</strong> (<code>/api/simulation/frost</code>), escalamiento <strong>Clausius-Clapeyron (+ΔT)</strong>, amortiguación <strong>Keyline</strong> y cortafuegos <strong>WUI / Byram</strong> (<code>/api/simulation/basin-scenarios</code>).</li>
+            <li><strong>Grilla Discreta Oficial OGC DGGS / H3 (<code>h3-js</code> sobre 122.070 ha):</strong> <code>crop-suitability-engine.cjs</code> tesela la macro-cuenca Maule Sur sin huecos mediante <strong>358 hexágonos H3 Res 7</strong> (~516 ha), subdividiendo el área visible a <strong>Res 8</strong> (~74 ha) y <strong>Res 9</strong> (~10,5 ha, compatible 1:1 con <strong>ISRIC SoilGrids 2.0 a 250 m</strong>). Al clic (<code>/api/h3/cell/:h3Id</code>) proyecta el borde del hexágono padre, consulta SoilGrids con caché en disco, calcula <strong>Aptitud de Cultivos (0–100%)</strong> e instancia <strong>MONICA Richards 1D</strong>.</li>
+            <li><strong>Asimilación Progresiva Kalman (Prior → Posterior):</strong> Construye línea base con clima + satélite + suelo y expone <code>POST /api/simulation/assimilate</code> (<code>assimilateObservation</code> + <code>kalmanUpdate</code>) para corregir el modelo al ingresar lecturas reales de sondas LoRa o calicatas.</li>
+            <li><strong>Separación Online (:7777) vs. Pipelines Raster Precalculados Offline:</strong> Solvers densos sobre ~7,8 millones de píxeles a 12,5 m (flujo D8, Rothermel 2D, Saint-Venant 2D, corredores de Theobald) se segregan a pipelines batch offline (Python/GDAL/GEE) servidos desde <code>data/precomputed/</code> en &lt;100 ms.</li>
         </ul>
-        <p style="margin-bottom: 15px;">
-            Asimismo, el motor implementa nativamente la <strong>ramificación de escenarios contrafácticos What-If</strong> (función <code>simulateScenarios</code>): a partir de un snapshot inmutable en $T_0$, el gemelo clona el estado biofísico y genera múltiples trayectorias simultáneas (olas de calor con viento Puelche a $70\,	ext{km/h}$, paralización de pozos profundos o turnos restrictivos DGA al $45\%$) sin mutar la serie histórica observada, asistido por un cliente satelital de acceso directo STAC/COG (<code>stac-cog-client.js</code>) que extrae bandas Sentinel-2 mediante <em>HTTP Range Requests</em> sin requerir servidores intermedios de descarga.
-        </p>
 
-        <h3 style="font-size: 1.15rem; color: #1e3a8a; margin-top: 1.5rem; margin-bottom: 0.5rem;">2.2.2. Principio Fundamental de Conservación de Masa en la Columna Vadosa</h3>
+        <figure style="margin: 18px 0; text-align: center;">
+            <img src="figures/fig19_dggs_h3_basin_coverage.png" alt="Figura 19: Soporte Espacial OGC DGGS / H3" style="width: 100%; max-width: 820px; border: 1px solid #cbd5e1; border-radius: 6px;">
+            <figcaption style="font-size: 0.85rem; color: #334155; margin-top: 6px; text-align: left;"><strong>Figura 19: Soporte Espacial Oficial OGC DGGS / H3 (<code>h3-js</code>) sobre 122.070 ha.</strong> (A) 358 hexágonos H3 Res 7 sin huecos ni traslapes sobre Maule Sur. (B) Subdivisión H3 Res 9 (~10,5 ha, compatible con ISRIC SoilGrids 250 m) con borde del hexágono padre H3 Res 8 al clic.</figcaption>
+        </figure>
+        <figure style="margin: 18px 0; text-align: center;">
+            <img src="figures/fig20_cosp_maup_scale_error.png" alt="Figura 20: COSP/MAUP y Estándar Híbrido" style="width: 100%; max-width: 820px; border: 1px solid #cbd5e1; border-radius: 6px;">
+            <figcaption style="font-size: 0.85rem; color: #334155; margin-top: 6px; text-align: left;"><strong>Figura 20: Problema COSP/MAUP y Justificación del Estándar Híbrido.</strong> (A) Crecimiento del error representativo al mezclar escalas de 10 m a 9 km sin remuestreo físico. (B) Presupuesto de latencia (&lt;400 ms) que fundamenta la separación entre cómputo en vivo (:7777) y pipelines precalculados offline.</figcaption>
+        </figure>
+
+        <h3 style="font-size: 1.15rem; color: #1e3a8a; margin-top: 1.5rem; margin-bottom: 0.5rem;">2.2.2. Superación del Modelo de Cubeta Única: Solver Numérico Richards 1D-MONICA Multicapa</h3>
         <p style="margin-bottom: 15px;">
-            El núcleo hidrológico de la microescala vadosa de AgriTwin opera como un modelo semi-distribuido basado en la ley fundamental de conservación de masa aplicada a la columna estratificada de suelo (Continuo Suelo-Planta-Atmósfera, $SPAC$). Esta formulación tiene una sólida genealogía teórica: deriva de la integración vertical de la ecuación diferencial general de flujo capilar en medios porosos de <strong>Richards (1931)</strong> sobre la profundidad radicular activa $[0, Z_r]$:
+            Superando los antiguos modelos simplistas de reservorio homogéneo (<em>single-bucket</em> FAO-56, podados como motor edáfico principal por su ceguera a la estratificación vertical y a la anoxia superficial), el estándar edáfico único de <strong>AgriTwin v3.3.0</strong> es el solver mecanístico multicapa <strong>Richards 1D + Campbell (1974) + Feddes (1978) + ZALF MONICA</strong> (<code>richards-monica-engine.cjs</code>), reteniendo Penman-Monteith únicamente para el forzamiento evaporativo superior ($\mathcal{ET}_0$) y <code>soil-water-engine.cjs</code> para umbrales TAW/RAW y asimilación de observaciones. El flujo capilar en medios porosos sobre $[0, Z_r]$ se rige por <strong>Richards (1931)</strong>:
 $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\theta) \left( \frac{\partial \psi}{\partial z} + 1 \right) \right] - S(z, t)$$
-            Su parametrización integral en reservorios multicapa discretizados (<em>bucket models</em>) fue formalizada en la física de suelos y la agrohidrología por <strong>Feddes, Kowalik y Neuman (1978)</strong> y por el modelo agrohidrológico de referencia SWAP (<em>Soil-Water-Atmosphere-Plant</em>; van Dam et al., 1997), consolidada a escala de cuenca por <strong>Brutsaert (2005)</strong> y estandarizada en la ingeniería de riego por las directrices de la <strong>FAO-56</strong> (Allen, Pereira, Raes y Smith, 1998). En AgriTwin, esta ley física governa la función pura <code>step(prevState, forcing, capacity)</code> en <code>js/engines/soil-water-engine.js</code>:
+            discretizado verticalmente en estratos acoplados con curvas constitutivas de Campbell parametrizadas desde ISRIC SoilGrids 2.0, extracción radicular de cuatro umbrales de Feddes y cinética de nitrógeno ($NO_3^-$) de Michaelis-Menten:
         </p>
+        <figure style="margin: 18px 0; text-align: center;">
+            <img src="figures/fig21_soilgrids_monica_suitability.png" alt="Figura 21: SoilGrids 2.0 -> MONICA 1D -> Aptitud" style="width: 100%; max-width: 820px; border: 1px solid #cbd5e1; border-radius: 6px;">
+            <figcaption style="font-size: 0.85rem; color: #334155; margin-top: 6px; text-align: left;"><strong>Figura 21: Cadena Edáfica en Celda H3 Res 9 (ISRIC SoilGrids 2.0 → Campbell/MONICA 1D → Aptitud de Cultivos).</strong> (A) Curva constitutiva de potencial mátrico $|\psi(\theta)|$ de Campbell. (B) Aptitud (0–100%) con bandas de sensibilidad ante incertidumbre edáfica (±5% arcilla, ±0,3 pH).</figcaption>
+        </figure>
 
         <div class="formula-card">
             <div class="formula-header">Ecuación 1: Ecuación Diferencial de Continuidad Hidrológica en la Zona Vadosa</div>
@@ -2109,7 +2151,7 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
 
         <h2 class="section-title">4.2. Democratización de la Resiliencia y Desarme de la «Trampa del Hardware»</h2>
         <p>
-            El análisis global de sensibilidad de Sobol y la aceptación de la Hipótesis 3 tienen profundas implicancias socioeconómicas para la política agraria en Chile y el cono sur. Durante la última década, las políticas de fomento han subsidiado la adquisición de redes de telemetría IoT privadas cuyo costo de capital ($USD 5.000$ a $USD 12.000\text{ USD}$ por predio) y mantenimiento por deriva salina y baterías resulta prohibitivo para la pequeña y mediana agricultura (INDAP / Pequeños Regantes CNR).
+            El análisis global de sensibilidad de Sobol y la aceptación de la Hipótesis 3 tienen profundas implicancias socioeconómicas para la política agraria en Chile y el cono sur. Durante la última década, las políticas de fomento han subsidiado la adquisición de redes de telemetría IoT privadas cuyo costo de capital (USD 5.000 a USD 12.000 por predio) y mantenimiento por deriva salina y baterías resulta prohibitivo para la pequeña y mediana agricultura (INDAP / Pequeños Regantes CNR).
         </p>
         <p>
             Al demostrar que el $86\%$ de la varianza útil se captura combinando <strong>satélites abiertos de la ESA (Sentinel-2), reanálisis atmosféricos públicos (ERA5) y exactamente dos instrumentos de referencia calibrados por microcuenca</strong>, AgriTwin desmantela la trampa del hardware, permitiendo desplegar sistemas de soporte a decisiones críticas a un costo entre un <strong>$80\%$ y un $90\%$ menor</strong> que el paradigma de micro-sensores masivos, democratizando el acceso a la tecnología para comunidades rurales vulnerables.
@@ -2123,6 +2165,8 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
             <li><strong>Interferencia por Nubosidad Persistente:</strong> En eventos frontales cálidos de invierno con nubosidad cerrada durante 15 a 20 días continuos, la reflectancia óptica de Sentinel-2 queda enmascarada (capa SCL). En tales ventanas, AgriTwin depende exclusivamente de la asimilación de radar de apertura sintética (Sentinel-1 SAR) y de los forzamientos reanalíticos de ERA5, incrementándose transitoriamente la incertidumbre combinada $u_c(y)$ en un $14\%$.</li>
             <li><strong>Resolución Topográfica del DEM (Copernicus 30 m):</strong> Si bien el DEM de 30 metros es óptimo para capturar la geomorfología de cuencas y el drenaje catabático en macro-vaguadas, resulta insuficiente para resolver micro-terrazas artificiales o zanjas de infiltración menores a 5 metros de ancho, requiriendo en esos casos modelos de elevación fotogramétricos por dron (LOD local) cuando se diseñan obras físicas de Keyline al detalle.</li>
             <li><strong>Heterogeneidad Sub-Píxel en Cultivos Espaciados:</strong> En huertos jóvenes con baja cobertura foliar fraccional ($FVC < 0.25$), el píxel óptico de 10 metros integra la señal del suelo desnudo con la copa del árbol. Si bien el índice $SAVI$ y el factor $L=0.5$ corrigen este brillo de fondo, la incertidumbre en $K_c$ aumenta en un $\pm 8\%$ respecto a doseles continuos maduros.</li>
+            <li><strong>Frontera Computacional Online vs. Pipelines Raster Precalculados (v3.3.0):</strong> Los solvers en vivo del servidor Node.js (<code>:7777</code>) operan en &lt;100 ms sobre grilla H3 oficial (<code>h3-js</code>, 358 celdas Res 7 en macro-cuenca; Res 8/9 bajo demanda) y perfiles 1D Richards-MONICA. En contraste, los operadores raster 2D densos sobre 122.070 ha a 12,5 m (~7,8 millones de píxeles: flujo D8, Rothermel 2D, Saint-Venant 2D y conectividad de Theobald) se ejecutan offline en Python/GDAL/GEE y se sirven como capas precalculadas (<code>data/precomputed/</code>).</li>
+            <li><strong>Honestidad Epistemológica y Transición Prior → Posterior vía Kalman:</strong> Mientras no existan conectores API directos con estaciones oficiales INIA/DGA/DMC o hardware físico LoRa desplegado por cuartel, el sistema declara explícitamente el origen proxy (Open-Meteo, ISRIC SoilGrids 2.0 con respaldo regional documentado y simulaciones físicas acopladas) manteniendo operativa la tubería de asimilación (<code>POST /api/simulation/assimilate</code>).</li>
         </ol>
 
         <h2 class="section-title">4.4. Gobernanza Comunitaria de Bienes Comunes e Información Simétrica</h2>
@@ -2247,7 +2291,7 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
                 <tbody>
                     <tr style="background:#f8fafc;">
                         <td style="padding:8px; border:1px solid #cbd5e1; font-weight:bold;">Inversión Inicial (CAPEX)</td>
-                        <td style="padding:8px; border:1px solid #cbd5e1; color:#dc2626; font-weight:bold;">Prohibitiva: $5.000 a $12.000 USD por predio (red densa intra-hilera).</td>
+                        <td style="padding:8px; border:1px solid #cbd5e1; color:#dc2626; font-weight:bold;">Prohibitiva: USD 5.000 a USD 12.000 por predio (red densa intra-hilera).</td>
                         <td style="padding:8px; border:1px solid #cbd5e1; color:#065f46; font-weight:bold; background:#ecfdf5;">Cero: Opera sobre satélites abiertos (Sentinel-2) y reanálisis públicos ERA5.</td>
                     </tr>
                     <tr>
@@ -2336,6 +2380,50 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
         <!-- ═══════════════════════════════════════════════════════════════════
              PARTE V: CONCLUSIONES Y HOJA DE RUTA
              ═══════════════════════════════════════════════════════════════════ -->
+        <h2 class="section-title">4.6. Protocolo de Validación Empírica y Metrología de Error para los Modelos de la Migración v3.3.0</h2>
+        <p>
+            Cada motor consolidado en <strong>AgriTwin v3.3.0</strong> cuenta con un protocolo explícito de contraste contra registros históricos reales en Chile Central, métricas canónicas de error y umbrales de aceptación operativa:
+        </p>
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.82rem; margin: 14px 0;">
+            <thead>
+                <tr style="background: #f1f5f9; border-bottom: 2px solid #94a3b8; text-align: left;">
+                    <th style="padding: 8px;">Modelo v3.3.0</th>
+                    <th style="padding: 8px;">Registro Histórico Real (Chile)</th>
+                    <th style="padding: 8px;">Métricas &amp; Umbral</th>
+                    <th style="padding: 8px;">Evidencia</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 7px;"><strong>Hidrología Cuenca</strong></td><td style="padding: 7px;">DGA / CR2-CAMELS-CL (Purapel, Longaví, Bullileo)</td><td style="padding: 7px;">KGE ≥ 0,75 · |PBIAS| ≤ 15%</td><td style="padding: 7px;"><code>dga_observed_streamflows_2013_2020.csv</code> (Fig. 22)</td></tr>
+                <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 7px;"><strong>Helada Stefan-Boltzmann + HAND</strong></td><td style="padding: 7px;">Estaciones INIA Agromet y DMC (mínimas nocturnas)</td><td style="padding: 7px;">MAE ≤ 1,2 °C · Brier ≤ 0,15</td><td style="padding: 7px;">Perfil HAND y confiabilidad (Fig. 23)</td></tr>
+                <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 7px;"><strong>MONICA Richards 1D + Kalman</strong></td><td style="padding: 7px;">Sondas FDR / calicatas gravimétricas (0–100 cm)</td><td style="padding: 7px;">RMSE ≤ 3,0% vol.</td><td style="padding: 7px;">Convergencia 90 días (Fig. 24)</td></tr>
+                <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 7px;"><strong>SoilGrids 2.0 → Aptitud H3</strong></td><td style="padding: 7px;">Calicatas CIREN VII Región / ISRIC WoSIS</td><td style="padding: 7px;">MAE pH ≤ 0,4 · RMSE arcilla ≤ 8%</td><td style="padding: 7px;">Sensibilidad edáfica (Fig. 21)</td></tr>
+                <tr style="border-bottom: 1px solid #e2e8f0;"><td style="padding: 7px;"><strong>WUI / Byram &amp; Inundaciones CC</strong></td><td style="padding: 7px;">dNBR Sentinel-2 (Viña 2024, Santa Juana) y SAR 2023</td><td style="padding: 7px;">AUC ≥ 0,80 · CSI ≥ 0,70</td><td style="padding: 7px;"><code>hindcast_sites.json</code> / <code>flood_hindcast_sites.json</code></td></tr>
+            </tbody>
+        </table>
+
+        <figure style="margin: 18px 0; text-align: center;">
+            <img src="figures/fig22_dga_streamflow_hindcast.png" alt="Figura 22: Validación Hidrológica DGA" style="width: 100%; max-width: 820px; border: 1px solid #cbd5e1; border-radius: 6px;">
+            <figcaption style="font-size: 0.85rem; color: #334155; margin-top: 6px; text-align: left;"><strong>Figura 22: Validación Hidrológica Empírica con Serie Real DGA (2013–2020).</strong> Contraste diario fuera de muestra en Río Purapel (Maule Sur) con métricas KGE, NSE, PBIAS y dispersión 1:1.</figcaption>
+        </figure>
+        <figure style="margin: 18px 0; text-align: center;">
+            <img src="figures/fig23_frost_hand_brier_validation.png" alt="Figura 23: Validación Helada Radiativa HAND" style="width: 100%; max-width: 820px; border: 1px solid #cbd5e1; border-radius: 6px;">
+            <figcaption style="font-size: 0.85rem; color: #334155; margin-top: 6px; text-align: left;"><strong>Figura 23: Física y Validación Probabilística de Helada Radiativa Nocturna (Stefan-Boltzmann + HAND).</strong> (A) Gradiente de temperatura superficial vs. HAND. (B) Diagrama de confiabilidad y reducción del Brier Score frente a estaciones INIA/DMC.</figcaption>
+        </figure>
+        <figure style="margin: 18px 0; text-align: center;">
+            <img src="figures/fig24_kalman_prior_to_posterior.png" alt="Figura 24: Convergencia Kalman Prior -> Posterior" style="width: 100%; max-width: 820px; border: 1px solid #cbd5e1; border-radius: 6px;">
+            <figcaption style="font-size: 0.85rem; color: #334155; margin-top: 6px; text-align: left;"><strong>Figura 24: Convergencia del Error en Humedad Volumétrica mediante Asimilación Kalman (<em>Prior → Posterior</em>).</strong> Comparación de 90 días sobre <code>assimilateObservation</code>: prior puro vs. 1 calicata/mes, 1 lectura/semana y sonda LoRa diaria.</figcaption>
+        </figure>
+
+        <h2 class="section-title">4.7. Gestión Continua de Validación y Error dentro del Software (AgriTwin + VSD + Offline)</h2>
+        <p>
+            La metrología de validación se opera directamente en el software mediante cuatro pilares trazables: (1) <strong>Contrato Epistémico obligatorio (Ley 10)</strong> en cada endpoint JSON declarando <code>provenance</code> e <code>is_real</code>; (2) <strong>Auditoría desacoplada en AgriTwin VSD Standalone (<code>:7799</code>)</strong> con registro persistente <code>registry.json</code>; (3) <strong>Orquestador Modular Offline (<code>scripts/offline-pipelines/run_all.py</code>)</strong> que precalcula topografía y <code>HAND</code> real Copernicus DEM GLO-90 en <code>agritwin/data/precomputed/h3_dem_hand.json</code> (521 celdas H3) y publica <code>pipeline_manifest.json</code> (consultable en vivo en <code>GET /api/pipelines/status</code> y en el Vault <code>#docs-dggs</code>); y (4) <strong>Bucle de Recalibración Continua y Persistente</strong> vía <code>POST /api/simulation/assimilate</code> sobre el visor de Calicata <code>0–100 cm</code> en cada hexágono H3, guardando el estado posterior y la reducción de incertidumbre $\sigma$ en <code>agritwin/cache_tiles/kalman_state.json</code>.
+        </p>
+        <figure style="margin: 18px 0; text-align: center;">
+            <img src="figures/fig25_software_validation_governance.png" alt="Figura 25: Gobernanza de Validación en Software" style="width: 100%; max-width: 820px; border: 1px solid #cbd5e1; border-radius: 6px;">
+            <figcaption style="font-size: 0.85rem; color: #334155; margin-top: 6px; text-align: left;"><strong>Figura 25: Arquitectura de Gobernanza, Separación Online/Offline y Validación Continua en AgriTwin v3.3.0.</strong></figcaption>
+        </figure>
+
         <h1 class="part-title">Parte V: Conclusiones y Transferencia Tecnológica</h1>
         <p>
             El presente compendio formaliza el marco teórico, matemático y metrológico de <strong>AgriTwin</strong> como un Gemelo Digital Biofísico Multiescala para cuencas agrícolas mediterráneas:
@@ -2381,6 +2469,10 @@ $$\frac{\partial \theta}{\partial t} = \frac{\partial}{\partial z} \left[ K(\the
             <li><strong>USDA NRCS. (2004).</strong> <em>Estimation of Direct Runoff from Storm Rainfall</em>. National Engineering Handbook, Part 630 (Hydrology), Chapter 10, United States Department of Agriculture, Washington, D.C.</li>
             <li><strong>van Dam, J. C., Huygen, J., Wesseling, J. G., Feddes, R. A., Kabat, P., van Walsum, P. E. V., Groenendijk, P., &amp; van Diepen, C. A. (1997).</strong> <em>Theory of SWAP version 2.0: Simulation of water flow, solute transport and plant growth in the Soil-Water-Atmosphere-Plant environment</em>. Department of Water Resources, Wageningen Agricultural University, Report 71.</li>
             <li><strong>Yeomans, P. A. (1958).</strong> <em>The Challenge of Landscape: The Development and Practice of Keyline</em>. Keyline Publishing Pty. Ltd., Sydney, Australia.</li>
+            <li><strong>Brutsaert, W. (1975).</strong> On a derivable formula for long-wave radiation from clear skies. <em>Water Resources Research</em>, 11(5), 742–744. DOI: <a href="https://doi.org/10.1029/WR011i005p00742" target="_blank">10.1029/WR011i005p00742</a></li>
+            <li><strong>Crameri, F., Shephard, G. E., &amp; Heron, P. J. (2020).</strong> The misuse of colour in science communication. <em>Nature Communications</em>, 11, 5444. DOI: <a href="https://doi.org/10.1038/s41467-020-19160-7" target="_blank">10.1038/s41467-020-19160-7</a></li>
+            <li><strong>Nendel, C., Berg, M., Kersebaum, K. C., Mirschel, W., Specka, X., Wegehenkel, M., Wenkel, K. O., &amp; Wieland, R. (2011).</strong> The MONICA model: Testing predictability for crop growth, soil moisture and nitrogen dynamics. <em>Ecological Modelling</em>, 222(9), 1614–1625. DOI: <a href="https://doi.org/10.1016/j.ecolmodel.2011.02.018" target="_blank">10.1016/j.ecolmodel.2011.02.018</a></li>
+            <li><strong>Sahr, K., White, D., &amp; Kimerling, A. J. (2003).</strong> Geodesic discrete global grid systems. <em>Cartography and Geographic Information Science</em>, 30(2), 121–134. (Fundamento OGC DGGS / Uber H3). DOI: <a href="https://doi.org/10.1559/152304003100011090" target="_blank">10.1559/152304003100011090</a></li>
         </ol>
 
     </div> <!-- /.paper-container -->
