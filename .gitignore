@@ -32,18 +32,28 @@ __pycache__/
 # Proprietary & Confidential IP (Lives in danisantanderurrutia-coder/agritwin-app)
 agritwin
 agritwin/
+agritwin-vsd
+agritwin-vsd/
+quinto-elemento
+quinto-elemento/
 agritwin-hub
 agritwin-hub/
 agritwin-predio
 agritwin-predio/
 agritwin-cuenca
+agritwin-cuenca/
 agritwin-general
 agrotwin-master
 agrotwin-master/
+scratch/
 
 # Internal Operations & Governance (AgroTech HQ)
 agrotech-hq
 agrotech-hq/
+
+# Independent Product Repo (Lives in danisantanderurrutia-coder/wetland-monitor)
+wetland-digital-twin
+wetland-digital-twin/
 
 # Local research & external reference code
 referencias/
