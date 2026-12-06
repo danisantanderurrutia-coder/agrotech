@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, Globe } from 'lucide-react';
+import { ArrowLeft, Globe, Monitor, Smartphone } from 'lucide-react';
 import {
   INITIAL_ORDERS,
   INITIAL_PRODUCTS,
@@ -20,6 +20,7 @@ import EcoHuertoLogo from './components/EcoHuertoLogo';
 
 export default function App() {
   const [lang, setLang] = useState('es');
+  const [mobilePreview, setMobilePreview] = useState(false);
   const [role, setRole] = useState('buyer');
   const [activeTab, setActiveTab] = useState('catalog');
   const [products, setProducts] = useState(INITIAL_PRODUCTS);
@@ -106,6 +107,35 @@ export default function App() {
   const t = UI_TEXT[lang] || UI_TEXT.es;
   const toggleLang = () => setLang((prev) => (prev === 'es' ? 'en' : 'es'));
 
+  if (mobilePreview) {
+    return (
+      <div className="min-h-screen bg-[#111827] text-[#FAF8F5] flex flex-col items-center justify-center p-4 gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 w-full max-w-[420px] bg-[#1B4332] px-4 py-2.5 rounded-2xl border border-white/15 shadow-lg">
+          <div className="flex items-center gap-2 text-xs font-bold">
+            <Smartphone className="w-4 h-4 text-[#34D399]" />
+            <span>Vista Celular · 390 × 780 px</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setMobilePreview(false)}
+            className="px-3 py-1.5 rounded-xl bg-[#BC6C25] hover:opacity-90 text-white text-xs font-bold inline-flex items-center gap-1.5"
+          >
+            <Monitor className="w-3.5 h-3.5" />
+            {t.desktopReturnBtn}
+          </button>
+        </div>
+
+        <div className="rounded-[36px] border-[8px] border-[#1F2937] bg-[#FAF8F5] shadow-2xl overflow-hidden">
+          <iframe
+            title="EcoHuerto Vista Celular"
+            src="./?mobilePreview=1"
+            className="w-[390px] h-[760px] border-0 block bg-[#FAF8F5]"
+          />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-[#1F2937] flex">
       {/* Navegación Lateral Escritorio (>= 1024px) */}
@@ -118,6 +148,7 @@ export default function App() {
         territoryContext={territoryContext}
         lang={lang}
         onToggleLang={toggleLang}
+        onOpenMobilePreview={() => setMobilePreview(true)}
       />
 
       {/* Contenedor Principal */}

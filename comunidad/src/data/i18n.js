@@ -26,6 +26,8 @@ export const UI_TEXT = {
     },
     footerOrg: 'Innova Región O’Higgins',
     linkedFarm: 'Predio enlazado:',
+    mobilePreviewBtn: 'Ver en Celular',
+    desktopReturnBtn: 'Volver a Vista PC',
   },
   en: {
     backProducts: 'Products',
@@ -54,5 +56,7 @@ export const UI_TEXT = {
     },
     footerOrg: 'Innova Región O’Higgins',
     linkedFarm: 'Linked farm:',
+    mobilePreviewBtn: 'Mobile Preview',
+    desktopReturnBtn: 'Back to Desktop',
   },
 };

@@ -9,6 +9,7 @@ import {
   MapPin,
   Hexagon,
   Globe,
+  Smartphone,
 } from 'lucide-react';
 import { ROLES } from '../data/mockData';
 import { UI_TEXT } from '../data/i18n';
@@ -31,6 +32,7 @@ export default function Sidebar({
   territoryContext,
   lang,
   onToggleLang,
+  onOpenMobilePreview,
 }) {
   const currentRole = ROLES.find((r) => r.id === role) || ROLES[0];
   const t = UI_TEXT[lang] || UI_TEXT.es;
@@ -147,8 +149,16 @@ export default function Sidebar({
         </nav>
       </div>
 
-      {/* Pie territorial / vínculo opcional con :7777 */}
-      <div className="pt-4 border-t border-white/15 space-y-1.5 text-[11px] text-[#FAF8F5]/75">
+      {/* Pie territorial / botón Vista Celular / vínculo opcional con :7777 */}
+      <div className="pt-4 border-t border-white/15 space-y-2.5 text-[11px] text-[#FAF8F5]/75">
+        <button
+          type="button"
+          onClick={onOpenMobilePreview}
+          className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[#FAF8F5] text-xs font-bold flex items-center justify-center gap-2 transition-colors border border-white/15"
+        >
+          <Smartphone className="w-4 h-4 text-[#34D399]" />
+          {t.mobilePreviewBtn} (390px)
+        </button>
         <div className="font-semibold text-[#FAF8F5]">
           {t.footerOrg}
         </div>
