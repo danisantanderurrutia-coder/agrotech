@@ -1,0 +1,58 @@
+export const UI_TEXT = {
+  es: {
+    backProducts: 'Productos',
+    subtitle: 'Marketplace Mayorista AFC',
+    mobileSubtitle: 'O’Higgins Agroecológico',
+    roleTitle: 'Perfil activo (Modo Demo)',
+    switchLangBtn: 'English (EN)',
+    nav: {
+      catalog: 'Oferta & Catálogo',
+      orders: 'Pedidos & Escrow',
+      traceability: 'Trazabilidad QR & CO₂',
+      news: 'Noticias O’Higgins',
+      vecinos: 'Mesa Rural & El Panal',
+    },
+    mobileNav: {
+      catalog: 'Oferta',
+      orders: 'Pedidos',
+      traceability: 'QR CO₂',
+      news: 'Noticias',
+      vecinos: 'Panal',
+    },
+    roles: {
+      producer: { label: 'Productor AFC', short: 'Productor' },
+      buyer: { label: 'Comprador Colectivo / Inst.', short: 'Comprador' },
+      coordinator: { label: 'Coordinador Territorial', short: 'Coordinador' },
+    },
+    footerOrg: 'Innova Región O’Higgins',
+    linkedFarm: 'Predio enlazado:',
+  },
+  en: {
+    backProducts: 'Products',
+    subtitle: 'AFC Wholesale Marketplace',
+    mobileSubtitle: 'O’Higgins Agroecological',
+    roleTitle: 'Active Profile (Demo Mode)',
+    switchLangBtn: 'Ver en Español (ES)',
+    nav: {
+      catalog: 'Weekly Supply & Catalog',
+      orders: 'Orders & Escrow',
+      traceability: 'QR Traceability & CO₂',
+      news: 'O’Higgins News',
+      vecinos: 'Rural Table & Honeycomb',
+    },
+    mobileNav: {
+      catalog: 'Supply',
+      orders: 'Orders',
+      traceability: 'QR CO₂',
+      news: 'News',
+      vecinos: 'Honeycomb',
+    },
+    roles: {
+      producer: { label: 'AFC Producer', short: 'Producer' },
+      buyer: { label: 'Collective / Inst. Buyer', short: 'Buyer' },
+      coordinator: { label: 'Territorial Coordinator', short: 'Coordinator' },
+    },
+    footerOrg: 'Innova Región O’Higgins',
+    linkedFarm: 'Linked farm:',
+  },
+};

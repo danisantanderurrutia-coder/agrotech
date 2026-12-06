@@ -43,6 +43,11 @@ jobs:
             echo "Packaging rewild suite into public dist..."
             cp -r ../rewild dist/rewild
           fi
+          if [ -d "../comunidad" ]; then
+            echo "Building and packaging EcoHuerto (comunidad/) into public dist/ecohuerto..."
+            (cd ../comunidad && npm install && npm run build)
+            cp -r ../comunidad/dist dist/ecohuerto
+          fi
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
