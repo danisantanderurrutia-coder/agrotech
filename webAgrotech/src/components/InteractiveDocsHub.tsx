@@ -1824,21 +1824,21 @@ export const InteractiveDocsHub: React.FC<InteractiveDocsHubProps> = ({
                 <span className="text-[11px] font-mono text-slate-400 uppercase tracking-wider block pb-2 font-bold">
                   MONOGRAFÍAS CIENTÍFICAS IMRAD & INFORMES HINDCAST HISTÓRICOS
                 </span>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                  {/* Paper 1: Monografía Canónica */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+                  {/* Paper 1: Monografía Canónica 5°E + MONICA */}
                   <div className="p-4 rounded-xl bg-[#0F2236] border border-blue-500/40 hover:border-blue-400 transition-all flex flex-col justify-between space-y-3 group">
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between">
                         <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-blue-900/60 text-blue-300 border border-blue-400/30">
-                          PAPER 1 • TRL 7/8
+                          PAPER 1 • 5°E + MONICA
                         </span>
                         <span className="text-xs">🔬</span>
                       </div>
                       <h5 className="font-bold text-xs text-white group-hover:text-blue-300 transition-colors">
-                        AgriTwin: Gemelo Digital Biofísico Multiescala
+                        5°E (Quinto Elemento): Biofísica de Cuenca &amp; MONICA
                       </h5>
                       <p className="text-[11px] text-slate-300 font-serif leading-relaxed line-clamp-3">
-                        Monografía completa IMRAD: acoplamiento 1D Campbell-Richards, malla AMR Hexgrid y análisis de sensibilidad global de Sobol.
+                        Monografía IMRAD de cuenca H3: 4 Elementos, Richards 1D-MONICA, Thiem, Landscope/Theobald, subrogado PPO y GUM / Klemeš.
                       </p>
                     </div>
                     <a
@@ -1847,7 +1847,7 @@ export const InteractiveDocsHub: React.FC<InteractiveDocsHubProps> = ({
                       rel="noopener noreferrer"
                       className="w-full py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-mono text-[11px] font-bold text-center transition-all flex items-center justify-center gap-1.5 shadow-sm"
                     >
-                      <span>Leer Monografía (KaTeX)</span>
+                      <span>Leer Paper 1 (5°E)</span>
                       <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
@@ -1902,6 +1902,33 @@ export const InteractiveDocsHub: React.FC<InteractiveDocsHubProps> = ({
                       className="w-full py-2 rounded-lg bg-cyan-700 hover:bg-cyan-600 text-white font-mono text-[11px] font-bold text-center transition-all flex items-center justify-center gap-1.5 shadow-sm"
                     >
                       <span>Leer Informe Inundaciones</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </div>
+
+                  {/* Paper 4: xGemeloDigital (En Elaboración) */}
+                  <div className="p-4 rounded-xl bg-[#0F2236] border border-amber-500/45 hover:border-amber-400 transition-all flex flex-col justify-between space-y-3 group">
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-900/60 text-amber-300 border border-amber-400/35">
+                          🚧 PAPER 4 • EN ELABORACIÓN
+                        </span>
+                        <span className="text-xs">🧊</span>
+                      </div>
+                      <h5 className="font-bold text-xs text-white group-hover:text-amber-300 transition-colors">
+                        xGemeloDigital: Gemelo Operativo 3D Intrapredial
+                      </h5>
+                      <p className="text-[11px] text-slate-300 font-serif leading-relaxed line-clamp-3">
+                        Borrador vivo v0.1: escena 3D PBR, subsuelo 0–150 cm, ADR-001, SPIFFS WAL + EKF, contratos tipados y aprendizaje federado FedAvg.
+                      </p>
+                    </div>
+                    <a
+                      href="./docs/PAPER_4_XGEMELODIGITAL_IMPRIMIBLE.html"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-slate-950 font-mono text-[11px] font-bold text-center transition-all flex items-center justify-center gap-1.5 shadow-sm"
+                    >
+                      <span>Leer Borrador Paper 4</span>
                       <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
