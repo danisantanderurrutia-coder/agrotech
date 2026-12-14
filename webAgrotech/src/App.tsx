@@ -58,7 +58,10 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const isAgriTwin = currentView === 'agritwin' || currentView === 'agritwin-showcase';
+  const isAgriTwin =
+    currentView === 'agritwin' ||
+    currentView === 'agritwin-showcase' ||
+    currentView === 'quinto-elemento';
 
   return (
     <div className={`min-h-screen flex flex-col font-sans ${isAgriTwin ? 'bg-[#07111B] text-slate-100 selection:bg-orange-500 selection:text-white' : 'bg-agri-bg text-agri-text selection:bg-emerald-600 selection:text-white'}`}>
