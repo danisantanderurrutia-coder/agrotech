@@ -69,7 +69,15 @@ agritwin/set_icon
 # MS Office / Keynote temp files
 ~$*
 
+# Cascarón estático público (se sube a su propio repo 5E-Test / GitHub Pages)
+5E-Test
+5E-Test/
+
 # Orchestrator
 .orchestrator_pids.json
 /docs
 !webAgrotech/public/docs/
+
+# Local agent instructions & skills
+.agents/
+AGENTS.md

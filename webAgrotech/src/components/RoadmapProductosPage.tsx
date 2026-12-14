@@ -35,7 +35,7 @@ export const RoadmapProductosPage: React.FC<RoadmapProductosPageProps> = ({ onNa
     {
       level: 2,
       tag: 'NIVEL 02 • SIMULADOR TERRITORIAL + PUENTE ECOLÓGICO',
-      title: '2. xVisorSatelital & 5. xEcosystemMonitor',
+      title: '2. 5°E (Quinto Elemento) & 5. xEcosystemMonitor',
       cost: 'SaaS Territorial & Puente Ecológico ($39k - $45k CLP/mes)',
       time: 'Activación Inmediata en la Nube',
       hw: '100% Software (Modo Avatar • 4 Elementos)',

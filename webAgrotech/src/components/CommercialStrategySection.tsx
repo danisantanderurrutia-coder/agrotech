@@ -4,6 +4,7 @@ import {
   Presentation, BarChart3, Calculator, Layers, Sparkles, Sprout, ArrowRight,
   Sun, Droplets, Zap, Building2, Wrench, Download, Clock, Target, PhoneCall
 } from 'lucide-react';
+import { QuintoElementoMorphIcon } from './QuintoElementoMorphIcon';
 
 interface CommercialStrategySectionProps {
   onOpenPitchDeck?: () => void;
@@ -609,16 +610,21 @@ export const CommercialStrategySection: React.FC<CommercialStrategySectionProps>
             {/* Grid 2 a 6: Orden Oficial de Software Fase 1 */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-2">
               
-              {/* 2. xVisorSatelital (Modo Avatar • 4 Elementos) */}
-              <div className="rounded-2xl border-2 border-blue-500/60 p-6 space-y-4 hover:border-blue-600 transition-all flex flex-col justify-between bg-blue-50/15 shadow-sm">
+              {/* 2. 5°E · Quinto Elemento (ex-xVisorSatelital) */}
+              <div className="rounded-2xl border-2 border-cyan-500/60 p-6 space-y-4 hover:border-cyan-600 transition-all flex flex-col justify-between bg-cyan-50/15 shadow-sm">
                 <div className="space-y-3">
-                  <div className="flex justify-between items-center">
-                    <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded bg-blue-100 text-blue-900">
-                      2 • MODO AVATAR • 4 ELEMENTOS
+                  <div className="flex justify-between items-center gap-2">
+                    <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded bg-cyan-100 text-cyan-900">
+                      2 • 5°E • 4 ELEMENTOS
                     </span>
-                    <span className="text-xs font-mono text-blue-700 font-bold">Migración 8.2b</span>
+                    <span className="text-[10px] font-mono text-amber-800 bg-amber-100 px-2 py-0.5 rounded font-bold">
+                      Logo en definición
+                    </span>
                   </div>
-                  <h4 className="text-xl font-extrabold text-[#0B2519]">2. xVisorSatelital</h4>
+                  <div className="pt-1">
+                    <QuintoElementoMorphIcon size="sm" variant="light" showStatusPill />
+                  </div>
+                  <h4 className="text-xl font-extrabold text-[#0B2519]">2. 5°E · Quinto Elemento</h4>
                   <div className="font-mono text-2xl font-extrabold text-blue-800">
                     $45.000 <span className="text-xs font-normal text-slate-500">CLP / mes</span>
                   </div>

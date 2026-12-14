@@ -99,6 +99,12 @@ export const SLUG_TO_VIEW: Record<string, { view: string; vaultTab?: VaultTab; s
   'docs': { view: 'vault', vaultTab: 'vault' },
 
   // Productos & Módulos
+  '5e': { view: 'quinto-elemento' },
+  '5-e': { view: 'quinto-elemento' },
+  'quinto-elemento': { view: 'quinto-elemento' },
+  'visor-satelital': { view: 'quinto-elemento' },
+  '5e-visor': { view: 'quinto-elemento' },
+
   'agritwin': { view: 'agritwin' },
   'agritwin-showcase': { view: 'agritwin' },
   'productos/x-agritwin': { view: 'agritwin' },

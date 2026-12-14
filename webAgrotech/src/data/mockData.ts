@@ -132,8 +132,8 @@ export const PRODUCT_PORTFOLIO: ProductLine[] = [
   {
     id: 'visor-satelital',
     number: 2,
-    title: '2. xVisorSatelital — Modo Avatar • 4 Elementos (Migración 8.2b)',
-    tagline: 'Inteligencia territorial multiamenaza separada del predio: Agua, Fuego, Aire y Tierra (MONICA + DestinE)',
+    title: '2. 5°E · Quinto Elemento (ex-xVisorSatelital · Logo en definición)',
+    tagline: 'Inteligencia territorial multiamenaza de cuenca (122.070 ha): Agua, Fuego, Aire y Tierra + Gobernanza (5° Elemento)',
     category: 'Risk Analysis',
     phase: 1,
     phaseLabel: 'Fase 1 · 100% Software ($0 Stock)',

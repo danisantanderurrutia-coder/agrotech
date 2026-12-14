@@ -86,8 +86,8 @@ export const PRODUCTS_REGISTRY: ProductDefinition[] = [
   // 2. xVisorSatelital
   {
     id: 'visor-satelital',
-    name: '2. xVisorSatelital',
-    tagline: 'Modo Avatar • 4 Elementos — Inteligencia Territorial Multiamenaza (Migración 8.2b)',
+    name: '2. 5°E · Quinto Elemento (ex-xVisorSatelital)',
+    tagline: 'Visor Satelital de Cuenca · 4 Elementos + 5° Computacional (Logo en definición)',
     version: '8.2b',
     status: 'operational',
     category: 'satellite-4elements',
@@ -147,10 +147,10 @@ export const PRODUCTS_REGISTRY: ProductDefinition[] = [
     graphicAssets: [
       {
         id: 'ga-visor-satelital-live',
-        name: 'xVisorSatelital — Modo Avatar (4 Elementos)',
+        name: '5E-Test — Demo Pública Interactiva (GitHub Pages)',
         type: 'live-app',
-        url: '/#satellites',
-        description: 'Cartografía multiamenaza de 122.070 ha organizada en Agua, Fuego, Aire y Tierra.'
+        url: 'https://danisantanderurrutia-coder.github.io/5E-Test/',
+        description: 'Cascarón interactivo de 5°E Quinto Elemento sobre cuenca Maule Sur (122.070 ha) con 25 figuras y 3 papers.'
       }
     ],
     documentationNotes: []

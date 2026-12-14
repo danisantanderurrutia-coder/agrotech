@@ -6,6 +6,7 @@ import {
   Smartphone, Zap, CheckCircle2, Compass
 } from 'lucide-react';
 import { resolveAsset, handleImageFallback } from '../utils/assets';
+import { QuintoElementoMorphIcon } from './QuintoElementoMorphIcon';
 
 interface NavbarProps {
   currentView: string;
@@ -90,7 +91,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
             <button
               onClick={() => setProductsDropdownOpen(!productsDropdownOpen)}
               className={`flex items-center gap-1 px-3 py-1.5 rounded-lg font-bold transition-all ${
-                ['hardware', 'satellites', 'apps', 'agritwin', 'rewild-hub', 'satellites-visor', 'satellites-rewild', 'satellites-pasaporte', 'store', 'roadmap', 'roadmap-productos'].includes(currentView) || productsDropdownOpen
+                ['hardware', 'satellites', 'apps', 'agritwin', 'quinto-elemento', 'rewild-hub', 'satellites-visor', 'satellites-rewild', 'satellites-pasaporte', 'store', 'roadmap', 'roadmap-productos'].includes(currentView) || productsDropdownOpen
                   ? 'bg-emerald-700 text-white shadow-sm'
                   : 'text-emerald-100/80 hover:text-white hover:bg-emerald-900/60'
               }`}
@@ -147,24 +148,46 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
                   </div>
                 </div>
 
-                {/* 2. xVisorSatelital (4 Elementos) */}
-                <div className={`p-2 rounded-xl transition-colors ${
-                  ['satellites', 'satellites-pasaporte'].includes(currentView) ? 'bg-[#071A11] border border-emerald-500/30' : 'hover:bg-[#071A11]'
+                {/* 2. 5°E · Quinto Elemento (ex-xVisorSatelital) */}
+                <div className={`p-2 rounded-xl transition-colors border ${
+                  currentView === 'quinto-elemento'
+                    ? 'bg-[#071A11] border-cyan-500/40'
+                    : 'border-transparent hover:bg-[#071A11] hover:border-cyan-500/20'
                 }`}>
                   <button
-                    onClick={() => handleNavClick('satellites')}
+                    onClick={() => handleNavClick('quinto-elemento')}
                     className="w-full flex items-start gap-2.5 text-left"
                   >
-                    <div className="w-6 h-6 rounded-lg bg-blue-500/20 border border-blue-400 flex items-center justify-center shrink-0 mt-0.5 text-blue-300">
-                      <FileText className="w-3.5 h-3.5" />
-                    </div>
-                    <div className="flex-1">
-                      <div>
-                        <span className="font-bold text-xs text-white">2. xVisorSatelital (4 Elementos • 8.2b)</span>
+                    <QuintoElementoMorphIcon size="xs" variant="dark" className="mt-0.5 shrink-0" />
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between gap-1.5">
+                        <span className="font-bold text-xs text-white">2. 5°E · Quinto Elemento</span>
+                        <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-amber-400/15 text-amber-300 border border-amber-400/30 shrink-0">
+                          Logo en def.
+                        </span>
                       </div>
-                      <span className="text-[10px] text-emerald-200/70 font-sans block">Agua, Fuego, Aire y Tierra (suelos MONICA + DestinE).</span>
+                      <span className="text-[10px] text-emerald-200/70 font-sans block">
+                        Visor satelital de cuenca (Agua, Fuego, Aire, Tierra) + Demo 5E-Test.
+                      </span>
                     </div>
                   </button>
+                  <div className="pt-1.5 mt-1.5 border-t border-emerald-900/60 flex items-center justify-between text-[10px] font-mono">
+                    <button
+                      onClick={() => handleNavClick('satellites')}
+                      className="text-emerald-300/80 hover:text-white"
+                    >
+                      Pasaporte EUDR / Rewild →
+                    </button>
+                    <a
+                      href="https://danisantanderurrutia-coder.github.io/5E-Test/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-cyan-300 hover:text-white font-bold flex items-center gap-1"
+                    >
+                      <span>Demo 5E-Test</span>
+                      <Globe className="w-3 h-3" />
+                    </a>
+                  </div>
                 </div>
 
                 {/* 3. xGemeloDigital (xAgriTwin) */}
@@ -500,10 +523,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
             </div>
           </div>
 
-          {/* 2. xVisorSatelital */}
-          <button onClick={() => handleNavClick('satellites')} className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-white hover:bg-emerald-900">
-            <FileText className="w-4 h-4 text-blue-400" />
-            <span>2. xVisorSatelital (4 Elementos • 8.2b)</span>
+          {/* 2. 5°E · Quinto Elemento */}
+          <button onClick={() => handleNavClick('quinto-elemento')} className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-white hover:bg-emerald-900">
+            <QuintoElementoMorphIcon size="xs" variant="dark" />
+            <span>2. 5°E · Quinto Elemento (Logo en definición)</span>
           </button>
 
           {/* Fase 2: xKitsIoT */}

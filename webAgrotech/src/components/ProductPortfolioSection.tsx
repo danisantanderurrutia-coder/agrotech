@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { PRODUCT_PORTFOLIO } from '../data/mockData';
 import { ProductLine } from '../types';
+import { QuintoElementoMorphIcon } from './QuintoElementoMorphIcon';
 import { 
   FileText, Cpu, Activity, Globe, Leaf, GraduationCap, BookOpen, Camera,
   Layers, CheckCircle, ArrowUpRight, DollarSign, Target, Info, Download, X,
@@ -52,7 +53,7 @@ export const ProductPortfolioSection: React.FC = () => {
             </h2>
             
             <p className="text-slate-600 text-base font-serif">
-              Antes llamábamos <em>AgriTwin</em> a todo. Hoy separamos explícitamente dos mundos: el simulador satelital territorial (<strong>xVisorSatelital</strong>) y la gestión operativa viva del predio (<strong>xGemeloDigital</strong> / <em>xAgriTwin</em>), conectados por el puente ecológico <strong>xEcosystemMonitor</strong>.
+              Antes llamábamos <em>AgriTwin</em> a todo. Hoy separamos explícitamente dos mundos: el simulador satelital territorial (<strong>5°E · Quinto Elemento</strong>, ex-<em>xVisorSatelital</em>) y la gestión operativa viva del predio (<strong>xGemeloDigital</strong> / <em>xAgriTwin</em>), conectados por el puente ecológico <strong>xEcosystemMonitor</strong>.
             </p>
           </div>
 
@@ -129,7 +130,10 @@ export const ProductPortfolioSection: React.FC = () => {
 
           <div className="space-y-1 border-y lg:border-y-0 lg:border-x border-white/10 py-4 lg:py-0 lg:px-6">
             <span className="text-[10px] font-mono uppercase tracking-widest text-cyan-400 font-bold block">2. DOS MUNDOS + PUENTE ECOLÓGICO</span>
-            <h4 className="text-lg font-bold">xVisorSatelital ⇄ xGemeloDigital</h4>
+            <h4 className="text-lg font-bold flex items-center gap-2">
+              <QuintoElementoMorphIcon size="xs" variant="dark" />
+              <span>5°E · Quinto Elemento ⇄ xGemeloDigital</span>
+            </h4>
             <p className="text-xs text-emerald-200/80 font-serif leading-relaxed">
               4 Elementos territoriales (Agua, Fuego, Aire, Tierra) separados del gemelo operativo (animales, cultivos, energía), enlazados por <strong>xEcosystemMonitor</strong>, <strong>xKeyline</strong> y <strong>xVisionyVuelo</strong>.
             </p>
@@ -173,13 +177,17 @@ export const ProductPortfolioSection: React.FC = () => {
 
                 <div>
                   <div className="flex items-start justify-between gap-4 mb-4">
-                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-colors ${
-                      isAgroAlerta
-                        ? 'bg-emerald-600 text-white shadow-md'
-                        : 'bg-emerald-50 border border-emerald-200 text-emerald-700 group-hover:bg-emerald-700 group-hover:text-white'
-                    }`}>
-                      <Icon className="w-6 h-6" />
-                    </div>
+                    {product.id === 'visor-satelital' ? (
+                      <QuintoElementoMorphIcon size="md" variant="light" />
+                    ) : (
+                      <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-colors ${
+                        isAgroAlerta
+                          ? 'bg-emerald-600 text-white shadow-md'
+                          : 'bg-emerald-50 border border-emerald-200 text-emerald-700 group-hover:bg-emerald-700 group-hover:text-white'
+                      }`}>
+                        <Icon className="w-6 h-6" />
+                      </div>
+                    )}
 
                     <div className="flex flex-col items-end">
                       <span className={`text-[10px] font-sans font-bold uppercase px-2.5 py-1 rounded border ${

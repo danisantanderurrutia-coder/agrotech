@@ -4,6 +4,7 @@ import {
   ShieldAlert, Thermometer, Radio, Activity, Globe, Leaf, FileText, Zap, Award 
 } from 'lucide-react';
 import { KiotTelemetrySimulator } from './KiotTelemetrySimulator';
+import { QuintoElementoMorphIcon } from './QuintoElementoMorphIcon';
 import { InteractiveRewildMapper } from './InteractiveRewildMapper';
 import { HeroSection } from './HeroSection';
 import { BlackBoxAndSolutionsSection } from './BlackBoxAndSolutionsSection';
@@ -91,32 +92,47 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenPitchDeck, onNav
             </div>
           </div>
 
-          {/* Card 2: 2. xVisorSatelital (4 Elementos) */}
-          <div className="glass-panel p-6 rounded-2xl border border-slate-200 hover:border-blue-500/50 transition-all space-y-4 flex flex-col justify-between group shadow-sm bg-white">
+          {/* Card 2: 2. 5°E · Quinto Elemento (ex-xVisorSatelital) */}
+          <div className="glass-panel p-6 rounded-2xl border-2 border-cyan-500/40 hover:border-cyan-500 transition-all space-y-4 flex flex-col justify-between group shadow-sm bg-white">
             <div className="space-y-3">
               <div className="flex items-center justify-between font-mono text-xs">
-                <span className="px-2.5 py-1 rounded bg-blue-100 text-blue-900 font-bold border border-blue-300">
-                  MODO AVATAR • 4 ELEMENTOS
+                <span className="px-2.5 py-1 rounded bg-cyan-50 text-cyan-900 font-bold border border-cyan-300">
+                  5°E • 4 ELEMENTOS
                 </span>
-                <span className="text-blue-800 font-bold">Migración 8.2b</span>
+                <span className="text-amber-700 font-bold">Identidad en definición</span>
               </div>
 
-              <h3 className="text-xl font-bold text-slate-900 group-hover:text-blue-700 transition-colors">
-                2. xVisorSatelital
+              <div className="pt-1">
+                <QuintoElementoMorphIcon size="sm" variant="light" showStatusPill interactive />
+              </div>
+
+              <h3 className="text-xl font-bold text-slate-900 group-hover:text-cyan-700 transition-colors">
+                2. 5°E · Quinto Elemento
               </h3>
 
               <p className="text-xs text-slate-600 font-serif leading-relaxed">
-                Simulador satelital territorial multiamenaza separado del predio: <strong>Agua</strong> (caudales/inundación), <strong>Fuego</strong> (Piro-Vórtice WUI), <strong>Aire</strong> (Puelche/heladas/tornados) y <strong>Tierra</strong> (deslizamientos y suelos MONICA + DestinE).
+                Simulador satelital territorial multiamenaza separado del predio (ex-<em>xVisorSatelital</em>): <strong>Agua</strong> (caudales/inundación), <strong>Fuego</strong> (Piro-Vórtice WUI), <strong>Aire</strong> (Puelche/heladas) y <strong>Tierra</strong> (suelos MONICA + DestinE).
               </p>
             </div>
 
-            <button
-              onClick={() => onNavigate('satellites')}
-              className="w-full py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-cyan-300 font-mono text-xs font-bold hover:bg-slate-800 transition-colors flex items-center justify-center gap-1.5"
-            >
-              <span>Explorar xVisorSatelital (4 Elementos)</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+            <div className="space-y-2">
+              <button
+                onClick={() => onNavigate('quinto-elemento')}
+                className="w-full py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-cyan-300 font-mono text-xs font-bold hover:bg-slate-800 transition-colors flex items-center justify-center gap-1.5"
+              >
+                <span>Explorar 5°E Quinto Elemento</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+              <a
+                href="https://danisantanderurrutia-coder.github.io/5E-Test/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-2 rounded-xl bg-cyan-50 border border-cyan-200 text-cyan-900 font-mono text-[11px] font-bold hover:bg-cyan-100 transition-colors flex items-center justify-center gap-1.5"
+              >
+                <span>Abrir Demo Pública (5E-Test)</span>
+                <ArrowRight className="w-3 h-3" />
+              </a>
+            </div>
           </div>
 
           {/* Card 3: 3. xGemeloDigital (xAgriTwin) */}

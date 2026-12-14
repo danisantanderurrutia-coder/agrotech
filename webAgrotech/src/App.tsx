@@ -11,6 +11,7 @@ import { SomosPage } from './components/SomosPage';
 import { InternalPartnerPage } from './components/InternalPartnerPage';
 import { EcosystemAppsHub } from './components/EcosystemAppsHub';
 import { AgriTwinShowcasePage } from './components/AgriTwinShowcasePage';
+import { QuintoElementoPage } from './components/QuintoElementoPage';
 import { EdulabPage } from './components/EdulabPage';
 import { InteractiveDocsHub } from './components/InteractiveDocsHub';
 import { CuadernoOperadorHub } from './components/CuadernoOperadorHub';
@@ -88,6 +89,12 @@ export function App() {
 
         {(currentView === 'agritwin' || currentView === 'agritwin-showcase') && (
           <AgriTwinShowcasePage 
+            onNavigate={handleNavigate}
+          />
+        )}
+
+        {currentView === 'quinto-elemento' && (
+          <QuintoElementoPage 
             onNavigate={handleNavigate}
           />
         )}
