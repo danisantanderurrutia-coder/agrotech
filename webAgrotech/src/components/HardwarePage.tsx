@@ -1,7 +1,6 @@
 import React from 'react';
 import { ChefAgtechKitsSection } from './ChefAgtechKitsSection';
 import { KiotTelemetrySimulator } from './KiotTelemetrySimulator';
-import { BomAndHardwareMatrix } from './BomAndHardwareMatrix';
 import { Cpu, ArrowLeft } from 'lucide-react';
 
 interface HardwarePageProps {
@@ -43,7 +42,6 @@ export const HardwarePage: React.FC<HardwarePageProps> = ({ onNavigate }) => {
       <div className="max-w-7xl mx-auto px-4 lg:px-8 space-y-16">
         <ChefAgtechKitsSection />
         <KiotTelemetrySimulator />
-        <BomAndHardwareMatrix />
       </div>
 
     </div>

@@ -14,6 +14,7 @@ function extractFrontmatterAndContent(raw) {
   let tags = [];
   let aliases = [];
   let title = '';
+  let isPublic = false;
   let content = raw;
 
   if (raw.startsWith('---')) {
@@ -34,6 +35,8 @@ function extractFrontmatterAndContent(raw) {
           aliases = cleanVal.split(',').map(a => a.trim()).filter(Boolean);
         } else if (cleanKey === 'title') {
           title = cleanVal;
+        } else if (cleanKey === 'public') {
+          isPublic = cleanVal.toLowerCase() === 'true';
         }
       }
     }
@@ -65,7 +68,7 @@ function extractFrontmatterAndContent(raw) {
     summary = summary.substring(0, 197) + '...';
   }
 
-  return { title, tags, aliases, wikilinks, summary, content };
+  return { title, tags, aliases, wikilinks, summary, content, isPublic };
 }
 
 function scanVault(dir, baseDir = VAULT_DIR) {
@@ -75,8 +78,11 @@ function scanVault(dir, baseDir = VAULT_DIR) {
   const entries = fs.readdirSync(dir, { withFileTypes: true });
 
   for (const entry of entries) {
-    // Ignorar .obsidian y archivos ocultos
+    // Ignorar .obsidian, archivos ocultos y carpetas privadas de gobernanza/informes
     if (entry.name.startsWith('.')) continue;
+    if (entry.isDirectory() && /^(03_Expediente|05_GOBERNANZA|Informes Generados|Plantillas Informes)/i.test(entry.name)) {
+      continue;
+    }
 
     const fullPath = path.join(dir, entry.name);
     const relPath = path.relative(baseDir, fullPath);
@@ -85,7 +91,9 @@ function scanVault(dir, baseDir = VAULT_DIR) {
       notes = notes.concat(scanVault(fullPath, baseDir));
     } else if (entry.isFile() && entry.name.endsWith('.md')) {
       const raw = fs.readFileSync(fullPath, 'utf8');
-      const { title, tags, aliases, wikilinks, summary, content } = extractFrontmatterAndContent(raw);
+      const { title, tags, aliases, wikilinks, summary, content, isPublic } = extractFrontmatterAndContent(raw);
+      // Solo exportar notas marcadas explícitamente con `public: true` en su frontmatter
+      if (!isPublic) continue;
       
       const category = relPath.startsWith('Informes Generados') 
         ? 'informe-generado' 

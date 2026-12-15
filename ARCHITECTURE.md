@@ -1,44 +1,46 @@
-# Regla Arquitectónica Canónica — AgriTwin & AgroTech Chile
+# Arquitectura del Ecosistema — AgroTech & AgriTwin Chile
 
-> **REGLA DE ORO DE DESPLIEGUE Y RUNTIME (VIGENTE Y OBLIGATORIA):**
-> **`AgriTwin` es una única aplicación monolítica consolidada. Corre EXCLUSIVAMENTE en el puerto `7777`.**
-
----
-
-## 1. Topología del Ecosistema
-
-1. **AgriTwin (`agritwin-app`):**
-   * **Puerto Único Local:** `7777` (`http://localhost:7777`).
-   * **Componentes Integrados (Single-Pane-of-Glass):**
-     * Predio 3D (Simulador de alta resolución de cuarteles y árboles en Three.js).
-     * Cuenca y Territorio (Río Longaví, Embalse Bullileo, capas orográficas en Leaflet).
-     * Hub Central y Cockpit de Decisiones.
-     * Motores Biofísicos Headless (`soil-water-engine.js`, `basin-hydrology-engine.js`, `stac-cog-client.js`, `data-cube-engine.js`).
-     * Capa OGC API (EDR, Features, STAC/COG).
-   * **Comando Único de Ejecución:** `node agritwin/server.cjs` (o `./scripts/orchestrator.cjs`).
-
-2. **AgroTech Web & HQ:**
-   * **Despliegue Remoto:** Corren directamente en la infraestructura en la nube (**GitHub / Coder**).
-   * **NO corren como microservicios locales** ni ocupan puertos locales en el flujo diario de AgriTwin.
-
-3. **Rewild Suite:**
-   * Es un proyecto independiente de diseño regenerativo. No forma parte del runtime de AgriTwin.
+> **Topología Vigente (5 Puertos Locales Independientes + Webs Remotas):**
+> Todos los productos corren como servicios locales independientes desde `Agrotech Products.app` (enlazados desde el Selector Maestro en `:7777`), compartiendo los datos canónicos del terreno sin exponer motores propietarios al repositorio público.
 
 ---
 
-## 2. Prohibición de Disgregación de Puertos
+## 1. Mapa de Puertos Locales (`Agrotech Products.app`)
 
-Queda estrictamente prohibido tratar a AgriTwin como microservicios disgregados en puertos múltiples.
-Los siguientes puertos antiguos quedan **TOTALMENTE OBSOLETOS Y DEPRECADOS**:
-* ~~`7770` (AgroTech HQ local)~~ ➔ Eliminado. Corre en GitHub/Coder.
-* ~~`7771` (AgroTech Web local)~~ ➔ Eliminado. Corre en GitHub/Coder.
-* ~~`7772` (Rewild Suite local)~~ ➔ Proyecto independiente.
-* ~~`7773` (AgriTwin Predio separado)~~ ➔ Integrado dentro del puerto `7777`.
-* ~~`7774` (AgriTwin Cuenca separado)~~ ➔ Integrado dentro del puerto `7777`.
+La antigua base monolítica `agritwin-app` fue separada en dos productos privados especializados que comparten datos canónicos del terreno: **5E Quinto Elemento** (satelital de cuenca) y **xGemeloDigital** (gemelo 3D exclusivo del predio).
+
+| Puerto | Producto | Carpeta | Visibilidad en `origin` (`agrotech`) |
+| :--- | :--- | :--- | :--- |
+| **`:7777`** | **Selector de Productos** (`launcher.html`) + **xGemeloDigital** (`/gemelo/`, `/predio/`) | `agritwin/` | 🔒 Privado (`.gitignore`, no publicar) |
+| **`:7778`** | **5E Quinto Elemento** (Visor Satelital de Cuenca · 122.070 ha) | `quinto-elemento/` | 🔒 Repo Privado (`quinto-elemento`, ignorado en `origin`) |
+| **`:7779`** | **Rewild · Suelo & Biodiversidad** (GoWild, calicatas, cámaras trampa) | `rewild/` | 🌐 Público (`origin/main`) |
+| **`:7780`** | **Comunidad & Vecinos** (Mesa de acuerdos, cortafuegos, agua común) | `comunidad/` | 🌐 Público (`origin/main`) |
+| **Web / `:1115`** | **Wetland Monitor** (Gemelo digital y monitoreo de humedales) | `wetland-digital-twin/` | 🌿 Producto Independiente (`wetland-monitor`) |
+| **`:7781`** | **AgriTwin VSD** (Visual Studio Diagnostics / Laboratorio UX Ciberfísica) | `agritwin-vsd/` | 🔒 Privado (`.gitignore`, no publicar) |
 
 ---
 
-## 3. Directriz para Agentes y Desarrolladores
+## 2. Repositorios Git & Reglas de Privacidad IP
 
-* Cualquier nueva funcionalidad (incluida la **Migración 8.2** y la integración de estándares **OGC**) debe montarse sobre el servidor consolidado en el **puerto 7777**.
-* Nunca propongas, configures o consultes puertos diferentes a `7777` para la aplicación `agritwin`.
+1. **`agrotech`** (`origin`: `danisantanderurrutia-coder/agrotech.git`, **Público**):
+   * Contiene `webAgrotech/`, `comunidad/`, `rewild/`, `Agro Tech/` (documentación base), `launchers/`, `scripts/` y `ARCHITECTURE.md`.
+   * **Prohibición estricta:** Nunca subir `agritwin/`, `quinto-elemento/`, `agritwin-vsd/`, `agrotech-hq/`, `wetland-digital-twin/`, `referencias/` ni `scratch/` a `origin`.
+2. **`quinto-elemento`** (`https://github.com/danisantanderurrutia-coder/quinto-elemento`, **Privado**):
+   * Resguarda el visor satelital autónomo **5E Quinto Elemento** (`quinto-elemento/`, puerto `:7778`).
+3. **`agritwin-app`** (`agritwin`: `danisantanderurrutia-coder/agritwin-app.git`, **Privado**):
+   * Resguarda la propiedad intelectual de **xGemeloDigital** (`agritwin/`) y **AgriTwin VSD** (`agritwin-vsd/`).
+3. **`agrotech-hq`** (`agrotech-hq/.git` → `danisantanderurrutia-coder/agrotech-hq.git`, **Privado / Operación Interna**):
+   * Tablero interno de operaciones y gobernanza; ignorado por el repo raíz.
+4. **`wetland-monitor`** (`wetland-digital-twin/.git` → `danisantanderurrutia-coder/wetland-monitor.git`, **Independiente**):
+   * Producto autónomo de monitoreo de humedales; ignorado por el repo raíz.
+5. **`webAgrotech`** (dentro de `agrotech`, despliegue en GitHub Pages / `.github/workflows/deploy.yml`):
+   * Sitio web público y showcase corporativo.
+
+---
+
+## 3. Puertos Antiguos Deprecados
+
+* ~~`7770`~~ (AgroTech HQ local) ➔ Migrado a `agrotech-hq/` (despliegue remoto / repo independiente).
+* ~~`7771`~~ (AgroTech Web local) ➔ Migrado a `webAgrotech/` (GitHub Pages).
+* ~~`7772`~~ (Rewild antiguo) ➔ Consolidado en `:7779`.
+* ~~`7773` / `7774`~~ (Predio y Cuenca separados antiguos) ➔ Consolidados en `:7777` (`/gemelo/`, `/predio/`) y `:7778` (`quinto-elemento/`).

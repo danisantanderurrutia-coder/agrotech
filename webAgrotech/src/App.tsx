@@ -8,7 +8,6 @@ import { CommunityPage } from './components/CommunityPage';
 import { CoursesPage } from './components/CoursesPage';
 import { BlogPage } from './components/BlogPage';
 import { SomosPage } from './components/SomosPage';
-import { InternalPartnerPage } from './components/InternalPartnerPage';
 import { EcosystemAppsHub } from './components/EcosystemAppsHub';
 import { AgriTwinShowcasePage } from './components/AgriTwinShowcasePage';
 import { QuintoElementoPage } from './components/QuintoElementoPage';
@@ -213,10 +212,33 @@ export function App() {
         )}
 
         {(currentView === 'internal' || currentView === 'social' || currentView === 'admin' || currentView === 'datawheel' || currentView === 'roadmap' || currentView === 'agroalerta' || currentView === 'aristoteles') && (
-          <InternalPartnerPage 
-            onNavigate={handleNavigate}
-            onOpenPitchDeck={() => setIsPitchDeckOpen(true)}
-          />
+          <div className="min-h-[65vh] flex items-center justify-center p-6 bg-[#071A11]">
+            <div className="w-full max-w-lg bg-[#0B2519] border border-emerald-500/30 rounded-2xl p-8 text-center space-y-5 text-white">
+              <span className="inline-block text-[11px] font-mono uppercase tracking-wider text-amber-300 font-bold bg-amber-950/50 px-3 py-1 rounded-full border border-amber-500/30">
+                Portal Interno · AgroTech HQ
+              </span>
+              <h2 className="text-2xl font-bold">La gestión interna se movió a AgroTech HQ</h2>
+              <p className="text-sm text-emerald-100/80 leading-relaxed">
+                Los boletines ejecutivos, matrices BOM, estudios de competencia y estrategia societaria viven ahora en el repositorio privado <strong>agrotech-hq</strong>, separados de la web pública.
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <a
+                  href="https://danisantanderurrutia-coder.github.io/agrotech-hq/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2.5 rounded-xl bg-amber-500 text-[#0B2519] font-bold text-xs hover:brightness-110 transition-all"
+                >
+                  Abrir AgroTech HQ ↗
+                </a>
+                <button
+                  onClick={() => handleNavigate('landing')}
+                  className="px-4 py-2.5 rounded-xl bg-emerald-950/80 border border-emerald-700 text-emerald-100 font-semibold text-xs hover:bg-emerald-900 transition-all"
+                >
+                  Volver al Inicio
+                </button>
+              </div>
+            </div>
+          </div>
         )}
 
         {currentView === 'merch' && (

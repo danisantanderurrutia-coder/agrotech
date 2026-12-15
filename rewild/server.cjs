@@ -21,9 +21,8 @@ const MIME = {
 };
 
 function renderRewildShell() {
-  let html = fs.readFileSync(path.join(AGRITWIN_DIR, 'index.html'), 'utf8');
+  let html = fs.readFileSync(path.join(REWILD_DIR, 'shell.html'), 'utf8');
   const boot = `<head>
-    <base href="/">
     <script>
       window.AGRITWIN_PRODUCT = "rewild";
       window.AGRITWIN_LAUNCHER_URL = "http://localhost:${CORE_PORT}/";
@@ -31,7 +30,6 @@ function renderRewildShell() {
       document.documentElement.setAttribute('data-product', 'rewild');
     </script>`;
   html = html.replace('<head>', boot);
-  html = html.replace(/<title>[^<]*<\/title>/, '<title>Rewild • Suelo &amp; Biodiversidad</title>');
   return html;
 }
 
@@ -69,12 +67,15 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  const MEDIA_CACHE_EXTS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg', '.ico', '.woff', '.woff2', '.ttf']);
+  const cacheHeader = (ext) => MEDIA_CACHE_EXTS.has(ext) ? 'public, max-age=86400' : 'no-store';
+
   // 1) Prioridad a los archivos propios de la PWA de terreno en rewild/ (gowild-survey.html, rewilding-field-suite.html, app.js, etc.)
   const safePath = path.normalize(urlPath).replace(/^(\.\.[/\\])+/, '');
   const localFile = path.join(REWILD_DIR, safePath);
   if (localFile.startsWith(REWILD_DIR) && fs.existsSync(localFile) && fs.statSync(localFile).isFile()) {
     const ext = path.extname(localFile).toLowerCase();
-    res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+    res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream', 'Cache-Control': cacheHeader(ext) });
     fs.createReadStream(localFile).pipe(res);
     return;
   }
@@ -83,7 +84,7 @@ const server = http.createServer((req, res) => {
   const sharedFile = path.join(AGRITWIN_DIR, safePath);
   if (sharedFile.startsWith(AGRITWIN_DIR) && fs.existsSync(sharedFile) && fs.statSync(sharedFile).isFile()) {
     const ext = path.extname(sharedFile).toLowerCase();
-    res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+    res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream', 'Cache-Control': cacheHeader(ext) });
     fs.createReadStream(sharedFile).pipe(res);
     return;
   }

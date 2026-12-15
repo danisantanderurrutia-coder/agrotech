@@ -3,12 +3,14 @@ title: Índice Maestro Operativo y Árbol de Conocimiento AgroTech / AgriTwin
 aliases: [Índice Maestro, MOC Operativo, Árbol de Conocimiento AgroTech, Matriz Operativa 4 Ramas]
 tags: [MOC, Indice, Arquitectura, Operaciones, GTM, Clientes, Acceso, Hardware, SaaS, Gobernanza]
 created: 2026-10-14
-updated: 2026-10-16
+updated: 2026-12-06
 status: activo
-version: 2.0
+version: 2.1
 ---
 
 # 🧭 [[00_INDICE_MAESTRO_OPERATIVO|Índice Maestro Operativo • Ecosistema AgroTech / AgriTwin]]
+
+> **Mapa Técnico Vivo (Puertos, Repositorios e IP):** Ver [[00_MAPA_ECOSISTEMA_REPOS_Y_PUERTOS|Mapa Vivo del Ecosistema AgroTech & AgriTwin]] (separación **5E Quinto Elemento `:7778`** + **xGemeloDigital `:7777`**, puertos `:7777–:7781`, **Wetland Monitor**, **Web Pública** y **HQ**).
 
 > **Visión Operativa**: Este índice unifica la arquitectura de conocimiento, desarrollo de producto, modelo comercial y gobernanza de **AgroTech / AgriTwin** en Chile (Valle del Maule / Parral / Precordillera / Valle Central). Estructura el vault de Obsidian en **4 Ramas Operativas Fundamentales** alineadas con las responsabilidades específicas de cada integrante y asesor del equipo.
 
@@ -108,7 +110,7 @@ Para consultar los contratos, acuerdos de IP y esquemas de comisiones/vesting, d
 * **Notas Relacionadas**:
   * [[Agritwin]]
   * [[ARQUITECTURA_VISUAL_MOTOR_3D_PBR]]
-  * [[Simulador de Transici??n Permacultural]]
+  * [[Simulador de Transición Permacultural]]
 
 ---
 
