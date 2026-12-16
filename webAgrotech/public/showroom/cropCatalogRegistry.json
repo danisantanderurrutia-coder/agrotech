@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-15T23:55:00.000Z",
+  "categories": [
+    {
+      "id": "herbacea_exigente",
+      "name": "Herbácea / Hortaliza exigente",
+      "species": "Tomate tutorado (Solanum lycopersicum)",
+      "glbUrl": null,
+      "proceduralFallback": "herbacea_exigente",
+      "scale": 1.0,
+      "pivotOffset": [0, 0, 0],
+      "material_hooks": ["Leaves", "Leaf", "Foliage", "Green", "MAT_FOLIAGE"],
+      "rootZoneCm": [0, 60],
+      "rootProfile": { "0_15": 0.25, "15_30": 0.40, "30_60": 0.30, "60_90": 0.05 },
+      "defaults": { "ndvi": 0.72, "ndre": 0.46, "ndmi": 0.28, "psiKpa": -25, "deltaTC": 0.2, "gdd": 650 },
+      "notes": "Arquetipo herbáceo con tallo sinuoso y hojas compuestas en filotaxis 137.5°."
+    },
+    {
+      "id": "leguminosa_cobertura",
+      "name": "Leguminosa / Cobertura regenerativa",
+      "species": "Arveja / Vicia acompañante",
+      "glbUrl": null,
+      "proceduralFallback": "leguminosa_cobertura",
+      "scale": 1.0,
+      "pivotOffset": [0, 0, 0],
+      "material_hooks": ["Leaves", "Leaf", "Foliage", "Green", "MAT_FOLIAGE"],
+      "rootZoneCm": [0, 45],
+      "rootProfile": { "0_15": 0.55, "15_30": 0.40, "30_60": 0.05, "60_90": 0.0 },
+      "defaults": { "ndvi": 0.68, "ndre": 0.48, "ndmi": 0.24, "psiKpa": -28, "deltaTC": 0.0, "gdd": 520 },
+      "notes": "Cobertura baja rastrera multifoliolo que reduce evaporación superficial 15-30%."
+    },
+    {
+      "id": "lenosa_frutal",
+      "name": "Leñosa productiva / Frutal",
+      "species": "Avellano europeo (Corylus avellana)",
+      "glbUrl": null,
+      "proceduralFallback": "lenosa_frutal",
+      "scale": 1.0,
+      "pivotOffset": [0, 0, 0],
+      "material_hooks": ["Leaves", "Leaf", "Foliage", "Green", "MAT_FOLIAGE"],
+      "rootZoneCm": [15, 120],
+      "rootProfile": { "0_15": 0.20, "15_30": 0.35, "30_60": 0.30, "60_90": 0.15 },
+      "defaults": { "ndvi": 0.76, "ndre": 0.50, "ndmi": 0.30, "psiKpa": -25, "deltaTC": -0.3, "gdd": 920 },
+      "notes": "Multitallo leñoso con copa abierta en vaso y sensibilidad a competencia de borde."
+    },
+    {
+      "id": "forestal_borde",
+      "name": "Forestal alta / Borde dominante",
+      "species": "Borde Eucalipto / Cortaviento",
+      "glbUrl": null,
+      "proceduralFallback": "forestal_borde",
+      "scale": 1.0,
+      "pivotOffset": [0, 0, 0],
+      "material_hooks": ["Leaves", "Leaf", "Foliage", "Green", "MAT_FOLIAGE"],
+      "rootZoneCm": [30, 300],
+      "rootProfile": { "0_15": 0.15, "15_30": 0.25, "30_60": 0.35, "60_90": 0.25 },
+      "defaults": { "ndvi": 0.78, "ndre": 0.44, "ndmi": 0.20, "psiKpa": -42, "deltaTC": 0.5, "gdd": 1200 },
+      "notes": "Fuste esbelto con copa alta colgante; succión hídrica profunda hasta 90+ cm."
+    },
+    {
+      "id": "sotobosque_sombra",
+      "name": "Sotobosque / Sombra / Fungicultura",
+      "species": "Shiitake en troncos / Sotobosque húmedo",
+      "glbUrl": null,
+      "proceduralFallback": "sotobosque_sombra",
+      "scale": 1.0,
+      "pivotOffset": [0, 0, 0],
+      "material_hooks": ["Leaves", "Leaf", "Foliage", "Green", "Cap", "MAT_FOLIAGE"],
+      "rootZoneCm": [0, 15],
+      "rootProfile": { "0_15": 0.0, "15_30": 0.0, "30_60": 0.0, "60_90": 0.0 },
+      "defaults": { "ndvi": 0.52, "ndre": 0.36, "ndmi": 0.40, "psiKpa": -12, "deltaTC": -1.2, "gdd": 410 },
+      "notes": "Estrato bajo de sombra (PAR <= 1800 Wh/m2, HR 75-90%); helechos + troncos inoculados."
+    }
+  ]
+}

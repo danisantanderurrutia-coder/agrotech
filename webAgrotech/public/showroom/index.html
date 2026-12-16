@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Botanical Asset Showroom &amp; Shader Lab</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #f5f2eb;
+      --bg-sub: #ebe7de;
+      --panel: #fcfbf8;
+      --panel-hover: #f1ede4;
+      --line: rgba(30, 30, 46, 0.11);
+      --line-strong: rgba(30, 30, 46, 0.22);
+      --text: #1e1e2e;
+      --muted: #585b70;
+      --accent: #3b5bdb;
+      --accent-soft: rgba(137, 180, 250, 0.24);
+      --ok: #276e47;
+      --ok-soft: rgba(166, 227, 161, 0.30);
+      --warn: #9a6116;
+      --warn-soft: rgba(249, 226, 175, 0.40);
+      --danger: #b8324f;
+      --danger-soft: rgba(243, 139, 168, 0.24);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+      overflow: hidden;
+    }
+    code, pre, .font-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .vsd-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+    .vsd-mode { color: var(--muted); border: 1px solid transparent; border-radius: 6px; transition: all 0.15s ease; }
+    .vsd-mode:hover { color: var(--text); }
+    .vsd-mode.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    .vsd-action { background: var(--panel); border: 1px solid var(--line-strong); color: var(--text); border-radius: 7px; transition: background-color 0.15s ease, border-color 0.15s ease; }
+    .vsd-action:hover { background: var(--panel-hover); border-color: var(--accent); }
+    .vsd-action-primary { background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); border-radius: 7px; font-weight: 600; }
+    .vsd-select { background: var(--panel); color: var(--text); border: 1px solid var(--line-strong); border-radius: 6px; outline: none; }
+    .vsd-select:focus { border-color: var(--accent); }
+    .vsd-muted { color: var(--muted); }
+    .vsd-accent { color: var(--accent); }
+    .vsd-ok { color: var(--ok); }
+    .vsd-warn { color: var(--warn); }
+    .vsd-danger { color: var(--danger); }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 99px; }
+  </style>
+</head>
+<body class="h-screen w-screen flex flex-col select-none">
+  <header class="h-11 shrink-0 px-4 flex items-center justify-between text-xs font-mono" style="background:var(--bg-sub); border-bottom:1px solid var(--line);">
+    <div class="flex items-center gap-2 font-semibold">
+      <span class="vsd-accent">Botanical Asset Showroom &amp; Shader Lab</span>
+      <span class="vsd-muted font-normal">· Cubeta de Identidad 3D (0–90 cm)</span>
+    </div>
+    <span class="px-2 py-0.5 rounded text-[10px] vsd-muted" style="border:1px solid var(--line); background:var(--panel);">Standalone Static · Three.js PBR + GLSL</span>
+  </header>
+
+  <main class="flex-1 flex min-h-0 overflow-hidden" style="background:#14171A;">
+    <!-- 80% Viewport: Cubeta de Identidad 3D -->
+    <div class="flex-1 relative min-w-0 min-h-0" style="background:#14171A;">
+      <div id="showroomCanvasHost" class="w-full h-full"></div>
+      <div class="absolute top-3 left-3 px-3 py-2 rounded-lg font-mono text-[10.5px] pointer-events-none space-y-0.5" style="background:rgba(20,23,26,0.92); border:1px solid rgba(255,255,255,0.12); color:#e2e8f0;">
+        <div class="font-semibold text-amber-200">Cubeta de Identidad 3D (0–90 cm) · Shader Lab</div>
+        <div id="srActiveAssetLabel" class="text-slate-300">Respaldo Procedural Orgánico (Alpha-Cutout + Filotaxis 137.5°)</div>
+      </div>
+      <div class="absolute bottom-3 left-3 px-2.5 py-1.5 rounded-lg font-mono text-[10px] flex items-center gap-2 pointer-events-none" style="background:rgba(20,23,26,0.92); border:1px solid rgba(255,255,255,0.12); color:#cbd5e1;">
+        <span>Vik ψₘ:</span>
+        <span id="srVikBadge" class="px-1.5 py-0.5 rounded font-semibold">-25 kPa</span>
+        <span class="text-slate-400">Arrastra para orbitar · Rueda para zoom</span>
+      </div>
+    </div>
+
+    <!-- 20% Consola Sobria de Control & Auditoría -->
+    <aside class="w-80 shrink-0 overflow-y-auto p-3 space-y-3 text-xs" style="background:var(--bg); border-left:1px solid var(--line); color:var(--text);">
+      <div class="vsd-panel p-2.5 space-y-2">
+        <div class="font-mono text-[10px] font-semibold vsd-accent uppercase">1. Catálogo &amp; Modelo .GLB</div>
+        <select id="srCategorySelect" class="vsd-select w-full px-2 py-1.5 text-[11px] font-mono"></select>
+        <div id="srDropZone" class="p-2 rounded-lg text-center font-mono text-[10px] vsd-muted cursor-pointer" style="border:1px dashed var(--line-strong); background:var(--bg-sub);">
+          <label class="cursor-pointer block">
+            <span>Arrastra un <strong>.glb</strong> aquí o haz clic</span>
+            <input id="srGlbInput" type="file" accept=".glb,.gltf" class="hidden" />
+          </label>
+        </div>
+        <button id="srBtnResetProcedural" type="button" class="vsd-action w-full py-1 px-2 font-mono text-[10.5px] cursor-pointer">Usar Respaldo Procedural Orgánico</button>
+      </div>
+
+      <div class="vsd-panel p-2.5 space-y-2">
+        <div class="font-mono text-[10px] font-semibold vsd-accent uppercase">2. Cubeta de Suelo (0–90 cm)</div>
+        <div class="grid grid-cols-2 gap-1 font-mono text-[10.5px]">
+          <button id="srSoilModePbr" type="button" class="vsd-mode active py-1 px-2 cursor-pointer">PBR Tierra</button>
+          <button id="srSoilModeVik" type="button" class="vsd-mode py-1 px-2 cursor-pointer">Científica Vik</button>
+        </div>
+        <label class="flex items-center justify-between gap-2 text-[11px] cursor-pointer pt-0.5">
+          <span>Pie de arado a 25 cm (raíz en L)</span>
+          <input id="srCompactionToggle" type="checkbox" class="accent-amber-600 cursor-pointer" />
+        </label>
+      </div>
+
+      <div class="vsd-panel p-2.5 space-y-2">
+        <div class="font-mono text-[10px] font-semibold vsd-accent uppercase">3. Fisiología &amp; Espectral (&lt;16 ms)</div>
+        <div class="space-y-1">
+          <div class="flex justify-between font-mono text-[10px]"><span>Fenología (GDD °C·d)</span><span id="srGddVal">650</span></div>
+          <select id="srPhenologySelect" class="vsd-select w-full px-2 py-1 text-[10.5px] font-mono">
+            <option value="brote">Brote (180 °C·d)</option>
+            <option value="vegetativo" selected>Vegetativo (650 °C·d)</option>
+            <option value="floracion">Floración-Fruto (1150 °C·d)</option>
+          </select>
+          <input id="srGdd" type="range" min="50" max="1500" step="10" value="650" class="w-full accent-blue-600" />
+        </div>
+        <div class="space-y-0.5">
+          <div class="flex justify-between font-mono text-[10px]"><span>NDVI / EVI → uCanopyScale</span><span id="srNdviVal">0.72</span></div>
+          <input id="srNdvi" type="range" min="0.15" max="0.85" step="0.01" value="0.72" class="w-full accent-emerald-600" />
+        </div>
+        <div class="space-y-0.5">
+          <div class="flex justify-between font-mono text-[10px]"><span>NDRE → uChlorophyllShift</span><span id="srNdreVal">0.46</span></div>
+          <input id="srNdre" type="range" min="0.10" max="0.60" step="0.01" value="0.46" class="w-full accent-emerald-600" />
+        </div>
+        <div class="space-y-0.5">
+          <div class="flex justify-between font-mono text-[10px]"><span>NDMI → uWiltingBend</span><span id="srNdmiVal">0.28</span></div>
+          <input id="srNdmi" type="range" min="-0.20" max="0.45" step="0.01" value="0.28" class="w-full accent-sky-600" />
+        </div>
+        <div class="space-y-0.5">
+          <div class="flex justify-between font-mono text-[10px]"><span>Potencial Mátrico (kPa)</span><span id="srPsiVal">-25</span></div>
+          <input id="srPsi" type="range" min="-120" max="0" step="1" value="-25" class="w-full accent-amber-600" />
+        </div>
+        <div class="space-y-0.5">
+          <div class="flex justify-between font-mono text-[10px]"><span>ΔT Foliar / LST (°C) → Pluma</span><span id="srDeltaTVal">0.2</span></div>
+          <input id="srDeltaT" type="range" min="-2.0" max="6.0" step="0.1" value="0.2" class="w-full accent-rose-600" />
+        </div>
+        <div class="grid grid-cols-2 gap-1 pt-1 font-mono text-[10px]">
+          <button type="button" data-sr-preset="optimo" class="vsd-action py-1 px-1.5 cursor-pointer vsd-ok">Óptimo</button>
+          <button type="button" data-sr-preset="sequia" class="vsd-action py-1 px-1.5 cursor-pointer vsd-danger">Sequía (-110)</button>
+          <button type="button" data-sr-preset="clorosis" class="vsd-action py-1 px-1.5 cursor-pointer vsd-warn">Clorosis N</button>
+          <button type="button" data-sr-preset="anoxia" class="vsd-action py-1 px-1.5 cursor-pointer vsd-accent">Anoxia (-2)</button>
+        </div>
+      </div>
+
+      <details class="vsd-panel p-2.5">
+        <summary class="font-mono text-[10px] font-semibold vsd-accent uppercase cursor-pointer select-none">4. Sub-mallas MAT_FOLIAGE</summary>
+        <div id="srMeshList" class="mt-2 max-h-32 overflow-y-auto space-y-0.5"></div>
+      </details>
+
+      <div class="vsd-panel p-2.5 space-y-1.5">
+        <div class="font-mono text-[10px] font-semibold vsd-accent uppercase">5. Auditoría Automática</div>
+        <div id="srAud05" class="p-2 rounded-lg" style="border:1px solid var(--line);"></div>
+        <div id="srAud06" class="p-2 rounded-lg" style="border:1px solid var(--line);"></div>
+        <div id="srAud07" class="p-2 rounded-lg" style="border:1px solid var(--line);"></div>
+        <button id="srBtnDisposeTest" type="button" class="vsd-action w-full py-1.5 px-2 font-mono text-[10.5px] font-semibold cursor-pointer">Test Ciclo de Vida (.dispose)</button>
+      </div>
+
+      <button id="srBtnExportCatalog" type="button" class="vsd-action-primary w-full py-2 px-3 font-mono text-[11px] cursor-pointer">Exportar cropCatalogRegistry.json</button>
+    </aside>
+  </main>
+
+  <script type="module">
+    import './botanical-showroom.js';
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof window.initBotanicalShowroom === 'function') {
+        window.initBotanicalShowroom();
+      }
+    });
+  </script>
+</body>
+</html>
