@@ -52,6 +52,13 @@ scratch/
 # Private Obsidian Vault (Never publish to public repo)
 Agro Tech/
 
+# Internal architecture treatises & build/pitch scripts (keep local, never in public origin)
+webAgrotech/public/docs/ATLAS_MEGAMIGRACION_VISUAL.html
+webAgrotech/public/docs/TRATADO_MIGRACION_ARQUITECTURA_AGRITWIN_V3.*
+scripts/build_unified_agrotwin.cjs
+scripts/generate_pitch_deck.py
+scripts/deploy-agritwin-showcase.sh
+
 # Internal Operations & Governance (AgroTech HQ)
 agrotech-hq
 agrotech-hq/

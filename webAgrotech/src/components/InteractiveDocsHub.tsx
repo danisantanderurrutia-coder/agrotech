@@ -1745,191 +1745,151 @@ export const InteractiveDocsHub: React.FC<InteractiveDocsHubProps> = ({
                 </span>
               </div>
 
-              {/* FILA 1: DOCUMENTOS MAESTROS DE ARQUITECTURA (ATLAS VISUAL + TRATADO DE MIGRACIÓN) */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-                {/* Atlas Visual de la Megamigración */}
-                <div className="p-5 rounded-2xl bg-gradient-to-br from-purple-950/40 to-slate-900 border-2 border-purple-500/50 hover:border-purple-400 transition-all flex flex-col justify-between space-y-4 group shadow-lg">
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-purple-900/80 text-purple-200 border border-purple-400/50">
-                        🗺️ ATLAS INTERACTIVO • V3.2.0
-                      </span>
-                      <span className="text-[10px] font-mono text-emerald-400 font-bold">14 MOTORES • 5 SLOTS</span>
+              {/* FILA 2A: SERIE 5E QUINTO ELEMENTO (PAISAJE / CUENCA / SATELITAL — PAPERS 1–4) */}
+              <div className="pt-2 space-y-4">
+                <div>
+                  <span className="text-[11px] font-mono text-sky-400 uppercase tracking-wider block pb-2 font-bold">
+                    SERIE 5E QUINTO ELEMENTO · PAISAJE, CUENCA &amp; RIESGOS CLIMÁTICOS (PAPERS 1–4)
+                  </span>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+                    {/* Paper 1: Fundacional 5E */}
+                    <div className="p-4 rounded-xl bg-[#0F2236] border border-blue-500/40 hover:border-blue-400 transition-all flex flex-col justify-between space-y-3 group">
+                      <div className="space-y-1.5">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-blue-900/60 text-blue-300 border border-blue-400/30">
+                            SERIE 5E · PAPER 1
+                          </span>
+                          <span className="text-xs">🌐</span>
+                        </div>
+                        <h5 className="font-bold text-xs text-white group-hover:text-blue-300 transition-colors">
+                          5E Quinto Elemento: Arquitectura Satelital y Biofísica de Cuenca
+                        </h5>
+                        <p className="text-[11px] text-slate-300 font-serif leading-relaxed line-clamp-3">
+                          Motor Biofísico de Paisaje sobre Malla Geodésica H3, incertidumbre epistémica GUM/Klemeš y desacoplamiento vía Bus v1.1.
+                        </p>
+                      </div>
+                      <a
+                        href="./docs/PAPER_CIENTIFICO_AGRITWIN_IMPRIMIBLE.html"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-mono text-[11px] font-bold text-center transition-all flex items-center justify-center gap-1.5 shadow-sm"
+                      >
+                        <span>Leer Paper 1 (5E)</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
                     </div>
-                    <h5 className="font-extrabold text-base text-white group-hover:text-purple-300 transition-colors">
-                      Atlas Visual de la Megamigración AgriTwin
-                    </h5>
-                    <p className="text-xs text-slate-300 font-serif leading-relaxed">
-                      Mapa de ingeniería visual interactivo: auditoría completa de los 14 motores desacoplados, desmontaje de deuda técnica a cero, microbenchmarks de 60 FPS y arquitectura canónica de 5 slots de interfaz.
-                    </p>
-                  </div>
-                  <div className="pt-2">
-                    <a
-                      href="./docs/ATLAS_MEGAMIGRACION_VISUAL.html"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-mono text-xs font-bold text-center transition-all flex items-center justify-center gap-2 shadow-md hover:shadow-purple-500/20"
-                    >
-                      <Map className="w-4 h-4" />
-                      <span>Explorar Atlas Visual Interactivo</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
+
+                    {/* Paper 2: Megaincendios Hindcast */}
+                    <div className="p-4 rounded-xl bg-[#0F2236] border border-rose-500/40 hover:border-rose-400 transition-all flex flex-col justify-between space-y-3 group">
+                      <div className="space-y-1.5">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-rose-900/60 text-rose-300 border border-rose-400/30">
+                            SERIE 5E · PAPER 2
+                          </span>
+                          <span className="text-xs">🔥</span>
+                        </div>
+                        <h5 className="font-bold text-xs text-white group-hover:text-rose-300 transition-colors">
+                          Riesgo 1 · Hindcast Real de Megaincendios (Santa Juana &amp; Viña)
+                        </h5>
+                        <p className="text-[11px] text-slate-300 font-serif leading-relaxed line-clamp-3">
+                          Validación ciega contra dNBR Sentinel-2: propagación Rothermel, piro-vórtice WUI y salto balístico de pavesas Albini-Byram.
+                        </p>
+                      </div>
+                      <a
+                        href="./docs/INFORME_HINDCAST_REAL_IMPRIMIBLE.html"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full py-2 rounded-lg bg-rose-700 hover:bg-rose-600 text-white font-mono text-[11px] font-bold text-center transition-all flex items-center justify-center gap-1.5 shadow-sm"
+                      >
+                        <span>Leer Paper 2 (Incendios)</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    </div>
+
+                    {/* Paper 3: Megainundaciones Hindcast */}
+                    <div className="p-4 rounded-xl bg-[#0F2236] border border-cyan-500/40 hover:border-cyan-400 transition-all flex flex-col justify-between space-y-3 group">
+                      <div className="space-y-1.5">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-cyan-900/60 text-cyan-300 border border-cyan-400/30">
+                            SERIE 5E · PAPER 3
+                          </span>
+                          <span className="text-xs">🌊</span>
+                        </div>
+                        <h5 className="font-bold text-xs text-white group-hover:text-cyan-300 transition-colors">
+                          Riesgo 2 · Hindcast Real de Megainundaciones (Ríos Atmosféricos)
+                        </h5>
+                        <p className="text-[11px] text-slate-300 font-serif leading-relaxed line-clamp-3">
+                          Eventos 2023 en Licantén, Longaví y Ancoa: hidrodinámica HAND/Saint-Venant 2D, Clausius-Clapeyron y contraste Sentinel-1 SAR + DGA.
+                        </p>
+                      </div>
+                      <a
+                        href="./docs/INFORME_HINDCAST_REAL_INUNDACIONES_IMPRIMIBLE.html"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full py-2 rounded-lg bg-cyan-700 hover:bg-cyan-600 text-white font-mono text-[11px] font-bold text-center transition-all flex items-center justify-center gap-1.5 shadow-sm"
+                      >
+                        <span>Leer Paper 3 (Inundaciones)</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    </div>
+
+                    {/* Paper 4: Heladas Radiativo-Catabáticas + Balance Energético H3 */}
+                    <div className="p-4 rounded-xl bg-[#0F2236] border border-indigo-500/45 hover:border-indigo-400 transition-all flex flex-col justify-between space-y-3 group">
+                      <div className="space-y-1.5">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-indigo-900/60 text-indigo-300 border border-indigo-400/35">
+                            SERIE 5E · PAPER 4 (NUEVO)
+                          </span>
+                          <span className="text-xs">❄️</span>
+                        </div>
+                        <h5 className="font-bold text-xs text-white group-hover:text-indigo-300 transition-colors">
+                          Riesgo 3 · Heladas Radiativo-Catabáticas &amp; Balance Energético H3
+                        </h5>
+                        <p className="text-[11px] text-slate-300 font-serif leading-relaxed line-clamp-3">
+                          Acoplamiento ET FAO-56/pyTSEB → inercia térmica → Stefan-Boltzmann + catabático H3 (6 vecinos) y Tw Stull. Skill +58,2 % RMSE en Maule Sur.
+                        </p>
+                      </div>
+                      <a
+                        href="./docs/INFORME_HINDCAST_REAL_HELADAS_IMPRIMIBLE.html"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-mono text-[11px] font-bold text-center transition-all flex items-center justify-center gap-1.5 shadow-sm"
+                      >
+                        <span>Leer Paper 4 (Heladas)</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    </div>
                   </div>
                 </div>
 
-                {/* Tratado de Migración de Arquitectura */}
-                <div className="p-5 rounded-2xl bg-gradient-to-br from-amber-950/30 to-slate-900 border-2 border-amber-500/50 hover:border-amber-400 transition-all flex flex-col justify-between space-y-4 group shadow-lg">
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-900/80 text-amber-200 border border-amber-400/50">
-                        📜 MANIFIESTO CANÓNICO • TRL 7/8
-                      </span>
-                      <span className="text-[10px] font-mono text-amber-400 font-bold">14 CAPÍTULOS • OGC & FAIR</span>
+                {/* FILA 2B: SERIE PREDIAL — xGemeloDigital (PAPER 1 UNIFICADO v2.0) */}
+                <div>
+                  <span className="text-[11px] font-mono text-emerald-400 uppercase tracking-wider block pb-2 font-bold">
+                    SERIE PREDIAL · xGEMELODIGITAL OPERATIVO 3D &amp; SPAC-ARQUETIPO (PAPER 1 UNIFICADO v2.0)
+                  </span>
+                  <div className="p-4 rounded-xl bg-[#0F2236] border border-emerald-500/45 hover:border-emerald-400 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 group">
+                    <div className="space-y-1.5">
+                      <div className="flex items-center gap-2">
+                        <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-900/60 text-emerald-300 border border-emerald-400/35">
+                          SERIE PREDIAL · PAPER 1 (v2.0 UNIFICADO)
+                        </span>
+                        <span className="text-[9px] font-mono text-amber-300 font-bold">v5.6.0 VERIFICADO · 18 ESPECIES MAULE</span>
+                      </div>
+                      <h5 className="font-bold text-sm text-white group-hover:text-emerald-300 transition-colors">
+                        xGemeloDigital: Gemelo Digital Operativo 3D y Continuo Planta–Suelo (SPAC-Arquetipo)
+                      </h5>
+                      <p className="text-[11px] text-slate-300 font-serif leading-relaxed max-w-3xl">
+                        Monografía maestra unificada: desacople ADR-001 frente a 5E (:7778), Catálogo Maestro Maule 15+ (18 especies 1:1 con tubérculos 0–30 cm y regla 0 kPa = 100% Arroz), Interfaz de 3 Modos (Explorar / Mi Predio / Mi Campo), Web Worker 365d (3.1–9.0 ms), FluxLedger, Sondas Reales 🟢 EKF con rechazo drift_flag y FedAvg.
+                      </p>
                     </div>
-                    <h5 className="font-extrabold text-base text-white group-hover:text-amber-300 transition-colors">
-                      Tratado de Migración & Arquitectura Unificada
-                    </h5>
-                    <p className="text-xs text-slate-300 font-serif leading-relaxed">
-                      Tratado canónico de 20 capítulos (67 páginas ilustradas): arquitectura multiescala, biofísica MONICA-Richards 1D en 5 capas, doctrina DestinE, pila OGC, asimilación EKF y gobernanza visual.
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2 pt-2">
                     <a
-                      href="./docs/TRATADO_MIGRACION_ARQUITECTURA_AGRITWIN_V3.html"
+                      href="./docs/PAPER_1_PREDIAL_XGEMELODIGITAL_IMPRIMIBLE.html"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-slate-950 font-mono text-xs font-bold text-center transition-all flex items-center justify-center gap-1.5 shadow-md"
+                      className="shrink-0 px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-[11px] font-bold text-center transition-all flex items-center justify-center gap-1.5 shadow-sm"
                     >
-                      <FileCode className="w-4 h-4" />
-                      <span>Leer Tratado HTML</span>
+                      <span>Leer Paper 1 Predial (v2.0)</span>
                       <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                    <a
-                      href="./docs/TRATADO_MIGRACION_ARQUITECTURA_AGRITWIN_V3.pdf"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      download="TRATADO_MIGRACION_ARQUITECTURA_AGRITWIN_V3.pdf"
-                      className="py-2.5 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 font-mono text-xs font-bold transition-all flex items-center gap-1.5"
-                      title="Descargar versión PDF oficial"
-                    >
-                      <Download className="w-3.5 h-3.5" />
-                      <span>PDF</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* FILA 2: PAPERS CIENTÍFICOS CANÓNICOS (IMRAD & HINDCAST) */}
-              <div className="pt-2">
-                <span className="text-[11px] font-mono text-slate-400 uppercase tracking-wider block pb-2 font-bold">
-                  MONOGRAFÍAS CIENTÍFICAS IMRAD & INFORMES HINDCAST HISTÓRICOS
-                </span>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-                  {/* Paper 1: Monografía Canónica 5°E + MONICA */}
-                  <div className="p-4 rounded-xl bg-[#0F2236] border border-blue-500/40 hover:border-blue-400 transition-all flex flex-col justify-between space-y-3 group">
-                    <div className="space-y-1.5">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-blue-900/60 text-blue-300 border border-blue-400/30">
-                          PAPER 1 • 5°E + MONICA
-                        </span>
-                        <span className="text-xs">🔬</span>
-                      </div>
-                      <h5 className="font-bold text-xs text-white group-hover:text-blue-300 transition-colors">
-                        5°E (Quinto Elemento): Biofísica de Cuenca &amp; MONICA
-                      </h5>
-                      <p className="text-[11px] text-slate-300 font-serif leading-relaxed line-clamp-3">
-                        Monografía IMRAD de cuenca H3: 4 Elementos, Richards 1D-MONICA, Thiem, Landscope/Theobald, subrogado PPO y GUM / Klemeš.
-                      </p>
-                    </div>
-                    <a
-                      href="./docs/PAPER_CIENTIFICO_AGRITWIN_IMPRIMIBLE.html"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-mono text-[11px] font-bold text-center transition-all flex items-center justify-center gap-1.5 shadow-sm"
-                    >
-                      <span>Leer Paper 1 (5°E)</span>
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
-                  </div>
-
-                  {/* Paper 2: Megaincendios Hindcast */}
-                  <div className="p-4 rounded-xl bg-[#0F2236] border border-rose-500/40 hover:border-rose-400 transition-all flex flex-col justify-between space-y-3 group">
-                    <div className="space-y-1.5">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-rose-900/60 text-rose-300 border border-rose-400/30">
-                          PAPER 2 • HINDCAST REAL
-                        </span>
-                        <span className="text-xs">🔥</span>
-                      </div>
-                      <h5 className="font-bold text-xs text-white group-hover:text-rose-300 transition-colors">
-                        Riesgo Climático vs. Megaincendios Históricos
-                      </h5>
-                      <p className="text-[11px] text-slate-300 font-serif leading-relaxed line-clamp-3">
-                        Validación empírica en Santa Juana y Viña del Mar: retardo de frente Albini-Byram, buffers Keyline y mallas AMR cortafuego.
-                      </p>
-                    </div>
-                    <a
-                      href="./docs/INFORME_HINDCAST_REAL_IMPRIMIBLE.html"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full py-2 rounded-lg bg-rose-700 hover:bg-rose-600 text-white font-mono text-[11px] font-bold text-center transition-all flex items-center justify-center gap-1.5 shadow-sm"
-                    >
-                      <span>Leer Informe Incendios</span>
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
-                  </div>
-
-                  {/* Paper 3: Megainundaciones Hindcast */}
-                  <div className="p-4 rounded-xl bg-[#0F2236] border border-cyan-500/40 hover:border-cyan-400 transition-all flex flex-col justify-between space-y-3 group">
-                    <div className="space-y-1.5">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-cyan-900/60 text-cyan-300 border border-cyan-400/30">
-                          PAPER 3 • HINDCAST REAL
-                        </span>
-                        <span className="text-xs">🌊</span>
-                      </div>
-                      <h5 className="font-bold text-xs text-white group-hover:text-cyan-300 transition-colors">
-                        Megainundaciones por Ríos Atmosféricos
-                      </h5>
-                      <p className="text-[11px] text-slate-300 font-serif leading-relaxed line-clamp-3">
-                        Eventos 2023 en Licantén, Longaví y Ancoa: simulación hidrodinámica 2D, balance CutSheetRX y retardo de pico de inundación (+143 min).
-                      </p>
-                    </div>
-                    <a
-                      href="./docs/INFORME_HINDCAST_REAL_INUNDACIONES_IMPRIMIBLE.html"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full py-2 rounded-lg bg-cyan-700 hover:bg-cyan-600 text-white font-mono text-[11px] font-bold text-center transition-all flex items-center justify-center gap-1.5 shadow-sm"
-                    >
-                      <span>Leer Informe Inundaciones</span>
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
-                  </div>
-
-                  {/* Paper 4: xGemeloDigital (En Elaboración) */}
-                  <div className="p-4 rounded-xl bg-[#0F2236] border border-amber-500/45 hover:border-amber-400 transition-all flex flex-col justify-between space-y-3 group">
-                    <div className="space-y-1.5">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-900/60 text-amber-300 border border-amber-400/35">
-                          🚧 PAPER 4 • EN ELABORACIÓN
-                        </span>
-                        <span className="text-xs">🧊</span>
-                      </div>
-                      <h5 className="font-bold text-xs text-white group-hover:text-amber-300 transition-colors">
-                        xGemeloDigital: Gemelo Operativo 3D Intrapredial
-                      </h5>
-                      <p className="text-[11px] text-slate-300 font-serif leading-relaxed line-clamp-3">
-                        Borrador vivo v0.1: escena 3D PBR, subsuelo 0–150 cm, ADR-001, SPIFFS WAL + EKF, contratos tipados y aprendizaje federado FedAvg.
-                      </p>
-                    </div>
-                    <a
-                      href="./docs/PAPER_4_XGEMELODIGITAL_IMPRIMIBLE.html"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-slate-950 font-mono text-[11px] font-bold text-center transition-all flex items-center justify-center gap-1.5 shadow-sm"
-                    >
-                      <span>Leer Borrador Paper 4</span>
-                      <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
                 </div>
