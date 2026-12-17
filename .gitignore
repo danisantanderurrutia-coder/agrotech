@@ -36,6 +36,8 @@ agritwin-vsd
 agritwin-vsd/
 quinto-elemento
 quinto-elemento/
+botanical-showroom
+botanical-showroom/
 agritwin-hub
 agritwin-hub/
 agritwin-predio
@@ -46,6 +48,9 @@ agritwin-general
 agrotwin-master
 agrotwin-master/
 scratch/
+
+# Private Obsidian Vault (Never publish to public repo)
+Agro Tech/
 
 # Internal Operations & Governance (AgroTech HQ)
 agrotech-hq
