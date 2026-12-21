@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════════
-// EcoHuerto · Comunidad & Vecinos — Servidor Independiente (Puerto 7780)
+// BioMercado · Comunidad & Vecinos — Servidor Independiente (Puerto 7780)
 // Sirve la aplicación React + TailwindCSS compilada en comunidad/dist/
 // y mantiene proxy /api/* hacia :7777 para el almacén compartido.
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -99,5 +99,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, '0.0.0.0', () => {
-  console.log(`🌱 EcoHuerto O’Higgins activo en http://localhost:${PORT}/`);
+  console.log(`🌱 BioMercado O’Higgins activo en http://localhost:${PORT}/`);
 });

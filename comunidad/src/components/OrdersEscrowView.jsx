@@ -417,7 +417,7 @@ export default function OrdersEscrowView({
               <span>{formatShortClp(producerNet)}</span>
             </div>
             <div className="flex justify-between text-[#1F2937]/75">
-              <span>Comisión plataforma EcoHuerto (10%)</span>
+              <span>Comisión plataforma BioMercado (10%)</span>
               <span>{formatShortClp(platformFee)}</span>
             </div>
             <div className="flex justify-between text-base font-black text-[#1B4332] pt-1">

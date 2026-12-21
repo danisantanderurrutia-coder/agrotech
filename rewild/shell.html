@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rewild · Suelo &amp; Biodiversidad</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    :root {
+      --panel: rgba(9, 15, 24, 0.90);
+      --card: rgba(14, 22, 34, 0.92);
+      --card-hover: rgba(20, 31, 46, 0.96);
+      --line: rgba(255, 255, 255, 0.13);
+      --accent: #a3e635;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at center, rgba(6, 10, 16, 0.25) 0%, rgba(6, 10, 16, 0.65) 100%),
+        url('assets/ui/incursion_landing_bg.jpg') center/cover no-repeat fixed;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 28px 20px;
+    }
+
+    .shell {
+      width: 100%; max-width: 920px;
+      background: var(--panel);
+      border: 1px solid rgba(163, 230, 53, 0.28);
+      border-radius: 14px;
+      padding: 22px 24px;
+      display: flex; flex-direction: column; gap: 18px;
+    }
+
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding-bottom: 14px; border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img {
+      width: 42px; height: 42px; border-radius: 10px; object-fit: cover;
+      border: 1px solid var(--line); background: #0c1117;
+    }
+    .brand strong { display: block; font-size: 16px; color: #ecfccb; }
+    .brand span { display: block; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn-top {
+      padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      background: var(--card); border: 1px solid var(--line); color: var(--text);
+      text-decoration: none; transition: border-color 150ms ease, background-color 150ms ease;
+    }
+    .btn-top:hover { border-color: var(--accent); background: var(--card-hover); }
+
+    .hero {
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    }
+    .hero-copy { max-width: 540px; }
+    .hero-copy h1 { margin: 0 0 6px; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+    .hero-copy p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+    .hero-ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-primary {
+      padding: 11px 16px; border-radius: 8px; font-size: 13px; font-weight: 700;
+      background: var(--accent); color: #0c1117; text-decoration: none;
+      transition: opacity 150ms ease;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-secondary {
+      padding: 11px 16px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      background: var(--card); border: 1px solid var(--line); color: var(--text);
+      text-decoration: none; transition: border-color 150ms ease, background-color 150ms ease;
+    }
+    .btn-secondary:hover { border-color: var(--accent); background: var(--card-hover); }
+
+    .proto-label {
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: -8px;
+    }
+    .proto-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+    }
+    .proto-card {
+      display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+      text-decoration: none; color: inherit;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+    .proto-card:hover { border-color: var(--accent); background: var(--card-hover); }
+    .proto-sprite {
+      width: 50px; height: 50px; border-radius: 8px; object-fit: contain; flex-shrink: 0;
+      background: rgba(6, 10, 16, 0.7); border: 1px solid rgba(255, 255, 255, 0.08); padding: 3px;
+    }
+    .proto-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .proto-info strong { font-size: 13px; font-weight: 700; color: var(--text); }
+    .proto-info span { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+
+    .foot {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      font-size: 11.5px; color: var(--muted); padding-top: 8px; border-top: 1px solid var(--line);
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 780px) { .proto-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .proto-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="topbar">
+      <div class="brand">
+        <img src="app_icon.png" alt="Rewild">
+        <div>
+          <strong>Rewild · Suelo &amp; Biodiversidad</strong>
+          <span id="farmCtx">Cargando predio compartido…</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="btn-top" href="rewilding-field-suite.html">📋 9 Protocolos</a>
+        <a class="btn-top" href="gowild-survey.html">🥾 GoWild Terreno</a>
+        <a class="btn-top" id="launcherLink" href="http://localhost:7777/">← AgroTech Products</a>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Exploración de Suelo, Agua &amp; Biodiversidad</h1>
+        <p>Suite de terreno offline-first: levanta calicatas VESS, transectos de flora, cámaras trampa y exporta informes PDF/Excel sin depender de señal.</p>
+      </div>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="rewilding-field-suite.html">Abrir 9 Protocolos →</a>
+        <a class="btn-secondary" href="gowild-survey.html">Modo GoWild</a>
+      </div>
+    </section>
+
+    <div class="proto-label">Módulos &amp; Protocolos de Campo</div>
+    <section class="proto-grid">
+      <a class="proto-card" href="rewilding-field-suite.html">
+        <img class="proto-sprite" src="assets/ui/sprite_incursion_1.png" alt="Calicatas VESS">
+        <div class="proto-info">
+          <strong>Calicatas &amp; Suelo VESS</strong>
+          <span>Horizontes, compactación y textura en campo</span>
+        </div>
+      </a>
+      <a class="proto-card" href="rewilding-field-suite.html">
+        <img class="proto-sprite" src="assets/ui/sprite_incursion_2.png" alt="Hidrología">
+        <div class="proto-info">
+          <strong>Infiltración &amp; Quebradas</strong>
+          <span>Escorrentía superficial y retención hídrica</span>
+        </div>
+      </a>
+      <a class="proto-card" href="rewilding-field-suite.html">
+        <img class="proto-sprite" src="assets/ui/sprite_incursion_3.png" alt="Biodiversidad">
+        <div class="proto-info">
+          <strong>Flora &amp; Corredores</strong>
+          <span>Cobertura nativa y estratos vegetales</span>
+        </div>
+      </a>
+      <a class="proto-card" href="gowild-survey.html">
+        <img class="proto-sprite" src="assets/ui/sprite_incursion_4.png" alt="GoWild">
+        <div class="proto-info">
+          <strong>GoWild Survey PWA</strong>
+          <span>Registro rápido offline en ruta de terreno</span>
+        </div>
+      </a>
+      <a class="proto-card" href="rewilding-field-suite.html">
+        <img class="proto-sprite" src="assets/ui/sprite_incursion_5.png" alt="Fauna">
+        <div class="proto-info">
+          <strong>Cámaras Trampa &amp; Fauna</strong>
+          <span>Conteo de especies y presencia en bosque</span>
+        </div>
+      </a>
+      <a class="proto-card" href="rewilding-field-suite.html">
+        <img class="proto-sprite" src="assets/ui/sprite_incursion_6.png" alt="Reportes">
+        <div class="proto-info">
+          <strong>Reportes PDF &amp; Excel</strong>
+          <span>Exportación 100% offline lista para entrega</span>
+        </div>
+      </a>
+    </section>
+
+    <footer class="foot">
+      <span>🟢 Registro directo en terreno · Respaldo offline activo</span>
+      <span>Puerto :7779 · Sincronizado con xGemeloDigital</span>
+    </footer>
+  </main>
+
+  <script>
+    fetch('/api/canonical/accounts', { cache: 'no-store' })
+      .then(r => r.json())
+      .then(d => {
+        const gid = d && d.active && d.active.gemelo;
+        const g = gid && d.gemelos && d.gemelos[gid];
+        document.getElementById('farmCtx').textContent = g
+          ? `${g.name} · ${g.areaHa || 24.8} ha · ${g.location || 'Maule'}`
+          : 'Modo terreno independiente';
+      })
+      .catch(() => { document.getElementById('farmCtx').textContent = 'Modo terreno offline'; });
+  </script>
+</body>
+</html>

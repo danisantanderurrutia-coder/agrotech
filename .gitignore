@@ -58,6 +58,17 @@ webAgrotech/public/docs/TRATADO_MIGRACION_ARQUITECTURA_AGRITWIN_V3.*
 scripts/build_unified_agrotwin.cjs
 scripts/generate_pitch_deck.py
 scripts/deploy-agritwin-showcase.sh
+scripts/audit_contracts_5e_7777_7778.py
+scripts/audit_migration_8_2_b.py
+scripts/build_5e_test_shell.mjs
+scripts/inject_v3_1_amr_cutsheet_vault.py
+scripts/revert_all_visual_experiments.py
+scripts/sync_papers_ecosystem.py
+scripts/sync_quinto_elemento_private.mjs
+scripts/offline-pipelines/
+scripts/validation/
+scripts/weekly_digest/
+/src/
 
 # Internal Operations & Governance (AgroTech HQ)
 agrotech-hq

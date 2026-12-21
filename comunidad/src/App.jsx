@@ -16,7 +16,7 @@ import OrdersEscrowView from './components/OrdersEscrowView';
 import TraceabilityImpactView from './components/TraceabilityImpactView';
 import NewsFeedView from './components/NewsFeedView';
 import VecinosPanalView from './components/VecinosPanalView';
-import EcoHuertoLogo from './components/EcoHuertoLogo';
+import BioMercadoLogo from './components/BioMercadoLogo';
 
 export default function App() {
   const [lang, setLang] = useState('es');
@@ -127,7 +127,7 @@ export default function App() {
 
         <div className="rounded-[36px] border-[8px] border-[#1F2937] bg-[#FAF8F5] shadow-2xl overflow-hidden">
           <iframe
-            title="EcoHuerto Vista Celular"
+            title="BioMercado Vista Celular"
             src="./?mobilePreview=1"
             className="w-[390px] h-[760px] border-0 block bg-[#FAF8F5]"
           />
@@ -165,10 +165,10 @@ export default function App() {
                 <ArrowLeft className="w-3.5 h-3.5" />
                 {t.backProducts}
               </a>
-              <EcoHuertoLogo className="w-8 h-8 shrink-0" />
+              <BioMercadoLogo className="w-8 h-8 shrink-0" />
               <div>
                 <h1 className="text-base font-extrabold leading-tight">
-                  EcoHuerto
+                  BioMercado
                 </h1>
                 <p className="text-[11px] text-[#FAF8F5]/80">
                   {t.mobileSubtitle}

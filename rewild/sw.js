@@ -1,21 +1,30 @@
-const CACHE_NAME = 'rewild-field-suite-v1';
+const CACHE_NAME = 'rewild-field-suite-v2';
 const ASSETS_TO_CACHE = [
   './',
+  './shell.html',
   './index.html',
   './rewilding-field-suite.html',
+  './gowild-survey.html',
   './index.css',
   './app.js',
   './app_icon.png',
+  './favicon.png',
   './manifest.webmanifest',
-  'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap',
-  'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'
+  './vendor/jspdf.umd.min.js',
+  './vendor/xlsx.full.min.js',
+  './assets/ui/incursion_landing_bg.jpg',
+  './assets/ui/sprite_incursion_1.png',
+  './assets/ui/sprite_incursion_2.png',
+  './assets/ui/sprite_incursion_3.png',
+  './assets/ui/sprite_incursion_4.png',
+  './assets/ui/sprite_incursion_5.png',
+  './assets/ui/sprite_incursion_6.png'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      console.log('[Rewild PWA] Pre-caching field suite assets for offline access');
+      console.log('[Rewild PWA] Pre-caching local assets for offline access');
       return cache.addAll(ASSETS_TO_CACHE);
     }).then(() => self.skipWaiting())
   );
@@ -41,7 +50,6 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
       if (cachedResponse) {
-        // Fetch background update for dynamic assets
         fetch(event.request).then((networkResponse) => {
           if (networkResponse && networkResponse.status === 200) {
             caches.open(CACHE_NAME).then((cache) => cache.put(event.request, networkResponse));
@@ -59,9 +67,8 @@ self.addEventListener('fetch', (event) => {
         });
         return networkResponse;
       }).catch(() => {
-        // Fallback for document navigation
         if (event.request.mode === 'navigate') {
-          return caches.match('./rewilding-field-suite.html');
+          return caches.match('./shell.html');
         }
       });
     })

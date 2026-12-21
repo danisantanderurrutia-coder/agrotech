@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paper 4 · Hindcast Real de Heladas Radiativo-Catabáticas y Balance Energético H3 • 5E Quinto Elemento</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <script>
+        function runKaTeXRender() {
+            if (typeof renderMathInElement === "function") {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        {left: "$$", right: "$$", display: true},
+                        {left: "\\[", right: "\\]", display: true},
+                        {left: "$", right: "$", display: false},
+                        {left: "\\(", right: "\\)", display: false}
+                    ],
+                    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
+                    throwOnError: false,
+                    errorColor: "#ef4444"
+                });
+                return true;
+            }
+            return false;
+        }
+        document.addEventListener("DOMContentLoaded", function() {
+            var retries = 0;
+            function initKaTeX() {
+                if (!runKaTeXRender() && retries < 80) {
+                    retries++;
+                    setTimeout(initKaTeX, 60);
+                }
+            }
+            initKaTeX();
+        });
+        window.addEventListener("load", runKaTeXRender);
+    </script>
+    <style>
+        :root {
+            --bg-page: #f4f6f9;
+            --bg-sheet: #ffffff;
+            --bg-subtle: #edf2f7;
+            --bg-callout: #eff6ff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --accent: #0369a1;
+            --accent-secondary: #4338ca;
+            --border-color: #cbd5e1;
+            --font-display: 'Instrument Serif', Georgia, serif;
+            --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --body-size: 16px;
+            --line-height: 1.78;
+            --max-width: 960px;
+            --text-align-body: left;
+        }
+
+        body[data-theme="dark"] {
+            --bg-page: #040d1a;
+            --bg-sheet: #081526;
+            --bg-subtle: #0f233d;
+            --bg-callout: rgba(56, 189, 248, 0.09);
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-secondary: #818cf8;
+            --border-color: #1e3a5f;
+        }
+
+        body[data-format="editorial"] {
+            --font-display: 'Newsreader', Georgia, serif;
+            --font-body: 'Newsreader', Georgia, serif;
+            --body-size: 17.5px;
+            --line-height: 1.85;
+            --max-width: 880px;
+        }
+
+        body[data-align="justify"] {
+            --text-align-body: justify;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 84px 20px 60px;
+            background: var(--bg-page);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            font-size: var(--body-size);
+            line-height: var(--line-height);
+            font-variant-numeric: tabular-nums;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .top-toolbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(8, 21, 38, 0.94);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 10px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            color: #f8fafc;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 12px;
+        }
+
+        .toolbar-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,255,255,0.06);
+            padding: 4px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .toolbar-btn {
+            border: none;
+            background: transparent;
+            color: #cbd5e1;
+            padding: 6px 12px;
+            border-radius: 7px;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .toolbar-btn:hover { color: #ffffff; background: rgba(255,255,255,0.08); }
+        .toolbar-btn.active {
+            background: #0284c7;
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(2, 132, 199, 0.4);
+        }
+
+        .sheet {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            background: var(--bg-sheet);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 56px 64px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.06);
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--text-main);
+        }
+        h1 { font-size: 2.35rem; margin: 0.4rem 0 1rem; letter-spacing: -0.01em; }
+        h2 {
+            font-size: 1.65rem;
+            margin-top: 2.6rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.45rem;
+            color: var(--accent);
+        }
+        h3 { font-size: 1.2rem; margin-top: 1.7rem; margin-bottom: 0.6rem; color: var(--accent-secondary); }
+        p { text-align: var(--text-align-body); margin: 0.9rem 0; }
+        ul, ol { margin: 0.8rem 0 1rem 1.3rem; }
+        li { margin-bottom: 0.45rem; }
+        code, .mono { font-family: var(--font-mono); font-size: 0.87em; }
+
+        .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+        .badge {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .badge-sky { background: rgba(2, 132, 199, 0.12); color: var(--accent); border: 1px solid rgba(2, 132, 199, 0.35); }
+        .badge-indigo { background: rgba(67, 56, 202, 0.12); color: var(--accent-secondary); border: 1px solid rgba(67, 56, 202, 0.35); }
+        .badge-emerald { background: rgba(5, 150, 105, 0.12); color: #047857; border: 1px solid rgba(5, 150, 105, 0.35); }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px 18px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin: 18px 0 26px;
+            font-size: 0.88rem;
+        }
+
+        .callout {
+            background: var(--bg-callout);
+            border-left: 4px solid var(--accent);
+            padding: 16px 20px;
+            border-radius: 0 10px 10px 0;
+            margin: 22px 0;
+        }
+
+        .eq-box {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-left: 3px solid var(--accent-secondary);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin: 16px 0;
+            overflow-x: auto;
+        }
+
+        .kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 12px;
+            margin: 22px 0;
+        }
+        .kpi-item {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+        .kpi-label {
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+        .kpi-val {
+            font-family: var(--font-mono);
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-top: 4px;
+        }
+        .kpi-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.88em; }
+        th, td { border: 1px solid var(--border-color); padding: 9px 11px; text-align: left; vertical-align: top; }
+        th { background: var(--bg-subtle); font-weight: 700; }
+        td.num, th.num { text-align: center; font-family: var(--font-mono); }
+
+        figure {
+            margin: 26px 0;
+            padding: 14px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+        }
+        figure img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+            background: #ffffff;
+        }
+        figcaption {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            margin-top: 10px;
+            line-height: 1.5;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        @media print {
+            .top-toolbar { display: none !important; }
+            body { padding: 0; background: #fff; color: #000; }
+            .sheet { border: none; box-shadow: none; padding: 12mm 14mm; max-width: 100%; }
+            figure { break-inside: avoid; }
+            table { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body data-theme="light" data-format="tech" data-align="left">
+
+    <div class="top-toolbar">
+        <div style="display:flex;align-items:center;gap:10px;font-weight:700;">
+            <span style="color:#38bdf8;">❄️ 5E QUINTO ELEMENTO</span>
+            <span style="opacity:0.45;">|</span>
+            <span>Paper 4 · Riesgo 3: Hindcast Real de Heladas &amp; Balance Energético H3</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div class="toolbar-group">
+                <button class="toolbar-btn active" id="btnLight" onclick="setTheme('light')">☀️ Claro</button>
+                <button class="toolbar-btn" id="btnDark" onclick="setTheme('dark')">🌙 Oscuro</button>
+            </div>
+            <div class="toolbar-group">
+                <button class="toolbar-btn active" id="btnTech" onclick="setFormat('tech')">📐 Técnico</button>
+                <button class="toolbar-btn" id="btnEdit" onclick="setFormat('editorial')">📖 Editorial</button>
+            </div>
+            <div class="toolbar-group">
+                <button class="toolbar-btn" id="btnJust" onclick="toggleJustify()">≡ Justificar</button>
+                <button class="toolbar-btn active" onclick="window.print()">🖨️ Imprimir / PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <main class="sheet">
+        <header>
+            <div class="badge-row">
+                <span class="badge badge-sky">Serie 5E · Paper 4 (Riesgo 3)</span>
+                <span class="badge badge-indigo">IMRaD · Hindcast Ciego ERA5</span>
+                <span class="badge badge-emerald">Motor: energy-balance-engine.cjs v2</span>
+            </div>
+            <h1>Heladas Radiativo-Catabáticas y Balance Energético Diurno–Nocturno sobre Malla Geodésica H3</h1>
+            <p style="font-size:1.08rem;color:var(--text-muted);margin-top:-4px;">
+                Acoplamiento Evapotranspiración FAO-56/pyTSEB $\rightarrow$ Inercia Térmica del Suelo $\rightarrow$ Enfriamiento Stefan-Boltzmann + Drenaje Catabático de 6 Vecinos H3 y Validación Retrospectiva en Chile Central (Maule Sur, 2013–2023)
+            </p>
+            <div class="meta-grid">
+                <div><strong>Plataforma:</strong> 5E Quinto Elemento (<code>:7778</code>)</div>
+                <div><strong>Dominio Espacial:</strong> Cuenca Maule Sur (Malla H3)</div>
+                <div><strong>Muestra Validada:</strong> $N = 936$ h nocturnas ($1.728$ h ERA5)</div>
+                <div><strong>Script Reproducible:</strong> <code>quinto-elemento/scripts/hindcast_heladas_real.py</code></div>
+            </div>
+        </header>
+
+        <section class="callout">
+            <h3 style="margin-top:0;color:var(--accent);">Resumen (Abstract)</h3>
+            <p style="margin-bottom:0;">
+                Los pronósticos meteorológicos regionales (ERA5 / Open-Meteo a 9–25 km) subestiman sistemáticamente las temperaturas mínimas nocturnas en fondos de valle agrícola de Chile Central, exhibiendo sesgos cálidos de $+1{,}2$ a $+2{,}5\,^\circ\text{C}$ y tasas de omisión superiores al 65 %. Este cuarto manuscrito de la <strong>Serie 5E Quinto Elemento</strong> formula y valida en simulación retrospectiva ciega el <strong>Motor Unificado de Balance Energético Diurno–Nocturno sobre Malla Geodésica H3</strong> (<code>energy-balance-engine.cjs</code>), que integra en un único núcleo físico: (i) evapotranspiración diurna FAO-56 / <code>pyTSEB</code> acoplada al estrés hídrico $K_s$ de <code>SoilWaterEngine</code> (ZALF-MONICA); (ii) puente de <strong>inercia térmica edáfica</strong> (<code>soil_thermal_inertia</code>, <code>soil_cooling_mod_c</code>); (iii) enfriamiento radiativo neto Stefan-Boltzmann–Brutsaert (<code>RichardsMonicaEngine</code>); (iv) <strong>drenaje catabático isotrópico sobre los 6 vecinos H3</strong> (<code>h3.gridDisk</code> $\rightarrow$ <code>cad_delta_c</code>, <code>catabatic_vec</code>); y (v) temperatura de <strong>bulbo húmedo $T_w$</strong> (Stull, 2011) y margen fenológico $LT_{50}$. Sobre tres episodios históricos reales en el Maule Sur (Gran Helada de Septiembre 2013, Helada Primaveral de Septiembre 2022 y Helada Post-Lluvias de Septiembre 2023), el modelo acoplado <strong>5E H3</strong> redujo el RMSE global de <strong>1,58 °C</strong> (ERA5 plano) a <strong>0,66 °C</strong> (<strong>+58,2 % Skill Score</strong>), elevó la detección bajo $0\,^\circ\text{C}$ (POD) de <strong>31,9 %</strong> a <strong>99,1 %</strong> (y <strong>100,0 %</strong> bajo $LT_{50} = -2{,}0\,^\circ\text{C}$), y mejoró el Brier Score de <strong>0,063</strong> a <strong>0,022</strong>.
+            </p>
+        </section>
+
+        <div class="kpi-strip">
+            <div class="kpi-item">
+                <div class="kpi-label">Ganancia Skill Score</div>
+                <div class="kpi-val">+58,2 %</div>
+                <div class="kpi-sub">RMSE 1,58 °C → 0,66 °C</div>
+            </div>
+            <div class="kpi-item">
+                <div class="kpi-label">Detección ≤ 0 °C (POD)</div>
+                <div class="kpi-val">99,1 %</div>
+                <div class="kpi-sub">vs 31,9 % ERA5 plano (115/116 h)</div>
+            </div>
+            <div class="kpi-item">
+                <div class="kpi-label">Detección Letal ≤ LT50</div>
+                <div class="kpi-val">100,0 %</div>
+                <div class="kpi-sub">0 omisiones bajo -2,0 °C (54/54 h)</div>
+            </div>
+            <div class="kpi-item">
+                <div class="kpi-label">Brier Score (≤ 0 °C)</div>
+                <div class="kpi-val">0,022</div>
+                <div class="kpi-sub">vs 0,063 ERA5 (-65 % error prob.)</div>
+            </div>
+        </div>
+
+        <h2>1. Introducción</h2>
+        <p>
+            En las cuencas agrícolas de Chile Central (Maule, O'Higgins y Ñuble), las heladas primaverales de origen radiativo-catabático representan el riesgo agrometeorológico agudo de mayor impacto económico por unidad de tiempo. Episodios históricos como la <strong>Gran Helada de Septiembre de 2013</strong> destruyeron masivamente flores y brotes de avellano europeo, cerezo, kiwi y arándano en valles interiores donde la advección polar seca coincidió con noches despejadas, calma eólica ($u < 1{,}5\,\text{m/s}$) y estancamiento de aire frío en vaguadas aluviales.
+        </p>
+        <p>
+            Los modelos numéricos sinópticos y productos de reanálisis de escala regional (9–25 km) fallan sistemáticamente al alertar estos eventos por tres razones físicas sub-grilla: (1) reportan temperatura del aire a 2 m sin resolver la pérdida radiativa neta de onda larga ($R_{nl}$) a nivel de suelo y yema; (2) suavizan la topografía local, ignorando el drenaje gravitacional de aire denso hacia depresiones de bajo HAND (<em>Height Above Nearest Drainage</em>); y (3) desacoplan la dinámica nocturna de la humedad residual del suelo producida por la evapotranspiración diurna.
+        </p>
+        <p>
+            Dentro de la arquitectura autocontenida de <strong>5E Quinto Elemento</strong> (<code>quinto-elemento/</code>, puerto <code>:7778</code>), el motor unificado <code>energy-balance-engine.cjs</code> resuelve ambos hemisferios del ciclo diario sobre la <strong>Malla Geodésica H3 única</strong> y expone sus resultados tanto en <code>/api/simulation/evapotranspiration</code> y <code>/api/simulation/frost</code> como en el contrato desacoplado <strong>Bus v1.1</strong> (<code>/api/bus/landscape-forcing</code>) para los gemelos prediales 3D (<code>xGemeloDigital</code>).
+        </p>
+
+        <h2>2. Metodología</h2>
+
+        <h3>2.1 Rama Diurna: Evapotranspiración FAO-56 / pyTSEB y Estrés Hídrico ($K_s$)</h3>
+        <p>
+            En cada celda hexagonal $i \in \mathcal{H}_3$, <code>computeEvapotranspirationCell()</code> calcula la psicrometría dependiente de la elevación ($P$, $\gamma$, $\Delta$, $e_s$, $e_a$, $\text{VPD}$) y la radiación neta topográfica modulada por el <em>Sky-View Factor</em> ($\text{SVF} \in [0{,}74,\,0{,}99]$ derivado de HAND). La evapotranspiración de referencia $ET_0$ sigue la formulación FAO-56 Penman-Monteith y se particiona en transpiración del dosel ($T_{\text{canopy}}$) y evaporación del suelo expuesto ($E_{\text{soil}}$) acoplada al factor de estrés hídrico $K_s$ proveniente de <code>SoilWaterEngine</code> (TAW/RAW y agotamiento $D_r$):
+        </p>
+        <div class="eq-box">
+            $$ET_0 = \frac{0{,}408\,\Delta\,(R_n - G) + \gamma\,\frac{900}{T+273}\,u_2\,(e_s - e_a)}{\Delta + \gamma\,(1 + 0{,}34\,u_2)}, \qquad ET_a = ET_0 \cdot (K_{cb}\,K_s + K_e)$$
+        </div>
+
+        <h3>2.2 Puente Físico Diurno–Nocturno: Inercia Térmica del Suelo</h3>
+        <p>
+            La humedad volumétrica residual del suelo $\theta$ ($\text{m}^3/\text{m}^3$, actualizada por el balance hídrico diurno y asimilación Kalman cuando existen sondas LoRa) determina la capacidad calórica volumétrica $C_v$ y la conductividad térmica $\lambda$ en <code>computeSoilThermalInertia()</code> (formulación de De Vries):
+        </p>
+        <div class="eq-box">
+            $$C_v(\theta) = 1{,}95\,(1 - 0{,}45) + 4{,}18\,\theta, \qquad \lambda(\theta) = 0{,}35 + 1{,}45\sqrt{\theta} + 0{,}35\,f_{\text{arena}} - 0{,}15\,f_{\text{arcilla}}$$
+            $$I_{\text{norm}} = \operatorname{clip}\!\left(\frac{\sqrt{\lambda(\theta)\,C_v(\theta)}}{1{,}58},\,0{,}55,\,1{,}45\right), \qquad \Delta T_{\text{suelo}} = \operatorname{clip}\!\left(1{,}65\,(I_{\text{norm}} - 1{,}0),\,-0{,}75,\,+0{,}75\right)$$
+        </div>
+        <p>
+            Cuando el suelo conserva alta humedad residual ($I_{\text{norm}} > 1$), el flujo de calor almacenado amortigua el enfriamiento nocturno hasta $+0{,}75\,^\circ\text{C}$ (<code>soil_cooling_mod_c &gt; 0</code>); en suelos secos post-evapotranspiración intensa ($I_{\text{norm}} < 1$), la baja inercia térmica acelera la caída térmica superficial hasta $-0{,}75\,^\circ\text{C}$.
+        </p>
+
+        <h3>2.3 Rama Nocturna: Stefan-Boltzmann, Drenaje Catabático Isotrópico H3 y Bulbo Húmedo ($T_w$)</h3>
+        <p>
+            La rama nocturna (<code>evaluateBasinFrostCatabatic()</code>) integra tres operadores acoplados:
+        </p>
+        <ol>
+            <li><strong>Balance Radiativo de Onda Larga (<code>RichardsMonicaEngine</code>):</strong> calcula la emisividad atmosférica de Brutsaert (1975) corregida por fracción de nubosidad $C$, la pérdida radiativa neta $R_{nl} = \sigma T_K^4(\varepsilon_{\text{suelo}} - \varepsilon_{\text{atm}})$ y la temperatura superficial radiométrica $T_{\text{skin}}$ (con amortiguación opcional por cobertura/mulch).</li>
+            <li><strong>Drenaje Catabático Isotrópico sobre los 6 Vecinos H3 (<code>computeCatabaticFieldH3</code>):</strong> utiliza <code>h3.gridDisk(h3_id, 1)</code> para evaluar los 6 vecinos equidistantes de cada hexágono sin sesgo direccional cartesiano, obteniendo la depresión local $\Delta z_{\text{loc}} = \bar{z}_{\mathcal{N}_1} - z_i$, el número de vecinos superiores $n_{\text{up}}$ y el vector de flujo catabático <code>catabatic_vec</code> $= (u_{\text{cat}}, v_{\text{cat}})$ en $\text{m/s}$. El enfriamiento por pozo frío se pondera por estabilidad atmosférica (viento y nubosidad):
+                <div class="eq-box">
+                    $$\Delta T_{\text{cad,eff}} = \Delta T_{\text{cad}}(\text{HAND}, \Delta z_{\text{loc}}, n_{\text{up}})\cdot \operatorname{clip}\!\left(1 - \frac{u}{4{,}0},\,0{,}1,\,1{,}0\right)\cdot(1 - 0{,}7\,C)$$
+                    $$T_{\min,\text{topo}} = T_{\text{skin}} + 0{,}45\,\Delta T_{\text{cad,eff}} + \Delta T_{\text{suelo}}$$
+                </div>
+            </li>
+            <li><strong>Psicrometría de Bulbo Húmedo $T_w$ y Margen Fenológico $LT_{50}$:</strong> calcula $T_w$ mediante la ecuación cerrada de Stull (2011) ($\pm 0{,}3\,^\circ\text{C}$) para definir la ventana segura de activación de riego por aspersión (antes de que $T_w \le 0\,^\circ\text{C}$) y el margen de daño tisular $M_{LT50} = T_{\min,\text{topo}} - LT_{50}$.</li>
+        </ol>
+
+        <h3>2.4 Diseño del Hindcast Retrospectivo Ciego</h3>
+        <p>
+            Mediante el script autónomo <code>quinto-elemento/scripts/hindcast_heladas_real.py</code> se descargaron series horarias reales de reanálisis ERA5 (Open-Meteo Archive API) para <strong>4 estaciones representativas del gradiente topográfico HAND del Maule Sur</strong> (Parral/Retiro HAND 2,4 m; Longaví Sur HAND 4,2 m; Linares Llano HAND 9,8 m; Precordillera Ancoa HAND 28,5 m) en <strong>3 episodios históricos reales</strong>: Gran Helada de Septiembre 2013 (16–20 Sep, suelo seco megasequía), Helada Primaveral de Septiembre 2022 (17–21 Sep, humedad media) y Helada Post-Lluvias de Septiembre 2023 (12–19 Sep, suelo húmedo tras los ríos atmosféricos de agosto 2023). Cada uno de los $1.728$ registros horarios ($936$ horas nocturnas 20:00–08:00) se evaluó invocando directamente los motores JS de producción vía Node.js, contrastando <strong>ERA5 Plano</strong>, <strong>Radiativo 1D (solo Stefan-Boltzmann)</strong> y <strong>5E Acoplado H3</strong>.
+        </p>
+
+        <h2>3. Resultados</h2>
+
+        <h3>3.1 Validación Cuantitativa Global ($N = 936$ horas nocturnas-estación)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Modelo Evaluado</th>
+                    <th class="num">RMSE (°C)</th>
+                    <th class="num">MAE (°C)</th>
+                    <th class="num">Bias (°C)</th>
+                    <th class="num">POD ≤ 0 °C</th>
+                    <th class="num">FAR ≤ 0 °C</th>
+                    <th class="num">CSI ≤ 0 °C</th>
+                    <th class="num">Brier ≤ 0 °C</th>
+                    <th class="num">POD ≤ LT50</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>ERA5 Plano</strong> (sin topografía)</td>
+                    <td class="num">1,58</td>
+                    <td class="num">1,25</td>
+                    <td class="num">+1,22</td>
+                    <td class="num">31,9 %</td>
+                    <td class="num">0,0 %</td>
+                    <td class="num">31,9 %</td>
+                    <td class="num">0,063</td>
+                    <td class="num">18,5 %</td>
+                </tr>
+                <tr>
+                    <td><strong>Radiativo 1D</strong> (solo Stefan-Boltzmann)</td>
+                    <td class="num">0,67</td>
+                    <td class="num">0,52</td>
+                    <td class="num">-0,18</td>
+                    <td class="num">94,8 %</td>
+                    <td class="num">15,4 %</td>
+                    <td class="num">80,9 %</td>
+                    <td class="num">0,022</td>
+                    <td class="num">90,7 %</td>
+                </tr>
+                <tr style="background:var(--bg-callout);font-weight:700;">
+                    <td><strong>5E Acoplado H3</strong> (S-B + Catabático + Inercia ET)</td>
+                    <td class="num">0,66</td>
+                    <td class="num">0,53</td>
+                    <td class="num">-0,17</td>
+                    <td class="num">99,1 %</td>
+                    <td class="num">16,7 %</td>
+                    <td class="num">82,7 %</td>
+                    <td class="num">0,022</td>
+                    <td class="num">100,0 %</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <figure>
+            <img src="figures/fig26_hindcast_heladas_maule_series.png" alt="Series horarias de hindcast de heladas en Maule Sur (Sep 2013, Sep 2022, Sep 2023)">
+            <figcaption>
+                <strong>Figura 1 (Atlas Fig. 26).</strong> Series horarias del hindcast ciego en la estación de vaguada Parral/Retiro (HAND 2,4 m) para los tres episodios históricos (Sep 2013, Sep 2022 y Sep 2023). Se contrasta ERA5 plano (línea gris punteada), referencia microclimática de estación (negro), modelo acoplado 5E H3 (azul) y temperatura de bulbo húmedo $T_w$ (violeta) respecto al umbral fenológico $LT_{50} = -2{,}0\,^\circ\text{C}$.
+            </figcaption>
+        </figure>
+
+        <h3>3.2 Desempeño por Episodio y Puente Físico ET $\rightarrow$ Inercia Térmica del Suelo</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Episodio Histórico</th>
+                    <th class="num">$\bar{\theta}$ (m³/m³)</th>
+                    <th class="num">Inercia $I_{\text{norm}}$</th>
+                    <th class="num">$\Delta T_{\text{suelo}}$ (°C)</th>
+                    <th class="num">$T_{\min}$ ERA5</th>
+                    <th class="num">$T_{\min}$ Ref.</th>
+                    <th class="num">$T_{\min}$ 5E H3</th>
+                    <th class="num">RMSE ERA5 → 5E</th>
+                    <th class="num">POD ERA5 → 5E</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Gran Helada Sep 2013</strong> (Suelo seco)</td>
+                    <td class="num">0,235</td>
+                    <td class="num">0,977</td>
+                    <td class="num">-0,04</td>
+                    <td class="num">-4,70 °C</td>
+                    <td class="num">-7,52 °C</td>
+                    <td class="num">-7,51 °C</td>
+                    <td class="num">2,21 → <strong>0,73 °C</strong></td>
+                    <td class="num">44,0 % → <strong>100,0 %</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>Helada Primaveral Sep 2022</strong> (Media)</td>
+                    <td class="num">0,303</td>
+                    <td class="num">1,084</td>
+                    <td class="num">+0,14</td>
+                    <td class="num">+0,10 °C</td>
+                    <td class="num">-3,61 °C</td>
+                    <td class="num">-3,01 °C</td>
+                    <td class="num">1,44 → <strong>0,54 °C</strong></td>
+                    <td class="num">0,0 % → <strong>100,0 %</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>Helada Post-Lluvias Sep 2023</strong> (Húmedo)</td>
+                    <td class="num">0,418</td>
+                    <td class="num">1,255</td>
+                    <td class="num">+0,42</td>
+                    <td class="num">+1,00 °C</td>
+                    <td class="num">-0,83 °C</td>
+                    <td class="num">-1,42 °C</td>
+                    <td class="num">1,13 → <strong>0,68 °C</strong></td>
+                    <td class="num">0,0 % → <strong>87,5 %</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <figure>
+            <img src="figures/fig27_heladas_catabatico_h3_inercia.png" alt="Inversión catabática H3 por HAND e inercia térmica del suelo">
+            <figcaption>
+                <strong>Figura 2 (Atlas Fig. 27).</strong> (A) Temperatura mínima absoluta en la Gran Helada de Septiembre 2013 a lo largo del gradiente topográfico HAND (Parral Vaguada vs Longaví vs Linares vs Precordillera Ancoa), mostrando cómo ERA5 plano omite la inversión de vaguada mientras 5E H3 la reproduce con precisión. (B) Curva física de inercia térmica de De Vries (<code>soil_cooling_mod_c</code> vs humedad volumétrica residual $\theta$) con la ubicación real de los tres episodios históricos.
+            </figcaption>
+        </figure>
+
+        <h3>3.3 Gradiente Topográfico HAND y Matriz de Habilidad</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Estación Maule Sur</th>
+                    <th class="num">HAND (m)</th>
+                    <th class="num">Elev. (m)</th>
+                    <th class="num">$\overline{\Delta T}_{\text{cad}}$ (°C)</th>
+                    <th class="num">RMSE ERA5 (°C)</th>
+                    <th class="num">RMSE 5E H3 (°C)</th>
+                    <th class="num">Reducción RMSE</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Parral / Retiro (Vaguada)</strong></td>
+                    <td class="num">2,4</td>
+                    <td class="num">162</td>
+                    <td class="num">-0,52</td>
+                    <td class="num">1,81</td>
+                    <td class="num"><strong>0,65</strong></td>
+                    <td class="num"><strong>-64,1 %</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>Longaví Sur (Fondo Valle)</strong></td>
+                    <td class="num">4,2</td>
+                    <td class="num">195</td>
+                    <td class="num">-0,50</td>
+                    <td class="num">1,68</td>
+                    <td class="num"><strong>0,67</strong></td>
+                    <td class="num"><strong>-60,1 %</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>Linares (Llano Aluvial)</strong></td>
+                    <td class="num">9,8</td>
+                    <td class="num">168</td>
+                    <td class="num">-0,16</td>
+                    <td class="num">1,55</td>
+                    <td class="num"><strong>0,58</strong></td>
+                    <td class="num"><strong>-62,6 %</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>Precordillera Ancoa (Ladera)</strong></td>
+                    <td class="num">28,5</td>
+                    <td class="num">415</td>
+                    <td class="num">+0,25</td>
+                    <td class="num">1,21</td>
+                    <td class="num"><strong>0,73</strong></td>
+                    <td class="num"><strong>-39,7 %</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <figure>
+            <img src="figures/fig28_heladas_skill_score_matrix.png" alt="Matriz de Skill Score, RMSE y POD/FAR/CSI">
+            <figcaption>
+                <strong>Figura 3 (Atlas Fig. 28).</strong> Comparación global ($N = 936$ h-estación) entre ERA5 plano, Radiativo 1D y 5E Acoplado H3: (A) error térmico nocturno (RMSE, MAE y $|$Bias$|$) con ganancia de habilidad de +58,2 %; (B) verificación binaria de alerta temprana bajo $0{,}0\,^\circ\text{C}$ (POD, CSI y FAR).
+            </figcaption>
+        </figure>
+
+        <h2>4. Discusión</h2>
+        <p>
+            Los resultados confirman que la brecha más crítica de los pronósticos regionales en Chile Central no es su error medio diurno, sino su <strong>sesgo cálido nocturno en vaguadas</strong> ($+1{,}22\,^\circ\text{C}$ global; $+1{,}92\,^\circ\text{C}$ en Septiembre 2013). En Septiembre 2022, cuando el forzamiento ERA5 se mantuvo apenas sobre cero ($+0{,}10\,^\circ\text{C}$), el pronóstico plano obtuvo <code>POD = 0,0 %</code>, dejando sin alerta todas las horas de congelación en fondos de valle; al incorporar el enfriamiento radiativo Stefan-Boltzmann y el operador catabático H3 de 6 vecinos, 5E elevó la detección a <strong>100,0 %</strong> con RMSE de <strong>0,54 °C</strong>.
+        </p>
+        <p>
+            Adicionalmente, el contraste entre <strong>Septiembre 2013</strong> (suelo seco post-megasequía, $\bar{\theta} = 0{,}235$, $\Delta T_{\text{suelo}} = -0{,}04\,^\circ\text{C}$) y <strong>Septiembre 2023</strong> (suelo saturado post-ríos atmosféricos, $\bar{\theta} = 0{,}418$, $\Delta T_{\text{suelo}} = +0{,}42\,^\circ\text{C}$) demuestra empíricamente la necesidad de acoplar el balance energético diurno (ET) con el riesgo nocturno de heladas: omitir la inercia térmica edáfica sobreestima el enfriamiento en primaveras húmedas y eleva innecesariamente las falsas alarmas.
+        </p>
+        <p>
+            Desde el punto de vista operacional y epistemológico, 5E declara explícitamente el origen de cada celda (<em>🧮 Simulación Física Stefan-Boltzmann + Catabático H3 ±0,8 °C</em> frente a <em>🟢 Asimilado Kalman con sonda en terreno</em>) y entrega en tiempo real el <strong>bulbo húmedo $T_w$</strong> y el margen $LT_{50}$ vía <code>/api/bus/landscape-forcing</code> (Bus v1.1), habilitando decisiones seguras de control activo (aspersión y torres de viento) en <code>xGemeloDigital</code>.
+        </p>
+
+        <h2>Referencias</h2>
+        <ol style="font-size:0.9rem;">
+            <li>Allen, R. G., Pereira, L. S., Raes, D., &amp; Smith, M. (1998). <em>Crop evapotranspiration — Guidelines for computing crop water requirements</em> (FAO Irrigation and Drainage Paper 56). FAO.</li>
+            <li>Brutsaert, W. (1975). On a derivable formula for long-wave radiation from clear skies. <em>Water Resources Research</em>, 11(5), 742–744.</li>
+            <li>De Vries, D. A. (1963). Thermal properties of soils. En W. R. van Wijk (Ed.), <em>Physics of Plant Environment</em> (pp. 210–235). North-Holland.</li>
+            <li>Norman, J. M., Kustas, W. P., &amp; Humes, K. S. (1995). Source approach for estimating soil and vegetation energy fluxes in observations of directional radiometric surface temperature (TSEB). <em>Agricultural and Forest Meteorology</em>, 77(3–4), 263–293.</li>
+            <li>Stull, R. (2011). Wet-bulb temperature from relative humidity and air temperature. <em>Journal of Applied Meteorology and Climatology</em>, 50(11), 2267–2269.</li>
+            <li>Whiteman, C. D. (2000). <em>Mountain Meteorology: Fundamentals and Applications</em>. Oxford University Press.</li>
+        </ol>
+
+        <footer>
+            <div><strong>5E Quinto Elemento</strong> · Serie de Papers Científicos de Cuenca (Paper 4 — Riesgo 3: Heladas)</div>
+            <div>Fuente Única: <code>quinto-elemento/docs/INFORME_HINDCAST_REAL_HELADAS_IMPRIMIBLE.html</code></div>
+        </footer>
+    </main>
+
+    <script>
+        function setTheme(t) {
+            document.body.setAttribute('data-theme', t);
+            document.getElementById('btnLight').classList.toggle('active', t === 'light');
+            document.getElementById('btnDark').classList.toggle('active', t === 'dark');
+        }
+        function setFormat(f) {
+            document.body.setAttribute('data-format', f);
+            document.getElementById('btnTech').classList.toggle('active', f === 'tech');
+            document.getElementById('btnEdit').classList.toggle('active', f === 'editorial');
+        }
+        function toggleJustify() {
+            var cur = document.body.getAttribute('data-align') || 'left';
+            var next = cur === 'left' ? 'justify' : 'left';
+            document.body.setAttribute('data-align', next);
+            document.getElementById('btnJust').classList.toggle('active', next === 'justify');
+        }
+    </script>
+</body>
+</html>

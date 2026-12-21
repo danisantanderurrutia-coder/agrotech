@@ -3,13 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Informe de Auditoría Retrospectiva Ciega: Megainundaciones 2023 • AgriTwin</title>
+    <title>Paper 3 · Auditoría Retrospectiva Ciega: Megainundaciones 2023 • 5E Quinto Elemento</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <script>
+        function runKaTeXRender() {
+            if (typeof renderMathInElement === "function") {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        {left: "$$", right: "$$", display: true},
+                        {left: "\\[", right: "\\]", display: true},
+                        {left: "$", right: "$", display: false},
+                        {left: "\\(", right: "\\)", display: false}
+                    ],
+                    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
+                    throwOnError: false,
+                    errorColor: "#ef4444"
+                });
+                return true;
+            }
+            return false;
+        }
+        document.addEventListener("DOMContentLoaded", function() {
+            var retries = 0;
+            function initKaTeX() {
+                if (!runKaTeXRender() && retries < 80) {
+                    retries++;
+                    setTimeout(initKaTeX, 60);
+                }
+            }
+            initKaTeX();
+        });
+        window.addEventListener("load", runKaTeXRender);
+    </script>
     <style>
         :root {
             --bg-page: #f4f6f9;
@@ -227,6 +257,23 @@
         }
         .action-banner a:hover { opacity: 0.9; transform: translateY(-1px); }
 
+        /* Renderizado KaTeX visible y de alto contraste */
+        .katex {
+            font-size: 1.05em;
+            color: var(--text-main);
+        }
+        .katex-display {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin: 18px 0 !important;
+            overflow-x: auto;
+            overflow-y: hidden;
+            color: var(--text-main);
+        }
+
         @media (max-width: 768px) {
             .sheet { padding: 32px 20px; }
             .figure-grid { grid-template-columns: 1fr; }
@@ -245,7 +292,7 @@
     <!-- BARRA SUPERIOR DE HERRAMIENTAS EDITORIALES -->
     <header class="top-toolbar">
         <div style="display:flex; align-items:center; gap:10px;">
-            <span style="font-weight:800; font-family:'JetBrains Mono'; font-size:13px; color:#38bdf8;">AGRITWIN &bull; PAPER 3</span>
+            <span style="font-weight:800; font-family:'JetBrains Mono'; font-size:13px; color:#38bdf8;">5E QUINTO ELEMENTO &bull; PAPER 3</span>
             <span style="color:#64748b;">|</span>
             <span style="font-weight:600; color:#e2e8f0;">Auditoría Retrospectiva Ciega: Megainundaciones 2023</span>
         </div>
@@ -277,9 +324,13 @@
 
         <h1>Auditoría Retrospectiva Ciega de Megainundaciones por Ríos Atmosféricos (Licantén · Longaví · Ancoa 2023)</h1>
         
-        <p style="font-size:1.05em; color:var(--text-muted); margin-bottom:28px;">
+        <p style="font-size:1.05em; color:var(--text-muted); margin-bottom:16px;">
             <strong>Protocolo Canónico:</strong> Retro-Proyección Ciega Hidrodinámica $T-48\text{h}$ (HAND / Saint-Venant 2D + Forzamiento ERA5 $IVT$) contrastada de forma trilateral contra la huella satelital Radar Sentinel-1 SAR Banda C ($\sigma_0 < -18\text{ dB}$) y registros limnigráficos oficiales de la Dirección General de Aguas (DGA).
         </p>
+
+        <div style="margin:0 0 22px;padding:10px 14px;border-left:3px solid #0f766e;background:#f8fafc;font-size:0.9em;line-height:1.5;color:#334155;">
+            <strong>Alcance de Producto (5E Quinto Elemento vs. xGemeloDigital):</strong> La modelación hidrodinámica de cuenca y su validación SAR pertenecen a <strong>5E Quinto Elemento</strong> (Serie 5E · Paper 3). Las referencias a retención <em>Keyline</em> se conservan como evidencia hidrológica general de atenuación de hidrogramas; la gestión y diseño predial de obras Keyline/permacultura corresponden exclusivamente a <strong>xGemeloDigital</strong> (Serie Predial · Paper 1a).
+        </div>
 
         <!-- BANNER DE ENLACE DIRECTO AL VISOR SATELITAL -->
         <div class="action-banner">

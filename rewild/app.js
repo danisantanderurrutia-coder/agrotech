@@ -671,7 +671,7 @@ document.addEventListener('change', async function(e){
     autosave();
     render();
   } catch(err) {
-    alert('Could not process photo: ' + err.message);
+    alert('No se pudo procesar la foto: ' + err.message);
   }
 });
 
@@ -736,7 +736,7 @@ document.addEventListener('click', function(e){
       render();
     }
     else if(action === 'launchcustomsurvey'){
-      alert('🚀 Starting session with Custom Builder Protocol: "' + customBuilderState.title + '"');
+      alert('🚀 Iniciando sesión con protocolo personalizado: "' + customBuilderState.title + '"');
       openProtocol('gowild');
     }
     else if(action === 'gotostep'){ if(state){ state.step = parseInt(t.getAttribute('data-step')); render(); window.scrollTo(0,0); } }
@@ -744,7 +744,7 @@ document.addEventListener('click', function(e){
     else if(action === 'prevstep'){ prevStep(); }
     else if(action === 'addpatch'){ if(state){ state.patches.push(newPatch()); state.editingPatch = state.patches.length - 1; state.step = 4; render(); } }
     else if(action === 'editpatch'){ if(state){ state.editingPatch = parseInt(t.getAttribute('data-index')); state.step = 4; render(); } }
-    else if(action === 'removepatch'){ if(state && confirm('Delete patch?')){ state.patches.splice(parseInt(t.getAttribute('data-index')), 1); autosave(); render(); } }
+    else if(action === 'removepatch'){ if(state && confirm('¿Eliminar este parche?')){ state.patches.splice(parseInt(t.getAttribute('data-index')), 1); autosave(); render(); } }
     else if(action === 'clearphoto'){ if(state){ setPath(state, t.getAttribute('data-path'), null); autosave(); render(); } }
     else if(action === 'exportjson'){ exportJSON(); }
     else if(action === 'exportcsv'){ exportCSV(); }
@@ -795,7 +795,7 @@ function addBuilderQuestion(){
 function exportLocationPDF(locId){
   const cs = CASE_STUDIES[locId] || CASE_STUDIES.chile_ruiles;
   if (!window.jspdf || !window.jspdf.jsPDF) {
-    alert('PDF exporter library loading... Please try again in a moment.');
+    alert('Cargando exportador PDF... Intenta nuevamente en unos segundos.');
     return;
   }
   const { jsPDF } = window.jspdf;
@@ -911,7 +911,7 @@ function exportLocationJSON(locId){
 function exportLocationExcel(locId){
   const cs = CASE_STUDIES[locId] || CASE_STUDIES.chile_ruiles;
   if (typeof XLSX === 'undefined') {
-    alert('Excel exporter loading...');
+    alert('Cargando exportador Excel...');
     return;
   }
   const wb = XLSX.utils.book_new();
@@ -1020,11 +1020,11 @@ async function archiveCurrentSession(){
 async function discardCurrentSession(){
   const meta = PROTOCOL_META[nav.protocol];
   if(!meta) return;
-  if(confirm('🗑 Discard test data? This will permanently delete current un-archived test progress.')){
+  if(confirm('🗑 ¿Descartar los datos de prueba actuales? Se borrará el progreso no archivado.')){
     await idbDelete(meta.storageKey);
     delete savedProgress[nav.protocol];
     state = newGowildState();
-    sessionMsg = '🗑 Test data discarded.';
+    sessionMsg = '🗑 Datos de prueba descartados.';
     render(); window.scrollTo(0,0);
   }
 }

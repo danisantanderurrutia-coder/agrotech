@@ -36,7 +36,7 @@ export default function NewsFeedView({ onViewProducerCatalog }) {
 
   function shareOnWhatsApp(article) {
     const msg = encodeURIComponent(
-      `🌱 EcoHuerto O’Higgins: "${article.title}" — ${article.excerpt}`
+      `🌱 BioMercado O’Higgins: "${article.title}" — ${article.excerpt}`
     );
     window.open(`https://wa.me/?text=${msg}`, '_blank', 'noopener,noreferrer');
   }

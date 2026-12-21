@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serie Predial · Paper 1a: xGemeloDigital Operativo 3D • AgroTech Chile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <script>
+        function runKaTeXRender() {
+            if (typeof renderMathInElement === "function") {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        {left: "$$", right: "$$", display: true},
+                        {left: "\\[", right: "\\]", display: true},
+                        {left: "$", right: "$", display: false},
+                        {left: "\\(", right: "\\)", display: false}
+                    ],
+                    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
+                    throwOnError: false,
+                    errorColor: "#ef4444"
+                });
+                return true;
+            }
+            return false;
+        }
+        document.addEventListener("DOMContentLoaded", function() {
+            var retries = 0;
+            function initKaTeX() {
+                if (!runKaTeXRender() && retries < 80) { retries++; setTimeout(initKaTeX, 60); }
+            }
+            initKaTeX();
+        });
+        window.addEventListener("load", runKaTeXRender);
+    </script>
+    <style>
+        :root {
+            --bg-page: #f4f6f9; --bg-sheet: #ffffff; --bg-subtle: #edf2f7;
+            --bg-callout: #ecfdf5; --bg-amber: #fffbeb;
+            --text-main: #0f172a; --text-muted: #475569;
+            --accent: #059669; --accent-secondary: #b45309; --border-color: #cbd5e1;
+            --font-display: 'Instrument Serif', Georgia, serif;
+            --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --body-size: 16px; --line-height: 1.76; --max-width: 960px;
+        }
+        body[data-theme="dark"] {
+            --bg-page: #040d13; --bg-sheet: #081822; --bg-subtle: #0f2534;
+            --bg-callout: rgba(16, 185, 129, 0.08); --bg-amber: rgba(245, 158, 11, 0.09);
+            --text-main: #e2e8f0; --text-muted: #94a3b8;
+            --accent: #34d399; --accent-secondary: #fbbf24; --border-color: #1e3a4a;
+        }
+        body[data-format="editorial"] {
+            --font-display: 'Newsreader', Georgia, serif; --font-body: 'Newsreader', Georgia, serif;
+            --body-size: 17px; --line-height: 1.84; --max-width: 880px;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; padding: 84px 20px 60px; background: var(--bg-page); color: var(--text-main);
+            font-family: var(--font-body); font-size: var(--body-size); line-height: var(--line-height);
+            font-variant-numeric: tabular-nums; transition: background 0.2s ease, color 0.2s ease;
+        }
+        .top-toolbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(8, 24, 34, 0.94); border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 10px 24px; display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 12px; color: #f8fafc; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px;
+        }
+        .toolbar-group { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.06); padding: 4px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); }
+        .toolbar-btn { border: none; background: transparent; color: #cbd5e1; padding: 6px 12px; border-radius: 7px; font-size: 11.5px; font-weight: 600; cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif; text-decoration: none; }
+        .toolbar-btn:hover { color: #ffffff; background: rgba(255,255,255,0.08); }
+        .toolbar-btn.active { background: #059669; color: #ffffff; }
+        .sheet { max-width: var(--max-width); margin: 0 auto; background: var(--bg-sheet); border: 1px solid var(--border-color); border-radius: 16px; padding: 52px 60px; box-shadow: 0 20px 50px rgba(0,0,0,0.06); }
+        h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.2; color: var(--text-main); }
+        h1 { font-size: 2.25rem; margin: 0.4rem 0 1rem; }
+        h2 { font-size: 1.55rem; margin-top: 2.3rem; margin-bottom: 0.85rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.4rem; color: var(--accent); }
+        h3 { font-size: 1.18rem; margin-top: 1.5rem; margin-bottom: 0.55rem; color: var(--accent-secondary); }
+        code, .mono { font-family: var(--font-mono); font-size: 0.87em; }
+        .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+        .badge { font-family: var(--font-mono); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em; }
+        .badge-emerald { background: rgba(5, 150, 105, 0.12); color: var(--accent); border: 1px solid rgba(5, 150, 105, 0.35); }
+        .badge-amber { background: rgba(217, 119, 6, 0.14); color: var(--accent-secondary); border: 1px solid rgba(217, 119, 6, 0.4); }
+        .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 18px; background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 18px; margin: 18px 0 24px; font-size: 0.9rem; }
+        .callout { background: var(--bg-callout); border-left: 4px solid var(--accent); padding: 16px 20px; border-radius: 0 10px 10px 0; margin: 20px 0; }
+        .callout-amber { background: var(--bg-amber); border-left: 4px solid var(--accent-secondary); padding: 16px 20px; border-radius: 0 10px 10px 0; margin: 20px 0; }
+        .vik-bar { height: 14px; border-radius: 7px; background: linear-gradient(90deg, #001260 0%, #2F66A0 25%, #ECECE8 50%, #C98552 75%, #601200 100%); border: 1px solid var(--border-color); margin: 10px 0 6px; }
+        .vik-labels { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.9em; }
+        th, td { border: 1px solid var(--border-color); padding: 9px 12px; text-align: left; vertical-align: top; }
+        th { background: var(--bg-subtle); font-weight: 700; }
+        footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--border-color); font-size: 0.86rem; color: var(--text-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+        @media print { .top-toolbar { display: none !important; } body { padding: 0; background: #fff; color: #000; } .sheet { border: none; box-shadow: none; padding: 12mm 14mm; max-width: 100%; } }
+    </style>
+</head>
+<body data-theme="light" data-format="tech">
+    <div class="top-toolbar">
+        <div style="display:flex;align-items:center;gap:10px;">
+            <strong>🌱 Serie Predial · Paper 1a — xGemeloDigital Operativo 3D</strong>
+            <span style="color:#94a3b8;">:7777 ↔ 5E :7778</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div class="toolbar-group">
+                <button class="toolbar-btn active" id="btnLight" onclick="setTheme('light')">Claro</button>
+                <button class="toolbar-btn" id="btnDark" onclick="setTheme('dark')">Oscuro</button>
+            </div>
+            <div class="toolbar-group">
+                <button class="toolbar-btn active" id="btnTech" onclick="setFormat('tech')">Técnico</button>
+                <button class="toolbar-btn" id="btnEdit" onclick="setFormat('editorial')">Editorial</button>
+            </div>
+            <button class="toolbar-btn active" onclick="window.print()">🖨️ Imprimir / PDF</button>
+            <a class="toolbar-btn" href="/predio/landing.html">🏡 Taller Predial</a>
+            <a class="toolbar-btn" href="/predio/">🚜 Gemelo 3D</a>
+        </div>
+    </div>
+
+    <main class="sheet">
+        <div class="badge-row">
+            <span class="badge badge-emerald">Serie Predial · Paper 1a (v1.0)</span>
+            <span class="badge badge-amber">xGemeloDigital :7777 ↔ 5E :7778</span>
+            <span class="badge badge-emerald">Gemelo Operativo 3D · ADR-001 · SPIFFS WAL · FedAvg</span>
+        </div>
+
+        <h1>xGemeloDigital: Gemelo Digital Operativo 3D Intrapredial, Continuo Planta–Suelo (SPAC-Arquetipo) e Interacciones de Borde</h1>
+
+        <div class="meta-grid">
+            <div><strong>Autor:</strong> Daniel Santander Urrutia (AgroTech Lab Chile)</div>
+            <div><strong>Predio Ancla:</strong> Fundo Meniel (24.8 ha) · Living Lab Parral</div>
+            <div><strong>Contrato Vivo:</strong> <code>xagritwin_standard_contract_v1.0.json</code></div>
+            <div><strong>Taxonomía Oficial:</strong> Serie 5E (Papers 1–4) en <code>5E (:7778)</code> · Serie Predial (Papers 1a–1b) en <code>xGemeloDigital (:7777)</code></div>
+        </div>
+
+        <div class="callout">
+            <strong>Síntesis Unificada:</strong> Este documento fusiona la arquitectura operativa 3D intrapredial de <code>xGemeloDigital (:7777)</code> (desacople <code>ADR-001</code>, resiliencia rural <code>SPIFFS WAL + EKF</code>, aprendizaje federado <code>FedAvg</code>) con el motor biofísico del <strong>Continuo Planta–Suelo (SPAC-Arquetipo)</strong>: puente satelital desde <code>5°E (:7778)</code>, contraste in-situ vs. óptimo (<code>100%</code>), Memoria del Predio (Piso 0), <strong>Modo Laboratorio unificado</strong> (Botánico instantáneo + Suelo 365 días en <code>3.1–6.25 ms</code>) y motor de consorcios y bordes (<code>FluxLedger</code>, Piso 2).
+        </div>
+
+        <h2>Parte I · Principio de Desacople (5°E :7778 ↔ xGemeloDigital :7777)</h2>
+        <ul>
+            <li><strong>Separación de Responsabilidades (<code>ADR-001</code>):</strong> <code>5°E (:7778)</code> modela la cuenca satelital ($122.070\,\text{ha}$); <code>xGemeloDigital (:7777)</code> modela infraestructura, suelo y cultivos propios ($24.8\,\text{ha}$) recibiendo solo condiciones de borde vía <code>quintoElementoBridge.js</code>.</li>
+            <li><strong>Privacidad Productiva (Tenant vs. Common Core):</strong> Rendimientos, fertilización y manejo PRV permanecen locales en el fundo sin exponerse a nodos públicos.</li>
+            <li><strong>Resiliencia Rural Offline-First:</strong> Three.js servido localmente en <code>predio/vendor/</code>, Memoria del Predio en <code>IndexedDB WAL</code> y respaldo automático si <code>:7778</code> no está activo.</li>
+        </ul>
+
+        <h2>Parte II · Puente Satelital 5°E → 3D y Botánica Orgánica Real</h2>
+        <table>
+            <thead><tr><th>Endpoint 5°E (:7778)</th><th>Variables Consumidas</th><th>Función en xGemeloDigital (:7777)</th></tr></thead>
+            <tbody>
+                <tr><td><code>/api/sat/indices/summary</code></td><td>NDVI, NDRE, NDMI (<code>S2B_MSIL2A_LATEST_T18HYD</code>)</td><td>Vigor de copa, clorofila y turgencia por cuartel</td></tr>
+                <tr><td><code>/api/weather/full-168h</code></td><td>$T_{\text{air}}$ horaria, %RH, radiación, viento</td><td>Cálculo de VPD, $ET_0$ y $\Delta T = \text{LST} - T_{\text{air}}$</td></tr>
+                <tr><td><code>/api/simulation/frost</code></td><td>$T_{\text{skin}}$ y enfriamiento radiativo $R_{nl}$</td><td>Condiciones de borde térmico en vaguadas y borde hídrico</td></tr>
+            </tbody>
+        </table>
+        <p><code>BotanicalMeshFactory.js</code> construye cada especie con <em>Alpha-Cutout Botanical Leaf Cards</em> en filotaxis áurea ($137.5^\circ$), tallos <code>CatmullRomCurve3</code> y translucidez solar trasera, conectados vía <code>spectralMapper.js</code> a <code>uCanopyScale</code> (NDVI), <code>uChlorophyllShift</code> (NDRE: <code>#264628 → #7C9253 → #C4A24A</code>), <code>uWiltingBend</code> (NDMI/$\psi_m$) y <code>uTranspirationFlux</code> ($\Delta T$, estelas lagrangianas a 60 FPS).</p>
+
+        <h2>Parte III · Cubeta 3D (0–90 cm), Contraste 100%, Modo Laboratorio y FluxLedger</h2>
+        <p>Al abrir un cuartel, <code>InSceneIdentityBucket.js</code> extruye el prisma de 4 horizontes (<code>0–15</code>, <code>15–30</code>, <code>30–60</code>, <code>60–90 cm</code>) dentro de la misma escena Three.js. <code>SoilStationModal.js</code> compara contra el <strong>100% óptimo por especie</strong> (<code>predio/data/cropCatalogRegistry.json</code>) exhibiendo <strong>Vigor de Copa %</strong>, <strong>Clorofila %</strong> y <strong>Agua Útil %</strong>, junto al toggle <strong>👁️ Comparar 100%</strong> y el selector de suelo <strong>PBR Tierra ↔ Científica Crameri Vik (kPa)</strong>:</p>
+        <div class="vik-bar"></div>
+        <div class="vik-labels">
+            <span>0 kPa (#001260 · Anoxia)</span><span>-10 kPa (#2F66A0)</span><span>-25 kPa (#ECECE8 · CC)</span><span>-60 kPa (#C98552)</span><span>-120 kPa (#601200 · Severo)</span>
+        </div>
+
+        <ul>
+            <li><strong>Piso 0 — Memoria del Predio (<code>IndexedDB WAL</code>):</strong> Cosecha previa, rendimiento, textura y fecha (<strong>🟢 Sonda Física en Terreno</strong>); descuenta extracción N/P/K vía <code>parcel.history.saved</code>.</li>
+            <li><strong>Piso 1 — Modo Laboratorio Unificado (<code>#slot-right-sidebar</code>, 2 pestañas):</strong> (1) <em>Lab Botánico</em> instantáneo con 4 presets (<em>Óptimo</em>, <em>Sequía -110 kPa</em>, <em>Clorosis N</em>, <em>Anoxia -2 kPa</em>), toggle <strong>Pie de arado 25 cm (raíz en L)</strong> y 6 sliders (<code>GDD</code>, <code>NDVI</code>, <code>NDRE</code>, <code>NDMI</code>, <code>ψₘ</code>, <code>ΔT</code>) vía <code>AgriBus</code>; (2) <em>Suelo 365 días</em> en <code>spacWorker.js</code> (6 palancas físicas + salinidad $\psi_{\text{osm}} = -36\cdot\max(0,\text{CE}-0.5)$ + <em>scrubber</em> en <code>#slot-bottom-bar</code>), con botón <strong>↺ Volver a datos reales</strong>.</li>
+            <li><strong>Piso 2 — Consorcios y Condiciones de Borde (<code>fluxLedger.js</code>):</strong> Decaimiento exponencial $w_{\text{edge}}(d) = \exp(-1.7\,d/D_E)$, atenuación PAR Beer-Lambert, succión lateral, alelopatía 0–15 cm y fijación simbiótica de N ($\pm 25\%$).</li>
+        </ul>
+
+        <table>
+            <thead><tr><th>Escenario Verificado (Fundo Meniel)</th><th>Dist.</th><th>$w_{\text{edge}}$</th><th>PAR Dosel / Sotobosque</th><th>$\Delta$Agua Borde</th><th>Fijación N</th><th>Veredicto Operativo</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Caso 1:</strong> Tomate Tutorado + Arveja</td><td>—</td><td>0.000</td><td>5.800 / 2.436 Wh/m²</td><td>0.00 (Evap. ×0.78)</td><td>+35 kg/ha (±25%)</td><td>Sinergia activa: −22% evap., riesgo fúngico 15% (65% RH), aptitud 100/100.</td></tr>
+                <tr><td><strong>Caso 2A:</strong> Avellano + Borde Eucalipto + Shiitake</td><td><strong>8 m</strong></td><td>0.580</td><td>3.612 / 1.517 Wh/m²</td><td>−2.61 mm/día</td><td>0</td><td>Avellano cae a <strong>41/100</strong>; <strong>Shiitake Óptimo</strong> (1.517 Wh/m², viento 1.63 m/s).</td></tr>
+                <tr><td><strong>Caso 2B:</strong> Avellano + Borde Eucalipto + Shiitake</td><td><strong>25 m</strong></td><td>0.183</td><td>5.111 / 2.147 Wh/m²</td><td>−0.82 mm/día</td><td>0</td><td>Avellano recupera a <strong>81/100</strong>; Shiitake requiere más sombra (&gt;1.800 Wh/m²).</td></tr>
+            </tbody>
+        </table>
+
+        <div class="callout-amber">
+            <strong>Acople Piso 1 + Piso 2 (365 días en Web Worker):</strong> Con <code>borde_eucalipto</code> a $8\,\text{m}$ y pie de arado ($10\%$), $\psi_m$ al día 180 cae de <strong>−460.8 a −1.504.5 kPa</strong> y la biomasa de <strong>3.87 a 3.41 ton/ha (−11.9%)</strong>, resuelto en <strong>5.21 ms</strong>.
+        </div>
+
+        <h2>Parte IV · Resiliencia IoT Rural (SPIFFS WAL + EKF) y Aprendizaje Federado (FedAvg)</h2>
+        <p>Los nodos de campo almacenan tramas en <code>SPIFFS/LittleFS WAL</code> durante cortes de conectividad (hasta 48 h) y reconcilian con Kalman Extendido (<code>EKF</code>) rechazando derivas mecánicas ($|y_k| &gt; 12\%\,\text{VWC}$, <code>drift_flag</code>):</p>
+        $$\hat{\mathbf{x}}_{k|k} = \hat{\mathbf{x}}_{k|k-1} + \mathbf{K}_k \left(\mathbf{z}_k - \mathbf{H}\hat{\mathbf{x}}_{k|k-1}\right), \qquad W_{t+1} = \sum_{k=1}^K \frac{n_k}{n}\left(W_t - \eta \sum_{b \in \mathcal{B}_k} \nabla \ell(W_t; b)\right)$$
+        <p>La mejora cooperativa entre predios opera vía <code>FedAvg</code> sin exponer datos productivos crudos, mientras la prescripción local emplea <strong>PPO</strong> sobre el subrogado XGBoost de <strong>MONICA</strong> ($18\,\mu\text{s}$).</p>
+
+        <h2>Parte V · Matriz de Auditoría Verificada (<code>AUD-01..AUD-07</code> + Sentinel)</h2>
+        <table>
+            <thead><tr><th>ID</th><th>Criterio</th><th>Umbral</th><th>Medición Real Verificada</th><th>Estado</th></tr></thead>
+            <tbody>
+                <tr><td><code>AUD-01</code></td><td>Aislamiento (0 referencias Comunidad/Rewild)</td><td>0</td><td>0 referencias en <code>agritwin/predio/</code></td><td>✅ PASS</td></tr>
+                <tr><td><code>AUD-02</code></td><td>Botánica orgánica real (filotaxis 137.5°)</td><td>Alpha-cutout</td><td><code>BotanicalMeshFactory.js</code> + translucidez</td><td>✅ PASS</td></tr>
+                <tr><td><code>AUD-03</code></td><td>Escala Crameri Vik exacta en 5 paradas</td><td>0 a −120 kPa</td><td>5/5 paradas verificadas bit-a-bit</td><td>✅ PASS</td></tr>
+                <tr><td><code>AUD-04</code></td><td>Cómputo Soil Lab 365d en Web Worker</td><td>&lt; 20 ms</td><td><strong>3.1 – 6.25 ms</strong> (base y acoplado)</td><td>✅ PASS</td></tr>
+                <tr><td><code>AUD-05</code></td><td>Presupuesto poligonal Cubeta 3D (+ ref. 100%)</td><td>≤ 5.000 tris</td><td><strong>1.368 tris</strong> base (≈3.100 con comparador 100%)</td><td>✅ PASS</td></tr>
+                <tr><td><code>AUD-06</code></td><td>Latencia interactiva de apertura</td><td>&lt; 400 ms</td><td><strong>8.2 ms</strong> apertura Cubeta</td><td>✅ PASS</td></tr>
+                <tr><td><code>AUD-07</code></td><td>Ciclo de vida estricto <code>.dispose()</code></td><td>0 fugas WebGL</td><td><code>rootGroup === null</code> · geometrías liberadas</td><td>✅ PASS</td></tr>
+                <tr><td><code>SENTINEL</code></td><td>Contratos extremo-a-extremo <code>:7777 ↔ :7778</code></td><td>0 desconexiones</td><td><code>audit_contracts_5e_7777_7778.py</code> 100%</td><td>✅ PASS</td></tr>
+            </tbody>
+        </table>
+
+        <footer>
+            <span>Paper 4 Maestro Unificado (v1.0) · xGemeloDigital &amp; SPAC-Arquetipo</span>
+            <span>AgroTech Lab Chile · :7777 · 2026</span>
+        </footer>
+    </main>
+
+    <script>
+        function setTheme(t) {
+            document.body.setAttribute('data-theme', t);
+            document.getElementById('btnLight').classList.toggle('active', t === 'light');
+            document.getElementById('btnDark').classList.toggle('active', t === 'dark');
+        }
+        function setFormat(f) {
+            document.body.setAttribute('data-format', f);
+            document.getElementById('btnTech').classList.toggle('active', f === 'tech');
+            document.getElementById('btnEdit').classList.toggle('active', f === 'editorial');
+        }
+    </script>
+</body>
+</html>

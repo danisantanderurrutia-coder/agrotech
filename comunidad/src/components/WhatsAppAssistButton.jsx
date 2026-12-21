@@ -4,8 +4,8 @@ import { MessageCircle } from 'lucide-react';
 export default function WhatsAppAssistButton({ role }) {
   const text = encodeURIComponent(
     role === 'producer'
-      ? 'Hola Coordinador EcoHuerto, necesito ayuda para cargar mi cosecha semanal.'
-      : 'Hola Coordinador EcoHuerto, tengo una consulta sobre mi pedido colectivo en O’Higgins.'
+      ? 'Hola Coordinador BioMercado, necesito ayuda para cargar mi cosecha semanal.'
+      : 'Hola Coordinador BioMercado, tengo una consulta sobre mi pedido colectivo en O’Higgins.'
   );
   const href = `https://wa.me/56984123456?text=${text}`;
 

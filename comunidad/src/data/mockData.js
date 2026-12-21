@@ -1,4 +1,4 @@
-// Datos realistas del Marketplace Mayorista Digital Agroecológico de O'Higgins ("EcoHuerto")
+// Datos realistas del Marketplace Mayorista Digital Agroecológico de O'Higgins ("BioMercado")
 // Proyecto Innova Región O'Higgins — Agrícola Permacultura Integral SpA
 
 export const ROLES = [
@@ -415,7 +415,7 @@ export const NEWS_ITEMS = [
     excerpt:
       'Gracias a 58 ciclos semanales de compra colectiva entre Colchagua y Cachapoal, los predios AFC venden directo en San Fernando y Rancagua sin viajar a Santiago.',
     fullText:
-      'El balance trimestral de EcoHuerto confirma que el circuito corto regional evita 320 km ida y vuelta por ciclo frente al despacho tradicional hacia La Vega Central. Con el factor IPCC 2019 (0,25 kg CO₂/km), la red de 28 productores y 11 grupos de compra ya supera los 18.560 km y 4.640 kg de CO₂ evitados, reduciendo además entre 10% y 15% la merma post-cosecha gracias a la cosecha comprometida 72 horas antes.',
+      'El balance trimestral de BioMercado confirma que el circuito corto regional evita 320 km ida y vuelta por ciclo frente al despacho tradicional hacia La Vega Central. Con el factor IPCC 2019 (0,25 kg CO₂/km), la red de 28 productores y 11 grupos de compra ya supera los 18.560 km y 4.640 kg de CO₂ evitados, reduciendo además entre 10% y 15% la merma post-cosecha gracias a la cosecha comprometida 72 horas antes.',
     quote: '“Antes perdía cajones esperando precio en Santiago; hoy cosecho justo lo que mis vecinos ya pagaron en garantía.”',
     quoteAuthor: 'Rosa Morales · Huerto El Maitén, Quinta de Tilcoco',
     readTime: '3 min',
@@ -484,7 +484,7 @@ export const PANAL_HEXES = [
   { id: 'V-07', q: 2, r: -1, name: 'Santa Rosa Norte', areaHa: 46.5, crop: 'Hortalizas', waterFlow: 'Canal Derivado', fireStatus: 'Faja 45m OK', agreement: 'Flete compartido' },
   { id: 'V-08', q: 1, r: 1, name: 'Quilaimo Bajo', areaHa: 52.0, crop: 'Maíz & Poroto', waterFlow: 'Turno Vie', fireStatus: 'Pendiente roce', agreement: 'Deslinde Sur' },
   { id: 'V-09', q: -2, r: 1, name: 'Comité APR Valle', areaHa: 16.0, crop: 'Captación APR', waterFlow: '5 Pozos APR', fireStatus: 'Perímetro limpio', agreement: 'Agua potable' },
-  { id: 'V-10', q: -1, r: 2, name: 'Coop. Tierra Viva', areaHa: 72.6, crop: 'Centro Acopio', waterFlow: 'Red Mixta', fireStatus: 'Faja 45m OK', agreement: 'Hub EcoHuerto' },
+  { id: 'V-10', q: -1, r: 2, name: 'Coop. Tierra Viva', areaHa: 72.6, crop: 'Centro Acopio', waterFlow: 'Red Mixta', fireStatus: 'Faja 45m OK', agreement: 'Hub BioMercado' },
 ];
 
 export const MESA_SPRITES = [

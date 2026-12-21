@@ -126,7 +126,7 @@ export default function VecinosPanalView({ territoryContext }) {
               Mesa Rural &amp; El Panal Territorial
             </h2>
             <p className="text-xs sm:text-sm text-[#FAF8F5]/85 max-w-2xl">
-              Coordinación vecinal integrada a EcoHuerto: acuerdos de colindancia, fajas cortafuegos, turnos de agua y gobernanza cooperativa.
+              Coordinación vecinal integrada a BioMercado: acuerdos de colindancia, fajas cortafuegos, turnos de agua y gobernanza cooperativa.
             </p>
           </div>
         </div>
@@ -337,7 +337,7 @@ export default function VecinosPanalView({ territoryContext }) {
               rows={2}
               value={formState.notes}
               onChange={(e) => setFormState({ ...formState, notes: e.target.value })}
-              placeholder="Ej. Turno de riego, acceso de flete EcoHuerto, deslinde..."
+              placeholder="Ej. Turno de riego, acceso de flete BioMercado, deslinde..."
               className="w-full p-2.5 rounded-xl bg-[#FAF8F5] border border-[#1B4332]/20"
             />
           </div>

@@ -14,7 +14,7 @@ La antigua base monolítica `agritwin-app` fue separada en dos productos privado
 | **`:7777`** | **Selector de Productos** (`launcher.html`) + **xGemeloDigital** (`/gemelo/`, `/predio/`) | `agritwin/` | 🔒 Privado (`.gitignore`, no publicar) |
 | **`:7778`** | **5E Quinto Elemento** (Visor Satelital de Cuenca · 122.070 ha) | `quinto-elemento/` | 🔒 Repo Privado (`quinto-elemento`, ignorado en `origin`) |
 | **`:7779`** | **Rewild · Suelo & Biodiversidad** (GoWild, calicatas, cámaras trampa) | `rewild/` | 🌐 Público (`origin/main`) |
-| **`:7780`** | **Comunidad & Vecinos** (Mesa de acuerdos, cortafuegos, agua común) | `comunidad/` | 🌐 Público (`origin/main`) |
+| **`:7780`** | **BioMercado** (Marketplace agroecológico + Mesa & Panal vecinal) | `comunidad/` | 🌐 Público (`origin/main`) |
 | **Web / `:1115`** | **Wetland Monitor** (Gemelo digital y monitoreo de humedales) | `wetland-digital-twin/` | 🌿 Producto Independiente (`wetland-monitor`) |
 | **`:7781`** | **AgriTwin VSD** (Visual Studio Diagnostics / Laboratorio UX Ciberfísica) | `agritwin-vsd/` | 🔒 Privado (`.gitignore`, no publicar) |
 

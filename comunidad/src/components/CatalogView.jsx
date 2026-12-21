@@ -476,7 +476,7 @@ export default function CatalogView({
             <span className="line-through">{formatShortClp(cartSummary.totalSuper)}</span>
           </div>
           <div className="flex justify-between text-base font-extrabold text-[#1B4332] pt-2 border-t border-[#1B4332]/10">
-            <span>Total EcoHuerto</span>
+            <span>Total BioMercado</span>
             <span>{formatShortClp(cartSummary.totalEco)}</span>
           </div>
           {cartSummary.saved > 0 && (

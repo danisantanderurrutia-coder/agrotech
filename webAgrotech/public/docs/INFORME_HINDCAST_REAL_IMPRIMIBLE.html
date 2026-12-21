@@ -3,13 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Informe de Auditoría Retrospectiva Ciega de Incendios (Santa Juana · Viña · Bullileo) • AgriTwin v3.1.0</title>
+    <title>Paper 2 · Auditoría Retrospectiva Ciega de Incendios (Santa Juana · Viña · Bullileo) • 5E Quinto Elemento</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <script>
+        function runKaTeXRender() {
+            if (typeof renderMathInElement === "function") {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        {left: "$$", right: "$$", display: true},
+                        {left: "\\[", right: "\\]", display: true},
+                        {left: "$", right: "$", display: false},
+                        {left: "\\(", right: "\\)", display: false}
+                    ],
+                    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
+                    throwOnError: false,
+                    errorColor: "#ef4444"
+                });
+                return true;
+            }
+            return false;
+        }
+        document.addEventListener("DOMContentLoaded", function() {
+            var retries = 0;
+            function initKaTeX() {
+                if (!runKaTeXRender() && retries < 80) {
+                    retries++;
+                    setTimeout(initKaTeX, 60);
+                }
+            }
+            initKaTeX();
+        });
+        window.addEventListener("load", runKaTeXRender);
+    </script>
     <style>
         :root {
             --bg-page: #f6f5f0;
@@ -202,6 +232,23 @@
             line-height: 1.5;
         }
 
+        /* Renderizado KaTeX visible y de alto contraste */
+        .katex {
+            font-size: 1.05em;
+            color: var(--text-main);
+        }
+        .katex-display {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin: 18px 0 !important;
+            overflow-x: auto;
+            overflow-y: hidden;
+            color: var(--text-main);
+        }
+
         @media print {
             body { background: #ffffff !important; color: #000000 !important; padding: 0; }
             .top-toolbar { display: none !important; }
@@ -219,8 +266,8 @@
         <div style="display:flex; align-items:center; gap:10px;">
             <span style="font-size:16px;">🔥⚖️</span>
             <div>
-                <strong style="display:block; font-size:12.5px;">Informe de Auditoría Retrospectiva Ciega (Blind Hindcast)</strong>
-                <span style="color:#94a3b8; font-size:10.5px; font-family:'JetBrains Mono',monospace;">Zero-Leakage Time-Machine • Santa Juana 2023 &amp; Viña del Mar 2024</span>
+                <strong style="display:block; font-size:12.5px;">5E Quinto Elemento · Paper 2 — Auditoría Retrospectiva Ciega de Incendios</strong>
+                <span style="color:#94a3b8; font-size:10.5px; font-family:'JetBrains Mono',monospace;">Serie 5E · Riesgo 1 · Zero-Leakage Time-Machine • Santa Juana 2023 &amp; Viña del Mar 2024</span>
             </div>
         </div>
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
@@ -255,6 +302,10 @@
         <div class="callout">
             <strong>Principio de Veracidad Epistemológica (Cero Filtración de Futuro / <em>No Data Leakage</em>):</strong><br>
             Para que una comparación histórica sea científicamente honesta y confiable ante auditores, aseguradoras y comunidades, <strong>el modelo de riesgo jamás debe estar informado del perímetro quemado real</strong>. En AgriTwin, cuando la máquina del tiempo se posiciona en el <strong>1 de febrero de 2023</strong> (Santa Juana) o en el <strong>1 de febrero de 2024</strong> (Viña del Mar), el motor recibe exclusivamente: (1) la lluvia acumulada en los 90 días previos, (2) el mosaico satelital Sentinel-2 tomado <em>antes</em> del incendio, (3) la topografía Copernicus DEM de 30 m y (4) el flujo horario de viento, temperatura y humedad relativa de ERA5. La cicatriz real post-incendio ($\text{dNBR}$) se mantiene sellada y solo se superpone al final para medir el grado de acierto y declarar con transparencia los límites físicos del modelo.
+        </div>
+
+        <div class="callout" style="margin-top:10px;border-left-color:#0f766e;">
+            <strong>Alcance de Producto (5E Quinto Elemento vs. xGemeloDigital):</strong> Este hindcast de incendios WUI (Rothermel + FWI + dNBR) pertenece a la física de cuenca de <strong>5E Quinto Elemento</strong> (Serie 5E · Paper 2). Cualquier referencia a fajas de hidratación o infraestructura <em>Keyline</em> se mantiene como evidencia física general; el diseño y gestión predial de obras Keyline reside en <strong>xGemeloDigital</strong> (Serie Predial · Paper 1a).
         </div>
 
         <h2>1. Arquitectura de 4 Etapas de los Casos de Estudio en AgriTwin</h2>
@@ -597,15 +648,15 @@
                 <tr>
                     <td><strong>FASE 1: T - 24 HORAS</strong><br><span style="font-size:0.85em; color:var(--accent); font-weight:600;">Alerta Previa &amp; Viento Puelche</span></td>
                     <td>
-                        • Día soleado y seco (.8\,^\circ	ext{C}$).<br>
-                        • Viento Puelche cálido bajando de los Andes (	ext{--}42	ext{ km/h}$).<br>
+                        • Día soleado y seco ($35.8\,^\circ\text{C}$).<br>
+                        • Viento Puelche cálido bajando de los Andes ($38\text{--}42\text{ km/h}$).<br>
                         • Sotobosque alcanzó contenido de humedad crítico ($< 6\%$).<br>
                         • Comunidades agrícolas sin alerta temprana focalizada.
                     </td>
                     <td>
-                        🚨 <strong>HUD en Alerta Piro-Meteorológica ROJA</strong> ($	ext{FWI} = 68$ - Peligro Crítico).<br>
-                        • Partículas vectorizadas bajando de la cordillera a 	ext{ km/h}$ y encajonándose en la garganta del estero.<br>
-                        • Meso-Hexágonos H3 (<em>Surrogate RL</em> \,\mu	ext{s}$) + Sentinel-2 NDMI marcan deshidratación crítica en el anillo vecinal de 	ext{ km}$.<br>
+                        🚨 <strong>HUD en Alerta Piro-Meteorológica ROJA</strong> ($\text{FWI} = 68$ - Peligro Crítico).<br>
+                        • Partículas vectorizadas bajando de la cordillera a $40\text{ km/h}$ y encajonándose en la garganta del estero.<br>
+                        • Meso-Hexágonos H3 (<em>Surrogate RL</em> $18\,\mu\text{s}$) + Sentinel-2 NDMI marcan deshidratación crítica en el anillo vecinal de $5\text{ km}$.<br>
                         • <strong>Directiva C2 preventiva a los 9 predios vecinos:</strong> <em>"Ventana Puelche activa: precarga de tranques Keyline".</em>
                     </td>
                 </tr>
@@ -617,21 +668,21 @@
                         • Evacuación reactiva tardía de maquinarias agrícolas.
                     </td>
                     <td>
-                        • Al ingresar el foco térmico (NASA FIRMS VIIRS 	ext{ m}$), el motor Rothermel-Huygens proyecta la envolvente hacia el WSW.<br>
-                        • <strong>HUD indica:</strong> Tasa de avance  = 15.6	ext{ m/min}$ | Longitud de llama: .8	ext{ m}$.<br>
-                        • <strong>Cono de Amenaza Inversa</strong> calcula arribo a cuarteles agrícolas en $	ext{ETA} = 1	ext{ h } 24	ext{ min}$ (pavesas Albini a 	ext{ m}$ de alcance balístico).
+                        • Al ingresar el foco térmico (NASA FIRMS VIIRS $375\text{ m}$), el motor Rothermel-Huygens proyecta la envolvente hacia el WSW.<br>
+                        • <strong>HUD indica:</strong> Tasa de avance $R = 15.6\text{ m/min}$ | Longitud de llama: $4.8\text{ m}$.<br>
+                        • <strong>Cono de Amenaza Inversa</strong> calcula arribo a cuarteles agrícolas en $\text{ETA} = 1\text{ h } 24\text{ min}$ (pavesas Albini a $580\text{ m}$ de alcance balístico).
                     </td>
                 </tr>
                 <tr>
                     <td><strong>FASE 3: T + 8 HORAS</strong><br><span style="font-size:0.85em; color:var(--accent-secondary); font-weight:600;">Salto de Estero vs Faja Keyline</span></td>
                     <td>
-                        • Pavesas saltaron el estero a 	ext{ m}$; se quemaron .5	ext{ ha}$ de matorral y pino.<br>
+                        • Pavesas saltaron el estero a $500\text{ m}$; se quemaron $348.5\text{ ha}$ de matorral y pino.<br>
                         • Daño severo en cercos y cintas de riego en predios sin fajas amortiguadoras.
                     </td>
                     <td>
-                        • Operador Albini: (	ext{spotting}) = 84\%$ sobre estero sin manejo.<br>
-                        • <strong>Predicción ciega:</strong> .0	ext{ ha}$ ($	ext{IoU} = 74.3\%$, $	ext{Dice} = 0.852$).<br>
-                        • <strong>Escenario con Faja Viva Keyline 45m</strong> (Richards 1D $\psi$ óptimo en 5 estratos): deprime $ a .2	ext{ m/min}$ y reduce el área quemada potencial en un 569X54.8\%$.
+                        • Operador Albini: $P(\text{spotting}) = 84\%$ sobre estero sin manejo.<br>
+                        • <strong>Predicción ciega:</strong> $362.0\text{ ha}$ ($\text{IoU} = 74.3\%$, $\text{Dice} = 0.852$).<br>
+                        • <strong>Escenario con Faja Viva Keyline 45m</strong> (Richards 1D $\psi$ óptimo en 5 estratos): deprime $R$ a $1.2\text{ m/min}$ y reduce el área quemada potencial en un $-54.8\%$.
                     </td>
                 </tr>
             </tbody>
@@ -651,27 +702,27 @@
             <tbody>
                 <tr>
                     <td><strong>Superficie Quemada Total</strong></td>
-                    <td>.0	ext{ ha}$ (envolvente combinada Rothermel + Albini).</td>
-                    <td>.5	ext{ ha}$ (perímetro oficial CONAF / Sentinel-2 dNBR).</td>
-                    <td><strong>$	ext{IoU} = 74.3\%$</strong> | $	ext{Dice} = 0.852$ (Sobreestimación conservadora del 0.8\%$ en flancos).</td>
+                    <td>$362.0\text{ ha}$ (envolvente combinada Rothermel + Albini).</td>
+                    <td>$348.5\text{ ha}$ (perímetro oficial CONAF / Sentinel-2 dNBR).</td>
+                    <td><strong>$\text{IoU} = 74.3\%$</strong> | $\text{Dice} = 0.852$ (Sobreestimación conservadora del $+3.8\%$ en flancos).</td>
                 </tr>
                 <tr>
                     <td><strong>Dirección del Eje de Máximo Avance</strong></td>
-                    <td>^\circ$ (WSW) guiado por canalización en cañón fluvial.</td>
-                    <td>^\circ$ (WSW) registrado por brigadas terrestres.</td>
+                    <td>$245^\circ$ (WSW) guiado por canalización en cañón fluvial.</td>
+                    <td>$248^\circ$ (WSW) registrado por brigadas terrestres.</td>
                     <td><strong>Desviación angular $< 5^\circ$</strong> (Excelente alineación micro-topográfica DEM 30 m).</td>
                 </tr>
                 <tr>
                     <td><strong>Velocidad del Frente en Sotavento</strong></td>
-                    <td>.6	ext{ m/min}$ (zsh.94	ext{ km/h}$).</td>
-                    <td>	ext{--}18	ext{ m/min}$ reportado en bitácora de combate.</td>
-                    <td><strong>Concordancia dentro del intervalo de confianza del \%$</strong>.</td>
+                    <td>$15.6\text{ m/min}$ ($0.94\text{ km/h}$).</td>
+                    <td>$14\text{--}18\text{ m/min}$ reportado en bitácora de combate.</td>
+                    <td><strong>Concordancia dentro del intervalo de confianza del $95\%$</strong>.</td>
                 </tr>
                 <tr>
                     <td><strong>Alcance Máximo de Salto de Pavesas</strong></td>
-                    <td>	ext{ m}$ (modelo estocástico Albini para corteza de pino).</td>
-                    <td>Foco secundario observado a 	ext{--}550	ext{ m}$ cruzando el río.</td>
-                    <td><strong>Validación balística confirmada</strong> ((	ext{spotting}) = 84\%$ sin faja vs .7\%$ con faja Keyline hidratada).</td>
+                    <td>$580\text{ m}$ (modelo estocástico Albini para corteza de pino).</td>
+                    <td>Foco secundario observado a $480\text{--}550\text{ m}$ cruzando el río.</td>
+                    <td><strong>Validación balística confirmada</strong> ($P(\text{spotting}) = 84\%$ sin faja vs $18.7\%$ con faja Keyline hidratada).</td>
                 </tr>
             </tbody>
         </table>
@@ -762,13 +813,13 @@ done
             <div style="background:var(--bg-subtle); border-left:4px solid #ef4444; border-radius:8px; padding:16px;">
                 <strong style="color:#b91c1c; font-size:1.05em;">1. Retroalimentación Piro-Convectiva Propia (pyroCb)</strong>
                 <p style="font-size:0.92em; color:var(--text-main); margin:8px 0 0 0; line-height:1.5;">
-                    AgriTwin modela el viento como campo atmosférico externo corregido por relieve ($ec{u}_{10}$). En tormentas extremas ( > 10.000	ext{ kW/m}$), el pirocúmulo crea su propia baja presión y colapsos convectivos (<em>downbursts</em>) que demandan modelos de fluidos acoplados (WRF-SFIRE).
+                    AgriTwin modela el viento como campo atmosférico externo corregido por relieve ($\vec{u}_{10}$). En tormentas extremas ($I_B > 10.000\text{ kW/m}$), el pirocúmulo crea su propia baja presión y colapsos convectivos (<em>downbursts</em>) que demandan modelos de fluidos acoplados (WRF-SFIRE).
                 </p>
             </div>
             <div style="background:var(--bg-subtle); border-left:4px solid #f59e0b; border-radius:8px; padding:16px;">
                 <strong style="color:#d97706; font-size:1.05em;">2. Combustión Latente de Madera Muerta Gruesa (100–1000 h)</strong>
                 <p style="font-size:0.92em; color:var(--text-main); margin:8px 0 0 0; line-height:1.5;">
-                    El modelo resuelve el combustible fino muerto ($) y foliar vivo ($). Tocones y troncos caídos retienen calor incandescente sin llama durante días tras el paso del frente, pudiendo generar rebrotes tardíos ante ráfagas secas.
+                    El modelo resuelve el combustible fino muerto ($M_{1\text{h}}$) y foliar vivo ($M_{\text{live}}$). Tocones y troncos caídos retienen calor incandescente sin llama durante días tras el paso del frente, pudiendo generar rebrotes tardíos ante ráfagas secas.
                 </p>
             </div>
             <div style="background:var(--bg-subtle); border-left:4px solid #6366f1; border-radius:8px; padding:16px;">
@@ -780,7 +831,7 @@ done
             <div style="background:var(--bg-subtle); border-left:4px solid #64748b; border-radius:8px; padding:16px;">
                 <strong style="color:#334155; font-size:1.05em;">4. Igniciones Antrópicas y Líneas Eléctricas Rurales</strong>
                 <p style="font-size:0.92em; color:var(--text-main); margin:8px 0 0 0; line-height:1.5;">
-                    El gemelo calcula la física de propagación y el Cono de Amenaza Inversa ($\Omega_{	ext{amenaza}}$), pero no predice la acción intencional humana ni fallas mecánicas de tendidos de media tensión sin sensores de arco integrados en la red eléctrica.
+                    El gemelo calcula la física de propagación y el Cono de Amenaza Inversa ($\Omega_{\text{amenaza}}$), pero no predice la acción intencional humana ni fallas mecánicas de tendidos de media tensión sin sensores de arco integrados en la red eléctrica.
                 </p>
             </div>
         </div>

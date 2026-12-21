@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { ROLES } from '../data/mockData';
 import { UI_TEXT } from '../data/i18n';
-import EcoHuertoLogo from './EcoHuertoLogo';
+import BioMercadoLogo from './BioMercadoLogo';
 
 const NAV_ITEMS = [
   { id: 'catalog', icon: Sprout },
@@ -63,10 +63,10 @@ export default function Sidebar({
 
           <div className="pt-1">
             <div className="flex items-center gap-2.5">
-              <EcoHuertoLogo className="w-10 h-10 shrink-0 shadow-sm" />
+              <BioMercadoLogo className="w-10 h-10 shrink-0 shadow-sm" />
               <div>
                 <h1 className="text-lg font-extrabold tracking-tight leading-tight">
-                  EcoHuerto
+                  BioMercado
                 </h1>
                 <p className="text-xs text-[#FAF8F5]/75">
                   {t.subtitle}

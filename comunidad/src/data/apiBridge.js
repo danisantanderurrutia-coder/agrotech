@@ -45,7 +45,7 @@ export async function fetchNeighborNotes() {
     // Fallback local
   }
   try {
-    return JSON.parse(localStorage.getItem('ecohuerto_vecinos_notes') || '{}');
+    return JSON.parse(localStorage.getItem('biomercado_vecinos_notes') || '{}');
   } catch {
     return {};
   }
@@ -53,9 +53,9 @@ export async function fetchNeighborNotes() {
 
 export async function saveNeighborNote(parcelId, payload) {
   try {
-    const existing = JSON.parse(localStorage.getItem('ecohuerto_vecinos_notes') || '{}');
+    const existing = JSON.parse(localStorage.getItem('biomercado_vecinos_notes') || '{}');
     existing[parcelId] = payload;
-    localStorage.setItem('ecohuerto_vecinos_notes', JSON.stringify(existing));
+    localStorage.setItem('biomercado_vecinos_notes', JSON.stringify(existing));
   } catch {
     // ignore storage errors
   }

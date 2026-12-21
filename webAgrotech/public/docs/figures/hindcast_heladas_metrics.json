@@ -1,0 +1,312 @@
+{
+  "total_hourly_records": 1728,
+  "nocturnal_records": 936,
+  "episodes": {
+    "SEP_2013": {
+      "label": "Gran Helada Sep 2013",
+      "start": "2013-09-16",
+      "end": "2013-09-20",
+      "mean_vwc": 0.235,
+      "mean_inertia": 0.977,
+      "mean_soil_mod_c": -0.04,
+      "mean_eta_day_mm": 3.06,
+      "min_t_obs_c": -7.52,
+      "min_t_era5_c": -4.7,
+      "min_t_5e_c": -7.51,
+      "min_tw_5e_c": -8.15,
+      "metrics_0c": {
+        "era5_flat": {
+          "n": 260,
+          "rmse_c": 2.21,
+          "mae_c": 1.93,
+          "bias_c": 1.92,
+          "hits": 37,
+          "misses": 47,
+          "false_alarms": 0,
+          "correct_negatives": 176,
+          "pod": 0.44,
+          "far": 0.0,
+          "csi": 0.44,
+          "brier": 0.14
+        },
+        "rad_1d": {
+          "n": 260,
+          "rmse_c": 0.64,
+          "mae_c": 0.5,
+          "bias_c": -0.02,
+          "hits": 80,
+          "misses": 4,
+          "false_alarms": 5,
+          "correct_negatives": 171,
+          "pod": 0.952,
+          "far": 0.059,
+          "csi": 0.899,
+          "brier": 0.026
+        },
+        "model_5e_h3": {
+          "n": 260,
+          "rmse_c": 0.73,
+          "mae_c": 0.58,
+          "bias_c": -0.47,
+          "hits": 84,
+          "misses": 0,
+          "false_alarms": 10,
+          "correct_negatives": 166,
+          "pod": 1.0,
+          "far": 0.106,
+          "csi": 0.894,
+          "brier": 0.033
+        }
+      }
+    },
+    "SEP_2022": {
+      "label": "Helada Primaveral Sep 2022",
+      "start": "2022-09-17",
+      "end": "2022-09-21",
+      "mean_vwc": 0.303,
+      "mean_inertia": 1.084,
+      "mean_soil_mod_c": 0.14,
+      "mean_eta_day_mm": 3.4,
+      "min_t_obs_c": -3.61,
+      "min_t_era5_c": 0.1,
+      "min_t_5e_c": -3.01,
+      "min_tw_5e_c": -4.63,
+      "metrics_0c": {
+        "era5_flat": {
+          "n": 260,
+          "rmse_c": 1.44,
+          "mae_c": 1.15,
+          "bias_c": 1.13,
+          "hits": 0,
+          "misses": 24,
+          "false_alarms": 0,
+          "correct_negatives": 236,
+          "pod": 0.0,
+          "far": 0.0,
+          "csi": 0.0,
+          "brier": 0.06
+        },
+        "rad_1d": {
+          "n": 260,
+          "rmse_c": 0.55,
+          "mae_c": 0.44,
+          "bias_c": -0.17,
+          "hits": 23,
+          "misses": 1,
+          "false_alarms": 3,
+          "correct_negatives": 233,
+          "pod": 0.958,
+          "far": 0.115,
+          "csi": 0.852,
+          "brier": 0.016
+        },
+        "model_5e_h3": {
+          "n": 260,
+          "rmse_c": 0.54,
+          "mae_c": 0.44,
+          "bias_c": -0.2,
+          "hits": 24,
+          "misses": 0,
+          "false_alarms": 3,
+          "correct_negatives": 233,
+          "pod": 1.0,
+          "far": 0.111,
+          "csi": 0.889,
+          "brier": 0.017
+        }
+      }
+    },
+    "SEP_2023": {
+      "label": "Helada Post-Lluvias Sep 2023",
+      "start": "2023-09-12",
+      "end": "2023-09-19",
+      "mean_vwc": 0.418,
+      "mean_inertia": 1.255,
+      "mean_soil_mod_c": 0.42,
+      "mean_eta_day_mm": 3.33,
+      "min_t_obs_c": -0.83,
+      "min_t_era5_c": 1.0,
+      "min_t_5e_c": -1.42,
+      "min_tw_5e_c": -3.85,
+      "metrics_0c": {
+        "era5_flat": {
+          "n": 416,
+          "rmse_c": 1.13,
+          "mae_c": 0.88,
+          "bias_c": 0.84,
+          "hits": 0,
+          "misses": 8,
+          "false_alarms": 0,
+          "correct_negatives": 408,
+          "pod": 0.0,
+          "far": 0.0,
+          "csi": 0.0,
+          "brier": 0.017
+        },
+        "rad_1d": {
+          "n": 416,
+          "rmse_c": 0.75,
+          "mae_c": 0.59,
+          "bias_c": -0.3,
+          "hits": 7,
+          "misses": 1,
+          "false_alarms": 12,
+          "correct_negatives": 396,
+          "pod": 0.875,
+          "far": 0.632,
+          "csi": 0.35,
+          "brier": 0.022
+        },
+        "model_5e_h3": {
+          "n": 416,
+          "rmse_c": 0.68,
+          "mae_c": 0.55,
+          "bias_c": 0.04,
+          "hits": 7,
+          "misses": 1,
+          "false_alarms": 10,
+          "correct_negatives": 398,
+          "pod": 0.875,
+          "far": 0.588,
+          "csi": 0.389,
+          "brier": 0.019
+        }
+      }
+    }
+  },
+  "stations": {
+    "PARRAL_BAJO": {
+      "name": "Parral / Retiro (Vaguada)",
+      "hand_m": 2.4,
+      "elev_m": 162,
+      "mean_cad_delta_c": -0.52,
+      "min_t_obs_c": -4.74,
+      "min_t_era5_c": -1.6,
+      "min_t_5e_c": -4.55,
+      "rmse_era5": 1.81,
+      "rmse_5e": 0.65
+    },
+    "LONGAVI_VALLE": {
+      "name": "Longaví Sur (Fondo Valle)",
+      "hand_m": 4.2,
+      "elev_m": 195,
+      "mean_cad_delta_c": -0.5,
+      "min_t_obs_c": -4.09,
+      "min_t_era5_c": -0.9,
+      "min_t_5e_c": -4.35,
+      "rmse_era5": 1.68,
+      "rmse_5e": 0.67
+    },
+    "LINARES_LLANO": {
+      "name": "Linares (Llano Aluvial)",
+      "hand_m": 9.8,
+      "elev_m": 168,
+      "mean_cad_delta_c": -0.16,
+      "min_t_obs_c": -3.97,
+      "min_t_era5_c": -1.3,
+      "min_t_5e_c": -4.04,
+      "rmse_era5": 1.55,
+      "rmse_5e": 0.58
+    },
+    "ANCOA_LOMA": {
+      "name": "Precordillera Ancoa (Ladera)",
+      "hand_m": 28.5,
+      "elev_m": 415,
+      "mean_cad_delta_c": 0.25,
+      "min_t_obs_c": -7.52,
+      "min_t_era5_c": -4.7,
+      "min_t_5e_c": -7.51,
+      "rmse_era5": 1.21,
+      "rmse_5e": 0.73
+    }
+  },
+  "global_0c": {
+    "era5_flat": {
+      "n": 936,
+      "rmse_c": 1.58,
+      "mae_c": 1.25,
+      "bias_c": 1.22,
+      "hits": 37,
+      "misses": 79,
+      "false_alarms": 0,
+      "correct_negatives": 820,
+      "pod": 0.319,
+      "far": 0.0,
+      "csi": 0.319,
+      "brier": 0.063
+    },
+    "rad_1d": {
+      "n": 936,
+      "rmse_c": 0.67,
+      "mae_c": 0.52,
+      "bias_c": -0.18,
+      "hits": 110,
+      "misses": 6,
+      "false_alarms": 20,
+      "correct_negatives": 800,
+      "pod": 0.948,
+      "far": 0.154,
+      "csi": 0.809,
+      "brier": 0.022
+    },
+    "model_5e_h3": {
+      "n": 936,
+      "rmse_c": 0.66,
+      "mae_c": 0.53,
+      "bias_c": -0.17,
+      "hits": 115,
+      "misses": 1,
+      "false_alarms": 23,
+      "correct_negatives": 797,
+      "pod": 0.991,
+      "far": 0.167,
+      "csi": 0.827,
+      "brier": 0.022
+    }
+  },
+  "global_lt50": {
+    "era5_flat": {
+      "n": 936,
+      "rmse_c": 1.58,
+      "mae_c": 1.25,
+      "bias_c": 1.22,
+      "hits": 10,
+      "misses": 44,
+      "false_alarms": 0,
+      "correct_negatives": 882,
+      "pod": 0.185,
+      "far": 0.0,
+      "csi": 0.185,
+      "brier": 0.037
+    },
+    "rad_1d": {
+      "n": 936,
+      "rmse_c": 0.67,
+      "mae_c": 0.52,
+      "bias_c": -0.18,
+      "hits": 49,
+      "misses": 5,
+      "false_alarms": 8,
+      "correct_negatives": 874,
+      "pod": 0.907,
+      "far": 0.14,
+      "csi": 0.79,
+      "brier": 0.014
+    },
+    "model_5e_h3": {
+      "n": 936,
+      "rmse_c": 0.66,
+      "mae_c": 0.53,
+      "bias_c": -0.17,
+      "hits": 54,
+      "misses": 0,
+      "false_alarms": 21,
+      "correct_negatives": 861,
+      "pod": 1.0,
+      "far": 0.28,
+      "csi": 0.72,
+      "brier": 0.015
+    }
+  },
+  "skill_score_rmse_pct": 58.2
+}
