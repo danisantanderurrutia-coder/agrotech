@@ -4,7 +4,7 @@ import {
   ShieldAlert, Thermometer, Radio, Activity, Globe, Leaf, FileText, Zap, Award 
 } from 'lucide-react';
 import { KiotTelemetrySimulator } from './KiotTelemetrySimulator';
-import { QuintoElementoMorphIcon } from './QuintoElementoMorphIcon';
+import { resolveAsset } from '../utils/assets';
 import { InteractiveRewildMapper } from './InteractiveRewildMapper';
 import { HeroSection } from './HeroSection';
 import { BlackBoxAndSolutionsSection } from './BlackBoxAndSolutionsSection';
@@ -36,13 +36,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenPitchDeck, onNav
       <section className="max-w-7xl mx-auto px-4 lg:px-8 space-y-8">
         <div className="space-y-3 text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-sans font-bold">
-            <span>Arquitectura Oficial en 3 Fases · Separación de Mundos (xNombre)</span>
+            <span>Arquitectura Oficial en 3 Fases · Separación de Mundos</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B2519]">
             Dos Mundos Separados, <span className="text-emerald-700">Un Puente Ecológico</span>
           </h2>
           <p className="text-slate-600 text-base font-serif">
-            Separamos el simulador satelital territorial (<strong>xVisorSatelital</strong>) del gemelo operativo vivo del predio (<strong>xGemeloDigital</strong> / <em>xAgriTwin</em>), unidos por <strong>xEcosystemMonitor</strong>. Todo parte gratis en WhatsApp con <strong>xAgroAlerta</strong>.
+            Separamos el simulador satelital territorial (<strong>5°E · Quinto Elemento</strong>) del gemelo digital operativo 3D del predio (<strong>AgriTwin</strong>), unidos por <strong>xEcosystemMonitor</strong>. Todo parte gratis en WhatsApp con <strong>xAgroAlerta</strong>.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-2 pt-2 text-[11px] font-mono text-slate-600">
@@ -92,26 +92,31 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenPitchDeck, onNav
             </div>
           </div>
 
-          {/* Card 2: 2. 5°E · Quinto Elemento (ex-xVisorSatelital) */}
+          {/* Card 2: 2. 5°E · Quinto Elemento */}
           <div className="glass-panel p-6 rounded-2xl border-2 border-cyan-500/40 hover:border-cyan-500 transition-all space-y-4 flex flex-col justify-between group shadow-sm bg-white">
             <div className="space-y-3">
               <div className="flex items-center justify-between font-mono text-xs">
-                <span className="px-2.5 py-1 rounded bg-cyan-50 text-cyan-900 font-bold border border-cyan-300">
+                <span className="px-2.5 py-1 rounded bg-cyan-50 text-cyan-900 font-bold border border-cyan-300 whitespace-nowrap">
                   5°E • 4 ELEMENTOS
                 </span>
-                <span className="text-amber-700 font-bold">Identidad en definición</span>
+                <span className="text-cyan-800 font-bold whitespace-nowrap">Cuenca · 122.070 ha</span>
               </div>
 
-              <div className="pt-1">
-                <QuintoElementoMorphIcon size="sm" variant="light" showStatusPill interactive />
+              <div className="flex items-center gap-3 pt-1">
+                <div className="w-11 h-11 rounded-xl overflow-hidden border border-cyan-500/40 bg-[#05111B] shrink-0 shadow-sm">
+                  <img
+                    src={resolveAsset('./assets/5e-logos/logo-01.jpg')}
+                    alt="5°E Quinto Elemento"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <h3 className="text-xl font-bold text-slate-900 group-hover:text-cyan-700 transition-colors">
+                  2. 5°E · Quinto Elemento
+                </h3>
               </div>
-
-              <h3 className="text-xl font-bold text-slate-900 group-hover:text-cyan-700 transition-colors">
-                2. 5°E · Quinto Elemento
-              </h3>
 
               <p className="text-xs text-slate-600 font-serif leading-relaxed">
-                Simulador satelital territorial multiamenaza separado del predio (ex-<em>xVisorSatelital</em>): <strong>Agua</strong> (caudales/inundación), <strong>Fuego</strong> (Piro-Vórtice WUI), <strong>Aire</strong> (Puelche/heladas) y <strong>Tierra</strong> (suelos MONICA + DestinE).
+                Inteligencia satelital territorial de cuenca (puertas afuera del predio): <strong>Agua</strong> (caudales/inundación), <strong>Fuego</strong> (Piro-Vórtice WUI), <strong>Aire</strong> (Puelche/heladas) y <strong>Tierra</strong> (suelos MONICA + DestinE), más el 5° Elemento de gobernanza.
               </p>
             </div>
 
@@ -135,22 +140,22 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenPitchDeck, onNav
             </div>
           </div>
 
-          {/* Card 3: 3. xGemeloDigital (xAgriTwin) */}
+          {/* Card 3: 3. AgriTwin (Gemelo Digital 3D) */}
           <div className="glass-panel p-6 rounded-2xl border border-slate-200 hover:border-emerald-600/50 transition-all space-y-4 flex flex-col justify-between group shadow-sm bg-white">
             <div className="space-y-3">
               <div className="flex items-center justify-between font-mono text-xs">
                 <span className="px-2.5 py-1 rounded bg-emerald-950 text-emerald-300 font-bold">
-                  OPERACIÓN VIVA DEL PREDIO
+                  GEMELO DIGITAL 3D DEL PREDIO
                 </span>
-                <span className="text-emerald-800 font-bold">xAgriTwin + Puente</span>
+                <span className="text-emerald-800 font-bold">Puertas Adentro</span>
               </div>
 
               <h3 className="text-xl font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
-                3. xGemeloDigital (xAgriTwin)
+                3. AgriTwin (Gemelo Digital 3D)
               </h3>
 
               <p className="text-xs text-slate-600 font-serif leading-relaxed">
-                Gestión operativa viva puertas adentro: <strong>animales</strong> (peso, vacunas, rotación), <strong>cultivos</strong> (tratamientos) y <strong>recursos/energía</strong> (paneles solares, interruptores, sensores, cámaras), unido al satélite vía <strong>xEcosystemMonitor</strong>.
+                Gestión operativa viva puertas adentro: <strong>cultivos</strong> y <strong>Corte Vivo 0–90 cm (SPAC)</strong>, <strong>ganado</strong> (peso, vacunas, rotación), <strong>energía solar y riego</strong>, edición 2D/3D Keyline y cámaras/drones, unido a 5°E vía <strong>xEcosystemMonitor</strong>.
               </p>
             </div>
 
@@ -158,7 +163,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenPitchDeck, onNav
               onClick={() => onNavigate('agritwin')}
               className="w-full py-2.5 rounded-xl bg-[#0B2519] border border-emerald-500/50 text-amber-300 font-mono text-xs font-bold hover:bg-[#123827] transition-colors flex items-center justify-center gap-1.5"
             >
-              <span>Explorar xGemeloDigital 3D</span>
+              <span>Explorar AgriTwin 3D</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { PRODUCT_PORTFOLIO } from '../data/mockData';
 import { ProductLine } from '../types';
-import { QuintoElementoMorphIcon } from './QuintoElementoMorphIcon';
+import { resolveAsset } from '../utils/assets';
 import { 
   FileText, Cpu, Activity, Globe, Leaf, GraduationCap, BookOpen, Camera,
   Layers, CheckCircle, ArrowUpRight, DollarSign, Target, Info, Download, X,
@@ -53,7 +53,7 @@ export const ProductPortfolioSection: React.FC = () => {
             </h2>
             
             <p className="text-slate-600 text-base font-serif">
-              Antes llamábamos <em>AgriTwin</em> a todo. Hoy separamos explícitamente dos mundos: el simulador satelital territorial (<strong>5°E · Quinto Elemento</strong>, ex-<em>xVisorSatelital</em>) y la gestión operativa viva del predio (<strong>xGemeloDigital</strong> / <em>xAgriTwin</em>), conectados por el puente ecológico <strong>xEcosystemMonitor</strong>.
+              Antes llamábamos <em>AgriTwin</em> a todo. Hoy separamos explícitamente dos mundos: el simulador satelital territorial de cuenca (<strong>5°E · Quinto Elemento</strong>) y el gemelo digital operativo 3D del predio (<strong>AgriTwin</strong>), conectados por el puente ecológico <strong>xEcosystemMonitor</strong>.
             </p>
           </div>
 
@@ -110,10 +110,10 @@ export const ProductPortfolioSection: React.FC = () => {
           </div>
           <div className="space-y-0.5 text-xs">
             <h4 className="font-bold text-amber-950 uppercase tracking-wide font-sans">
-              Nomenclatura Provisional (xNombre) & Arquitectura de Dos Mundos
+              Dos Mundos Insignia (5°E & AgriTwin) + Nomenclatura "xNombre" en Módulos Complementarios
             </h4>
             <p className="text-amber-900/90 font-serif leading-relaxed">
-              Mientras cerramos el <em>Naming</em> definitivo de la empresa y cada línea, todos los productos llevan el prefijo <strong>"x"</strong> pegado adelante (<code>xAgroAlerta</code>, <code>xVisorSatelital</code>, <code>xGemeloDigital</code>, etc.). La arquitectura separa la <strong>inteligencia satelital territorial de 4 Elementos</strong> (<code>xVisorSatelital</code>) de la <strong>operación viva puertas adentro del predio</strong> (<code>xGemeloDigital</code>), unidos capa a capa por <code>xEcosystemMonitor</code>.
+              Nuestra arquitectura separa la <strong>inteligencia satelital territorial de cuenca</strong> (<strong>5°E · Quinto Elemento</strong>) de la <strong>operación viva 3D puertas adentro del predio</strong> (<strong>AgriTwin</strong>), unidos capa a capa por <code>xEcosystemMonitor</code>. Los módulos de soporte llevan el prefijo provisional <strong>"x"</strong> (<code>xAgroAlerta</code>, <code>xKeyline</code>, <code>xVisionyVuelo</code>, <code>xKitsIoT</code>, <code>xTerritorio</code>) mientras cerramos su marca comercial.
             </p>
           </div>
         </div>
@@ -131,11 +131,13 @@ export const ProductPortfolioSection: React.FC = () => {
           <div className="space-y-1 border-y lg:border-y-0 lg:border-x border-white/10 py-4 lg:py-0 lg:px-6">
             <span className="text-[10px] font-mono uppercase tracking-widest text-cyan-400 font-bold block">2. DOS MUNDOS + PUENTE ECOLÓGICO</span>
             <h4 className="text-lg font-bold flex items-center gap-2">
-              <QuintoElementoMorphIcon size="xs" variant="dark" />
-              <span>5°E · Quinto Elemento ⇄ xGemeloDigital</span>
+              <div className="w-7 h-7 rounded-lg overflow-hidden border border-cyan-400/50 bg-[#05111B] shrink-0">
+                <img src={resolveAsset('./assets/5e-logos/logo-01.jpg')} alt="5°E" className="w-full h-full object-cover" />
+              </div>
+              <span>5°E · Quinto Elemento ⇄ AgriTwin</span>
             </h4>
             <p className="text-xs text-emerald-200/80 font-serif leading-relaxed">
-              4 Elementos territoriales (Agua, Fuego, Aire, Tierra) separados del gemelo operativo (animales, cultivos, energía), enlazados por <strong>xEcosystemMonitor</strong>, <strong>xKeyline</strong> y <strong>xVisionyVuelo</strong>.
+              4 Elementos territoriales + gobernanza de cuenca separados del gemelo operativo 3D (cultivos, Corte Vivo, ganado, energía), enlazados por <strong>xEcosystemMonitor</strong>, <strong>xKeyline</strong> y <strong>xVisionyVuelo</strong>.
             </p>
           </div>
 
@@ -178,7 +180,13 @@ export const ProductPortfolioSection: React.FC = () => {
                 <div>
                   <div className="flex items-start justify-between gap-4 mb-4">
                     {product.id === 'visor-satelital' ? (
-                      <QuintoElementoMorphIcon size="md" variant="light" />
+                      <div className="w-12 h-12 rounded-xl overflow-hidden border border-cyan-400/50 bg-[#05111B] shadow-sm shrink-0">
+                        <img
+                          src={resolveAsset('./assets/5e-logos/logo-01.jpg')}
+                          alt="5°E Quinto Elemento"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
                     ) : (
                       <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-colors ${
                         isAgroAlerta

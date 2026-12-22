@@ -656,10 +656,10 @@ export const InteractiveDocsHub: React.FC<InteractiveDocsHubProps> = ({
             </div>
             <div className="space-y-0.5">
               <h4 className="text-xs font-bold text-amber-950 uppercase tracking-wide font-sans">
-                Nomenclatura Provisional ("xNombre") • Separación de Mundos en 3 Fases
+                Dos Productos Insignia (5°E & AgriTwin) • Arquitectura en 3 Fases
               </h4>
               <p className="text-xs text-amber-900/90 font-serif leading-relaxed">
-                Mientras definimos el <em>Naming</em> definitivo de la empresa y cada línea, todos los productos llevan el prefijo provisional <strong>"x"</strong> pegado adelante (<code>xAgroAlerta</code>, <code>xVisorSatelital</code>, <code>xGemeloDigital</code>, etc.). Separamos el <strong>simulador satelital territorial</strong> (<code>xVisorSatelital</code> • 4 Elementos) del <strong>gemelo operativo vivo del predio</strong> (<code>xGemeloDigital</code> / <em>xAgriTwin</em>), unidos por el puente ecológico <strong><code>xEcosystemMonitor</code></strong>. Todo organizado en <strong>Fase 1</strong> (100% Software, $0 inventario), <strong>Fase 2</strong> (<code>xKitsIoT</code>: Precisión & Teledetección) y <strong>Fase 3</strong> (<code>xTerritorio</code> & Living Lab Parral).
+                Separamos el <strong>simulador satelital territorial de cuenca</strong> (<strong>5°E · Quinto Elemento</strong>) del <strong>gemelo digital operativo 3D del predio</strong> (<strong>AgriTwin</strong>), unidos por el puente ecológico <strong><code>xEcosystemMonitor</code></strong>. Los módulos complementarios llevan el prefijo provisional <strong>"x"</strong> (<code>xAgroAlerta</code>, <code>xKeyline</code>, <code>xVisionyVuelo</code>, <code>xKitsIoT</code>, <code>xTerritorio</code>) organizados en <strong>Fase 1</strong> (100% Software, $0 inventario), <strong>Fase 2</strong> (Precisión & Teledetección) y <strong>Fase 3</strong> (Territorio & Living Lab Parral).
               </p>
             </div>
           </div>
@@ -1769,7 +1769,7 @@ export const InteractiveDocsHub: React.FC<InteractiveDocsHubProps> = ({
                         </p>
                       </div>
                       <a
-                        href="./docs/PAPER_CIENTIFICO_AGRITWIN_IMPRIMIBLE.html"
+                        href="./docs/PAPER_1_5E_QUINTO_ELEMENTO_IMPRIMIBLE.html"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="w-full py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-mono text-[11px] font-bold text-center transition-all flex items-center justify-center gap-1.5 shadow-sm"

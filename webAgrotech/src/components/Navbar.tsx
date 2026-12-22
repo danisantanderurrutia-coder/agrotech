@@ -6,7 +6,6 @@ import {
   Smartphone, Zap, CheckCircle2, Compass, ExternalLink
 } from 'lucide-react';
 import { resolveAsset, handleImageFallback } from '../utils/assets';
-import { QuintoElementoMorphIcon } from './QuintoElementoMorphIcon';
 
 interface NavbarProps {
   currentView: string;
@@ -174,21 +173,22 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
                         onClick={() => handleNavClick('quinto-elemento')}
                         className="w-full flex items-start gap-3 p-2.5 text-left cursor-pointer group"
                       >
-                        <QuintoElementoMorphIcon size="xs" variant="dark" className="mt-0.5 shrink-0" />
+                        <div className="w-9 h-9 rounded-xl overflow-hidden border border-cyan-400/50 bg-[#05111B] mt-0.5 shrink-0">
+                          <img
+                            src={resolveAsset('./assets/5e-logos/logo-01.jpg')}
+                            alt="5°E Quinto Elemento"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center justify-between gap-1.5">
                             <span className="font-bold text-xs text-white group-hover:text-cyan-200 transition-colors truncate">
                               2. 5°E · Quinto Elemento
                             </span>
-                            <div className="flex items-center gap-1 shrink-0">
-                              <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-amber-400/15 text-amber-300 border border-amber-400/35">
-                                Logo en def.
-                              </span>
-                              <ChevronRight className="w-4 h-4 text-cyan-400/70 group-hover:text-cyan-300 group-hover:translate-x-0.5 transition-all" />
-                            </div>
+                            <ChevronRight className="w-4 h-4 text-cyan-400/70 group-hover:text-cyan-300 group-hover:translate-x-0.5 transition-all shrink-0" />
                           </div>
                           <span className="text-[11px] text-emerald-100/75 font-sans block leading-snug mt-0.5">
-                            Visor satelital de cuenca (Agua, Fuego, Aire, Tierra).
+                            Visor satelital de cuenca: Agua, Fuego, Aire, Tierra y Gobernanza.
                           </span>
                         </div>
                       </button>
@@ -213,7 +213,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
                       </div>
                     </div>
 
-                    {/* 3. xGemeloDigital (xAgriTwin) */}
+                    {/* 3. AgriTwin (Gemelo Digital 3D) */}
                     <button
                       type="button"
                       onClick={() => handleNavClick('agritwin')}
@@ -228,10 +228,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
                       </div>
                       <div className="flex-1 min-w-0">
                         <span className="font-bold text-xs text-white group-hover:text-amber-200 transition-colors block">
-                          3. xGemeloDigital (xAgriTwin)
+                          3. AgriTwin (Gemelo Digital 3D)
                         </span>
                         <span className="text-[11px] text-emerald-100/75 font-sans block leading-snug mt-0.5">
-                          Operación viva: animales, cultivos, energía y puente ecológico.
+                          Operación predial 3D: cultivos, ganado, energía y Corte Vivo 0–90 cm.
                         </span>
                       </div>
                       <ChevronRight className="w-4 h-4 text-emerald-400/70 group-hover:text-amber-300 group-hover:translate-x-0.5 transition-all shrink-0" />
@@ -589,11 +589,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
             </div>
           </div>
 
-          {/* 2. x AgriTwin 3D Flagship */}
+          {/* 3. AgriTwin 3D Flagship */}
           <div className="p-2.5 rounded-xl bg-emerald-950/60 border border-emerald-500/40 space-y-2">
             <button onClick={() => handleNavClick('agritwin')} className="w-full flex items-center gap-2 text-left text-white font-bold">
               <Cpu className="w-4 h-4 text-amber-400" />
-              <span>3. xGemeloDigital (xAgriTwin)</span>
+              <span>3. AgriTwin (Gemelo Digital 3D)</span>
             </button>
             <div className="flex items-center justify-between pt-1 border-t border-emerald-900/60 text-[10px] font-mono">
               <button onClick={() => handleNavClick('agritwin')} className="text-emerald-300 hover:text-white flex items-center gap-1">
@@ -614,8 +614,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
 
           {/* 2. 5°E · Quinto Elemento */}
           <button onClick={() => handleNavClick('quinto-elemento')} className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-white hover:bg-emerald-900">
-            <QuintoElementoMorphIcon size="xs" variant="dark" />
-            <span>2. 5°E · Quinto Elemento (Logo en definición)</span>
+            <div className="w-6 h-6 rounded-md overflow-hidden border border-cyan-400/50 bg-[#05111B] shrink-0">
+              <img src={resolveAsset('./assets/5e-logos/logo-01.jpg')} alt="5°E" className="w-full h-full object-cover" />
+            </div>
+            <span>2. 5°E · Quinto Elemento</span>
           </button>
 
           {/* Fase 2: xKitsIoT */}

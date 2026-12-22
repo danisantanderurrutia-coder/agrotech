@@ -51,17 +51,17 @@ export const RoadmapProductosPage: React.FC<RoadmapProductosPageProps> = ({ onNa
     },
     {
       level: 3,
-      tag: 'NIVEL 03 • GEMELO OPERATIVO, PERMACULTURA & VISIÓN',
-      title: '3. xGemeloDigital, 4. xKeyline & 6. xVisionyVuelo',
+      tag: 'NIVEL 03 • GEMELO OPERATIVO 3D, PERMACULTURA & VISIÓN',
+      title: '3. AgriTwin, 4. xKeyline & 6. xVisionyVuelo',
       cost: 'SaaS Pro / Enterprise & Diseño Predial',
       time: 'Modelado en 48 horas',
       hw: '100% Software (Conecta cámaras/drones existentes)',
-      desc: 'Gestión operativa viva del predio (xGemeloDigital / xAgriTwin) separada del modo satelital: animales (peso, vacunas, rotación), cultivos (tratamientos, recomendaciones), recursos y energía (paneles solares, interruptores, sensores, cámaras). Se complementa con xKeyline (permacultura desde cero) y xVisionyVuelo (cámaras IP/4G y drones propios).',
+      desc: 'Gemelo digital operativo 3D del predio (AgriTwin) separado del simulador satelital de cuenca 5°E: cultivos y Corte Vivo (0–90 cm SPAC), animales (peso, vacunas, rotación), recursos y energía (paneles solares, interruptores, sensores, cámaras). Se complementa con xKeyline (permacultura desde cero) y xVisionyVuelo (cámaras IP/4G y drones propios).',
       features: [
-        'xGemeloDigital (xAgriTwin): gestión de animales, cultivos, energía solar, interruptores y flujos hídricos',
+        'AgriTwin 3D: gestión de cultivos, Corte Vivo (0–90 cm), animales, energía solar, interruptores y riego',
         'xKeyline: Escala de Permanencia, cosecha de agua, curvas a desnivel, tranques, CutSheetRX y PRV',
         'xVisionyVuelo: conecta cámaras IP/4G y drones existentes para monitoreo, seguridad e índices espectrales',
-        'Alimentado capa a capa desde xVisorSatelital a través del puente xEcosystemMonitor'
+        'Alimentado capa a capa desde 5°E · Quinto Elemento a través del puente xEcosystemMonitor'
       ],
       icon: Cpu,
       color: 'teal'
@@ -408,7 +408,7 @@ export const RoadmapProductosPage: React.FC<RoadmapProductosPageProps> = ({ onNa
                 </div>
 
                 <p className="text-sm text-slate-300 font-serif leading-relaxed">
-                  Separamos explícitamente dos mundos que antes llamábamos <em>AgriTwin</em>: el <strong>simulador satelital territorial</strong> (<strong>2. xVisorSatelital</strong>) y el <strong>gemelo operativo vivo del predio</strong> (<strong>3. xGemeloDigital</strong> / <em>xAgriTwin</em>), unidos por el puente ecológico <strong>5. xEcosystemMonitor</strong>. Todo con $0 inventario propio y nomenclatura provisional <code>xNombre</code>.
+                  Separamos explícitamente dos mundos que antes llamábamos <em>AgriTwin</em>: el <strong>simulador satelital territorial de cuenca</strong> (<strong>2. 5°E · Quinto Elemento</strong>) y el <strong>gemelo digital operativo 3D del predio</strong> (<strong>3. AgriTwin</strong>), unidos por el puente ecológico <strong>5. xEcosystemMonitor</strong>. Todo con $0 inventario propio.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2 font-sans text-xs">
@@ -423,17 +423,17 @@ export const RoadmapProductosPage: React.FC<RoadmapProductosPageProps> = ({ onNa
                   <div className="p-3.5 rounded-xl bg-black/40 border border-blue-500/40 space-y-1">
                     <div className="flex items-center gap-1.5 font-bold text-white">
                       <span className="w-5 h-5 rounded-full bg-blue-500/20 text-blue-300 flex items-center justify-center text-[10px] font-mono">2</span>
-                      <span>2. xVisorSatelital (4 Elementos)</span>
+                      <span>2. 5°E · Quinto Elemento</span>
                     </div>
-                    <span className="text-slate-400 text-[11px] block">Modo Avatar 8.2b separado del predio: Agua, Fuego (WUI), Aire (Puelche/heladas/tornados) y Tierra (suelos MONICA + DestinE).</span>
+                    <span className="text-slate-400 text-[11px] block">Simulador de cuenca separado del predio: Agua, Fuego (WUI), Aire (Puelche/heladas/tornados), Tierra (suelos MONICA + DestinE) y Gobernanza.</span>
                   </div>
 
                   <div className="p-3.5 rounded-xl bg-black/40 border border-emerald-500/40 space-y-1">
                     <div className="flex items-center gap-1.5 font-bold text-white">
                       <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-[10px] font-mono">3</span>
-                      <span>3. xGemeloDigital (xAgriTwin)</span>
+                      <span>3. AgriTwin (Gemelo Digital 3D)</span>
                     </div>
-                    <span className="text-slate-400 text-[11px] block">Gestión operativa viva del predio: animales (peso, vacunas, rotación), cultivos (tratamientos) y recursos/energía (paneles, sensores, cámaras).</span>
+                    <span className="text-slate-400 text-[11px] block">Gestión operativa viva del predio: cultivos y Corte Vivo (0–90 cm), ganado (peso, vacunas, rotación) y recursos/energía (paneles, sensores, cámaras).</span>
                   </div>
 
                   <div className="p-3.5 rounded-xl bg-black/40 border border-lime-500/30 space-y-1">
@@ -449,7 +449,7 @@ export const RoadmapProductosPage: React.FC<RoadmapProductosPageProps> = ({ onNa
                       <span className="w-5 h-5 rounded-full bg-teal-500/20 text-teal-300 flex items-center justify-center text-[10px] font-mono">5</span>
                       <span>5. xEcosystemMonitor (Puente)</span>
                     </div>
-                    <span className="text-slate-400 text-[11px] block">Ex-Wetland Monitor: puente entre xVisorSatelital y xGemeloDigital con MONICA/DestinE por capas suelo–planta–agua–atmósfera.</span>
+                    <span className="text-slate-400 text-[11px] block">Ex-Wetland Monitor: puente entre 5°E · Quinto Elemento y AgriTwin con MONICA/DestinE por capas suelo–planta–agua–atmósfera.</span>
                   </div>
 
                   <div className="p-3.5 rounded-xl bg-black/40 border border-purple-500/30 space-y-1">

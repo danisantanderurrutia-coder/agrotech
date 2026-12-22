@@ -460,28 +460,28 @@ export const DatawheelRoadmapSection: React.FC = () => {
 
               {/* Tier 2 */}
               <div className="rounded-2xl p-5 bg-slate-50 dark:bg-black/30 border border-slate-200 dark:border-blue-500/40 space-y-3 relative">
-                <span className="text-[10px] font-mono font-bold bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded">2 • MODO AVATAR • 4 ELEMENTOS</span>
+                <span className="text-[10px] font-mono font-bold bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded">2 • 4 ELEMENTOS + GOBERNANZA</span>
                 <h3 className="font-bold text-base text-slate-900 dark:text-white flex items-center justify-between">
-                  <span>2. xVisorSatelital</span>
+                  <span>2. 5°E · Quinto Elemento</span>
                   <span className="text-blue-400 font-mono text-sm">$45.000 / mes</span>
                 </h3>
                 <p className="text-xs text-slate-600 dark:text-emerald-100/70 font-serif">
-                  Inteligencia territorial separada del predio: Agua, Fuego (WUI), Aire (Puelche/heladas/tornados) y Tierra (suelos MONICA + DestinE + subrogados).
+                  Inteligencia territorial separada del predio: Agua, Fuego (WUI), Aire (Puelche/heladas/tornados), Tierra (suelos MONICA + DestinE + subrogados) y Gobernanza.
                 </p>
                 <div className="pt-2 border-t border-slate-200 dark:border-emerald-950 text-[11px] font-mono text-blue-400">
-                  🛰️ Migración 8.2b • Escala Territorial
+                  🛰️ Cuenca Maule Sur • Escala Territorial
                 </div>
               </div>
 
               {/* Tier 3 */}
               <div className="rounded-2xl p-5 bg-slate-50 dark:bg-black/30 border border-slate-200 dark:border-emerald-500/40 space-y-3 relative">
-                <span className="text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded">3 • GEMELO OPERATIVO VIVO</span>
+                <span className="text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded">3 • GEMELO DIGITAL 3D</span>
                 <h3 className="font-bold text-base text-slate-900 dark:text-white flex items-center justify-between">
-                  <span>3. xGemeloDigital (xAgriTwin)</span>
+                  <span>3. AgriTwin</span>
                   <span className="text-emerald-400 font-mono text-sm">$85.000 / mes</span>
                 </h3>
                 <p className="text-xs text-slate-600 dark:text-emerald-100/70 font-serif">
-                  Operación viva puertas adentro (separada del satélite): animales (peso, vacunas, rotación), cultivos (tratamientos) y recursos/energía (paneles, sensores, cámaras).
+                  Operación viva puertas adentro (separada de 5°E): cultivos y Corte Vivo (0–90 cm), animales (peso, vacunas, rotación) y recursos/energía (paneles, sensores, cámaras).
                 </p>
                 <div className="pt-2 border-t border-slate-200 dark:border-emerald-950 text-[11px] font-mono text-emerald-400">
                   🏡 + 4. xKeyline & 6. xVisionyVuelo
@@ -496,7 +496,7 @@ export const DatawheelRoadmapSection: React.FC = () => {
                   <span className="text-teal-400 font-mono text-sm">$39.000 / mes</span>
                 </h3>
                 <p className="text-xs text-slate-600 dark:text-emerald-100/70 font-serif">
-                  Puente entre xVisorSatelital y xGemeloDigital (ex-Wetland Monitor): traduce grilla satelital + MONICA/DestinE + base de suelos en capas suelo–planta–agua–atmósfera.
+                  Puente entre 5°E · Quinto Elemento y AgriTwin (ex-Wetland Monitor): traduce grilla satelital + MONICA/DestinE + base de suelos en capas suelo–planta–agua–atmósfera.
                 </p>
                 <div className="pt-2 border-t border-slate-200 dark:border-emerald-950 text-[11px] font-mono text-teal-400">
                   🌱 Interacciones biogeoquímicas & biofísicas
@@ -561,7 +561,7 @@ export const DatawheelRoadmapSection: React.FC = () => {
                 </div>
 
                 <p className="text-xs text-slate-600 dark:text-emerald-100/80 font-serif leading-relaxed">
-                  Entrada gratuita en 60s vía WhatsApp con <strong>1. xAgroAlerta</strong>, escalando al simulador satelital <strong>2. xVisorSatelital</strong> (4 Elementos) y al gemelo operativo <strong>3. xGemeloDigital</strong> unidos por <strong>5. xEcosystemMonitor</strong>.
+                  Entrada gratuita en 60s vía WhatsApp con <strong>1. xAgroAlerta</strong>, escalando al simulador satelital de cuenca <strong>2. 5°E · Quinto Elemento</strong> y al gemelo digital 3D <strong>3. AgriTwin</strong> unidos por <strong>5. xEcosystemMonitor</strong>.
                 </p>
 
                 <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-emerald-900/60">
@@ -573,11 +573,11 @@ export const DatawheelRoadmapSection: React.FC = () => {
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                      <span>2. xVisorSatelital (Modo Avatar • 4 Elementos • 8.2b)</span>
+                      <span>2. 5°E · Quinto Elemento (4 Elementos + Gobernanza de Cuenca)</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                      <span>3. xGemeloDigital (xAgriTwin) & 4. xKeyline (Permacultura)</span>
+                      <span>3. AgriTwin (Gemelo 3D) & 4. xKeyline (Permacultura)</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />

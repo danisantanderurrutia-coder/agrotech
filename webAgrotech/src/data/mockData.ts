@@ -132,7 +132,7 @@ export const PRODUCT_PORTFOLIO: ProductLine[] = [
   {
     id: 'visor-satelital',
     number: 2,
-    title: '2. 5°E · Quinto Elemento (ex-xVisorSatelital · Logo en definición)',
+    title: '2. 5°E · Quinto Elemento — Simulador Satelital de Cuenca',
     tagline: 'Inteligencia territorial multiamenaza de cuenca (122.070 ha): Agua, Fuego, Aire y Tierra + Gobernanza (5° Elemento)',
     category: 'Risk Analysis',
     phase: 1,
@@ -140,7 +140,7 @@ export const PRODUCT_PORTFOLIO: ProductLine[] = [
     businessModel: 'Suscripción SaaS Territorial Mensual / Anual',
     priceRange: '$45.000 - $120.000 CLP / mes',
     targetAudience: ['Agrícolas, viñedos y predios expuestos a riesgo climático', 'Municipios y gestores territoriales', 'Evaluadores de suelo, agua y riesgo rural'],
-    description: 'Simulador satelital territorial completamente separado de la gestión predial, organizado en 4 Elementos (Modo Avatar — Migración 8.2b): Agua (precipitaciones, caudales, inundación, balance hídrico), Fuego (incendios, Piro-Vórtice WUI, propagación), Aire (viento, corrientes, Puelche, heladas katabáticas, tornados) y Tierra (deslizamientos/deslindes y modelación de suelos con MONICA + DestinE + modelos subrogados + índices satelitales).',
+    description: 'Simulador satelital territorial completamente separado de la gestión predial, organizado en 4 Elementos Físicos + 5° Elemento de Gobernanza: Agua (precipitaciones, caudales, inundación, balance hídrico), Fuego (incendios, Piro-Vórtice WUI, propagación), Aire (viento, corrientes, Puelche, heladas katabáticas, tornados) y Tierra (deslizamientos/deslindes y modelación de suelos con MONICA + DestinE + modelos subrogados + índices satelitales).',
     keyFeatures: [
       'Agua: precipitaciones, caudales, riesgo de inundación y balance hídrico',
       'Fuego: peligro de incendios, Piro-Vórtice WUI y simulación de propagación',
@@ -148,10 +148,10 @@ export const PRODUCT_PORTFOLIO: ProductLine[] = [
       'Tierra: deslizamientos/deslindes y modelación de suelos (MONICA + DestinE + subrogados + índices satelitales)'
     ],
     specs: {
-      'Arquitectura': 'Modo Avatar 4 Elementos (Migración 8.2b)',
+      'Arquitectura': '4 Elementos + 5° de Gobernanza',
       'Modelación de Suelos': 'MONICA + DestinE + Subrogados + Sentinel-2',
       'Cobertura Piloto': '122.070 ha (Cuenca Maule Sur)',
-      'Separación': 'Producto independiente de xGemeloDigital'
+      'Separación': 'Producto independiente de AgriTwin'
     },
     impactMetric: 'Inteligencia territorial multiamenaza unificada sin mezclar la operación predial',
     iconName: 'Globe',
@@ -160,28 +160,28 @@ export const PRODUCT_PORTFOLIO: ProductLine[] = [
   {
     id: 'agritwin-suite',
     number: 3,
-    title: '3. xGemeloDigital (xAgriTwin) — Gestión Operativa Viva del Predio',
-    tagline: 'Operación viva puertas adentro (separada del modo satelital): animales, cultivos, recursos y energía',
+    title: '3. AgriTwin — Gemelo Digital Operativo 3D del Predio',
+    tagline: 'Operación viva puertas adentro (separada del modo satelital): cultivos, Corte Vivo 0–90 cm, ganado y energía',
     category: 'Digital Twin',
     phase: 1,
     phaseLabel: 'Fase 1 · 100% Software ($0 Stock)',
     businessModel: 'Suscripción SaaS Pro / Enterprise',
     priceRange: '$85.000 - $160.000 CLP / mes',
     targetAudience: ['Administradores de fundos y predios mixtos', 'Fruticultores, ganaderos y agrónomos', 'Operaciones agrícolas multi-predio'],
-    description: 'Gestión operativa viva del predio (referido también como xAgriTwin), claramente separada del simulador satelital territorial. Centraliza la operación diaria en 3D y panel de control: animales (peso, vacunas, rotación), cultivos (tratamientos, recomendaciones) y recursos y energía (paneles solares, interruptores, sensores, cámaras y flujos energéticos e hídricos).',
+    description: 'Gemelo digital operativo 3D del predio, claramente separado del simulador satelital territorial 5°E. Centraliza la operación diaria en 3D y panel de control: cultivos y Corte Vivo (0–90 cm SPAC), animales (peso, vacunas, rotación), recursos y energía (paneles solares, interruptores, sensores, cámaras y flujos energéticos e hídricos).',
     keyFeatures: [
       'Animales: control de peso, calendario de vacunas y rotación de potreros',
-      'Cultivos: registro de tratamientos, fenología y recomendaciones por cuartel',
+      'Cultivos & Corte Vivo (0–90 cm SPAC): tratamientos, fenología y perfil suelo–planta–atmósfera',
       'Recursos y Energía: paneles solares, interruptores, sensores, cámaras y flujos energéticos e hídricos',
-      'Conectado a la escala territorial mediante el puente ecológico xEcosystemMonitor'
+      'Conectado a 5°E · Quinto Elemento mediante el puente ecológico xEcosystemMonitor'
     ],
     specs: {
       'Motor 3D': 'Three.js / WebGL 2.0 PBR',
-      'Ámbitos Operativos': 'Animales, Cultivos, Recursos & Energía',
+      'Ámbitos Operativos': 'Cultivos, Corte Vivo, Ganado & Energía',
       'Integración': 'Recibe capas de xEcosystemMonitor y xVisionyVuelo',
       'Modo': '100% software en Fase 1 (upgrade IoT en Fase 2)'
     },
-    impactMetric: 'Control operativo vivo de animales, cultivos, agua y energía desde una sola consola',
+    impactMetric: 'Control operativo vivo de animales, cultivos, suelo, agua y energía desde una sola consola',
     iconName: 'Layers',
     highlightColor: 'from-emerald-500 to-cyan-400'
   },
@@ -217,16 +217,16 @@ export const PRODUCT_PORTFOLIO: ProductLine[] = [
     id: 'ecosystem-monitor',
     number: 5,
     title: '5. xEcosystemMonitor — Puente Ecológico (Ex-Wetland Monitor)',
-    tagline: 'El puente entre xVisorSatelital y xGemeloDigital: capas de suelo e interacciones suelo–planta–agua–atmósfera',
+    tagline: 'El puente entre 5°E · Quinto Elemento y AgriTwin: capas de suelo e interacciones suelo–planta–agua–atmósfera',
     category: 'Automation & AI',
     phase: 1,
     phaseLabel: 'Fase 1 · 100% Software ($0 Stock)',
     businessModel: 'Módulo Puente SaaS / Integrado',
     priceRange: '$39.000 - $85.000 CLP / mes',
-    targetAudience: ['Usuarios de xVisorSatelital que escalan a xGemeloDigital', 'Agrónomos, ecólogos e investigadores de suelo', 'Equipos ESG y manejo regenerativo'],
-    description: 'El puente ecológico (evolución de Wetland Monitor) que une xVisorSatelital con xGemeloDigital. Toma la grilla gruesa de datos satelitales, la combina con modelos subrogados MONICA/DestinE y la base de suelos para describir por capas lo que ocurre en el suelo y las interacciones biogeoquímicas, biofísicas y meteorológicas suelo–planta–agua–atmósfera.',
+    targetAudience: ['Usuarios de 5°E que escalan a AgriTwin', 'Agrónomos, ecólogos e investigadores de suelo', 'Equipos ESG y manejo regenerativo'],
+    description: 'El puente ecológico (evolución de Wetland Monitor) que une 5°E · Quinto Elemento con AgriTwin. Toma la grilla gruesa de datos satelitales, la combina con modelos subrogados MONICA/DestinE y la base de suelos para describir por capas lo que ocurre en el suelo y las interacciones biogeoquímicas, biofísicas y meteorológicas suelo–planta–agua–atmósfera.',
     keyFeatures: [
-      'Traduce la grilla satelital gruesa de xVisorSatelital a la escala operativa de xGemeloDigital',
+      'Traduce la grilla satelital gruesa de 5°E · Quinto Elemento a la escala operativa de AgriTwin',
       'Combina modelos subrogados MONICA/DestinE con bases edafológicas por horizontes',
       'Describe por capas humedad, carbono, nitrógeno y dinámica radicular del suelo',
       'Modela interacciones biogeoquímicas, biofísicas y meteorológicas suelo–planta–agua–atmósfera'

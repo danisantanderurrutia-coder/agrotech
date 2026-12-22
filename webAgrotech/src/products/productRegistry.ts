@@ -2,8 +2,8 @@ import { ProductDefinition } from './types';
 import { PREDIO_MENIELS } from './prediosData';
 
 export const PROVISIONAL_NAMING_DISCLAIMER = {
-  notice: 'Nomenclatura Provisional ("xNombre") & Separación de Mundos',
-  description: 'Mientras definimos el Naming definitivo de la empresa y cada línea, todos los productos llevan el prefijo provisional "x" pegado adelante (xAgroAlerta, xVisorSatelital, xGemeloDigital, etc.). Además, separamos explícitamente dos mundos que antes agrupábamos bajo un solo nombre: el simulador satelital territorial (xVisorSatelital) y el gemelo operativo vivo del predio (xGemeloDigital / xAgriTwin), unidos entre sí por el puente ecológico xEcosystemMonitor.'
+  notice: 'Dos Productos Insignia (5°E & AgriTwin) + Módulos en Nomenclatura "xNombre"',
+  description: 'Separamos explícitamente dos mundos que antes agrupábamos bajo un solo nombre: el simulador satelital territorial de cuenca (5°E · Quinto Elemento) y el gemelo digital operativo 3D del predio (AgriTwin), unidos entre sí por el puente ecológico xEcosystemMonitor. Los módulos complementarios mantienen el prefijo provisional "x" (xAgroAlerta, xKeyline, xEcosystemMonitor, xVisionyVuelo, xKitsIoT, xTerritorio) mientras definimos su nombre comercial definitivo.'
 };
 
 export const PRODUCTS_REGISTRY: ProductDefinition[] = [
@@ -83,18 +83,18 @@ export const PRODUCTS_REGISTRY: ProductDefinition[] = [
     documentationNotes: []
   },
 
-  // 2. xVisorSatelital
+  // 2. 5°E · Quinto Elemento
   {
     id: 'visor-satelital',
-    name: '2. 5°E · Quinto Elemento (ex-xVisorSatelital)',
-    tagline: 'Visor Satelital de Cuenca · 4 Elementos + 5° Computacional (Logo en definición)',
+    name: '2. 5°E · Quinto Elemento',
+    tagline: 'Simulador Satelital de Cuenca · 4 Elementos Físicos + 5° Elemento de Gobernanza',
     version: '8.2b',
     status: 'operational',
     category: 'satellite-4elements',
     phase: 1,
     phaseLabel: 'Fase 1 • 100% Software & Micro-SaaS ($0 Inventario)',
     pricingModel: 'SaaS Territorial Mensual / Anual',
-    logoUrl: './logo-terra-radar.jpg',
+    logoUrl: './assets/5e-logos/logo-01.jpg',
     previewImageUrl: './agritwin_regional_landing.jpg',
     architectureRole: 'Simulador Satelital Territorial (4 Elementos)',
     techStack: ['Leaflet / WebGL', 'MONICA + DestinE', 'Modelos Subrogados', 'Copernicus Sentinel-2', 'NASA FIRMS', 'WRF / ERA5', 'FAO-56'],
@@ -156,11 +156,11 @@ export const PRODUCTS_REGISTRY: ProductDefinition[] = [
     documentationNotes: []
   },
 
-  // 3. xGemeloDigital (xAgriTwin)
+  // 3. AgriTwin (Gemelo Digital 3D)
   {
     id: 'agritwin',
-    name: '3. xGemeloDigital (xAgriTwin)',
-    tagline: 'Gestión Operativa Viva del Predio: Animales, Cultivos, Recursos & Energía',
+    name: '3. AgriTwin',
+    tagline: 'Gemelo Digital Operativo 3D del Predio: Cultivos, Ganado, Energía & Corte Vivo (0–90 cm)',
     version: '2.6.0',
     status: 'operational',
     category: 'digital-twin',
@@ -170,13 +170,13 @@ export const PRODUCTS_REGISTRY: ProductDefinition[] = [
     logoUrl: './logo-agritwin.png',
     previewImageUrl: './img-agri-hub-farm.jpg',
     architectureRole: 'Gemelo Operativo Vivo del Predio (3D / Panel)',
-    techStack: ['Three.js', 'WebGL 2.0', 'Node.js', 'WebSockets', 'PostgreSQL/PostGIS', 'AMR Mesh'],
-    description: 'Gestión operativa viva del predio —separada del modo satelital territorial— referida también como xAgriTwin. Orquesta en un entorno 3D y panel de operación todo lo que ocurre puertas adentro del campo: animales (control de peso, calendario de vacunas, rotación de potreros), cultivos (bitácora de tratamientos, fenología y recomendaciones agronómicas) y recursos y energía (paneles solares, interruptores, sensores, cámaras y flujos energéticos e hídricos).',
+    techStack: ['Three.js', 'WebGL 2.0', 'Node.js', 'WebSockets', 'PostgreSQL/PostGIS', 'Corte Vivo SPAC'],
+    description: 'Gestión operativa viva del predio —completamente separada del simulador satelital territorial 5°E—. Orquesta en un entorno 3D y panel de operación todo lo que ocurre puertas adentro del campo: cultivos y Corte Vivo (0–90 cm SPAC), animales (control de peso, calendario de vacunas, rotación de potreros), recursos y energía (paneles solares, interruptores, sensores, cámaras y flujos energéticos e hídricos).',
     highlights: [
       'Gestión de Animales: registro de peso, historial y alertas de vacunas, y rotación de potreros',
-      'Gestión de Cultivos: bitácora de tratamientos fitosanitarios, fenología y recomendaciones por cuartel',
+      'Gestión de Cultivos & Corte Vivo (0–90 cm SPAC): fenología, tratamientos y dinámica suelo–planta–atmósfera',
       'Recursos & Energía: monitoreo y control de paneles solares, interruptores, sensores, cámaras y flujos energéticos e hídricos',
-      'Separación limpia respecto a xVisorSatelital y alimentación biofísica continua desde xEcosystemMonitor',
+      'Separación limpia respecto a 5°E · Quinto Elemento y alimentación biofísica continua desde xEcosystemMonitor',
       'Datasets operativos reales integrados del Predio Meniels (Parral, 24.8 ha)'
     ],
     dataSources: [
@@ -338,11 +338,11 @@ export const PRODUCTS_REGISTRY: ProductDefinition[] = [
     pricingModel: 'Módulo Puente SaaS / Integrado',
     logoUrl: './logo-rewild.png',
     previewImageUrl: './rewildmapper-gis.png',
-    architectureRole: 'Puente Ecológico entre xVisorSatelital y xGemeloDigital',
+    architectureRole: 'Puente Ecológico entre 5°E · Quinto Elemento y AgriTwin',
     techStack: ['MONICA 1D', 'DestinE Surrogates', 'SoilGrids / Base Suelos', 'Richards 1D', 'Python', 'FAO-56'],
-    description: 'El puente ecológico que conecta la macro-escala de xVisorSatelital con la operación predial de xGemeloDigital (evolución de Wetland Monitor). Toma la grilla gruesa de datos satelitales, la acopla con modelos subrogados MONICA/DestinE y la base de suelos para describir por capas lo que ocurre bajo la superficie y modelar las interacciones biogeoquímicas, biofísicas y meteorológicas suelo–planta–agua–atmósfera sin necesidad de enterrar sondas.',
+    description: 'El puente ecológico que conecta la macro-escala de 5°E · Quinto Elemento con la operación predial de AgriTwin (evolución de Wetland Monitor). Toma la grilla gruesa de datos satelitales, la acopla con modelos subrogados MONICA/DestinE y la base de suelos para describir por capas lo que ocurre bajo la superficie y modelar las interacciones biogeoquímicas, biofísicas y meteorológicas suelo–planta–agua–atmósfera sin necesidad de enterrar sondas.',
     highlights: [
-      'Conecta directamente la grilla satelital gruesa de xVisorSatelital con los cuarteles de xGemeloDigital',
+      'Conecta directamente la grilla satelital gruesa de 5°E · Quinto Elemento con los cuarteles de AgriTwin',
       'Stack científico: modelos subrogados MONICA + DestinE + base de datos de suelos por horizontes',
       'Descripción estratificada por capas de humedad, carbono, nitrógeno y potencial mátrico en el perfil del suelo',
       'Modela interacciones biogeoquímicas, biofísicas y meteorológicas del continuo suelo–planta–agua–atmósfera',
@@ -360,8 +360,8 @@ export const PRODUCTS_REGISTRY: ProductDefinition[] = [
         endpoint: '/api/ecosystem-monitor/soil-layers.json',
         samplePayload: {
           bridgeId: 'ECO-BRIDGE-PARRAL-01',
-          sourceGrid: 'xVisorSatelital (Sentinel-2 + DestinE)',
-          targetTwin: 'xGemeloDigital (Predio Meniels)',
+          sourceGrid: '5°E · Quinto Elemento (Sentinel-2 + DestinE)',
+          targetTwin: 'AgriTwin (Predio Meniels)',
           layers: {
             h1_0_20cm_vwc: 31.8,
             h2_20_60cm_vwc: 35.4,

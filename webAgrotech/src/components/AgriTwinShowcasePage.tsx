@@ -20,8 +20,8 @@ export const AgriTwinShowcasePage: React.FC<AgriTwinShowcasePageProps> = ({ onNa
   // Actualizar el título del documento según el idioma
   useEffect(() => {
     document.title = lang === 'en'
-      ? 'AgriTwin OS | Cyber-Physical Digital Twin for Agriculture & Watershed Intelligence'
-      : 'AgriTwin OS | Gemelo Digital Ciberfísico para Agricultura y Cuencas Hidrográficas';
+      ? 'AgriTwin | Operational 3D Farm Digital Twin'
+      : 'AgriTwin | Gemelo Digital Operativo 3D para tu Predio';
   }, [lang]);
 
   // Modal de demostración / contacto
@@ -221,14 +221,16 @@ export const AgriTwinShowcasePage: React.FC<AgriTwinShowcasePageProps> = ({ onNa
               <div>
                 <div className="flex items-center gap-2">
                   <span className="font-extrabold text-sm sm:text-base tracking-wider text-white font-mono">
-                    AGRITWIN<span className="text-[#FF5A36]">.OS</span>
+                    AGRITWIN<span className="text-[#FF5A36]"> 3D</span>
                   </span>
                   <span className="text-[10px] px-2 py-0.5 rounded bg-[#092226] border border-[#2DD4BF]/50 text-[#2DD4BF] font-mono font-bold hidden md:inline whitespace-nowrap">
-                    v2.6.4 LIVING LAB
+                    FARM DIGITAL TWIN
                   </span>
                 </div>
                 <p className="text-[10px] text-slate-400 font-mono hidden lg:block">
-                  Maule South Observatory [35°58'48"S, 71°45'00"W]
+                  {lang === 'en'
+                    ? 'Operational 3D Farm Twin · Crops, Livestock, Soil & Energy'
+                    : 'Gemelo Digital Operativo 3D · Cultivos, Ganado, Suelo y Energía'}
                 </p>
               </div>
             </div>
@@ -249,7 +251,7 @@ export const AgriTwinShowcasePage: React.FC<AgriTwinShowcasePageProps> = ({ onNa
               {lang === 'en' ? '04. Data Architecture' : '04. Arquitectura'}
             </a>
             <button
-              onClick={() => onNavigate ? onNavigate('vault') : window.open('./docs/PAPER_CIENTIFICO_AGRITWIN_IMPRIMIBLE.html', '_blank')}
+              onClick={() => onNavigate ? onNavigate('vault') : window.open('./docs/PAPER_1_PREDIAL_XGEMELODIGITAL_IMPRIMIBLE.html', '_blank')}
               className="text-[#2DD4BF] hover:text-white transition-colors flex items-center gap-1 cursor-pointer font-bold px-2 py-1 rounded bg-[#092226] border border-[#2DD4BF]/40"
               title="Abrir Bóveda Técnica y Papers Científicos"
             >
@@ -296,15 +298,15 @@ export const AgriTwinShowcasePage: React.FC<AgriTwinShowcasePageProps> = ({ onNa
       <section id="dossier" className="relative pt-16 pb-20 border-b border-[#1A314A] bg-gradient-to-b from-[#050D15] via-[#091522] to-[#0D1E30] overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 lg:px-8 relative z-10 space-y-8">
           
-          {/* Eyebrow de Documento Técnico */}
+          {/* Eyebrow */}
           <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
-            <span className="px-3 py-1 rounded-full bg-[#0E2034] border border-[#2DD4BF]/60 text-[#2DD4BF] font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-[0_0_12px_rgba(45,212,191,0.2)]">
-              <span className="w-2 h-2 rounded-full bg-[#2DD4BF] animate-pulse" />
-              {lang === 'en' ? 'OPERATIONAL BIOPHYSICAL DOSSIER' : 'MEMORIA TÉCNICA OPERACIONAL'}
+            <span className="px-3 py-1 rounded-full bg-[#0E2034] border border-[#FF5A36]/60 text-[#FF5A36] font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-[0_0_12px_rgba(255,90,54,0.2)]">
+              <span className="w-2 h-2 rounded-full bg-[#FF5A36] animate-pulse" />
+              {lang === 'en' ? 'INSIDE THE FENCE · OPERATIONAL 3D FARM TWIN' : 'DE LA REJA HACIA ADENTRO · GEMELO DIGITAL OPERATIVO 3D'}
             </span>
             <span className="text-slate-400">|</span>
             <span className="text-slate-300">
-              {lang === 'en' ? 'Target: Maule South Watershed & Parral Commercial Orchard' : 'Área: Cuenca Maule Sur & Huerto Comercial Parral'}
+              {lang === 'en' ? 'Reference Property: Parral Commercial Orchard & Mixed Farm (24.8 ha)' : 'Predio de Referencia: Huerto Comercial & Campo Mixto Parral (24,8 ha)'}
             </span>
           </div>
 
@@ -312,57 +314,63 @@ export const AgriTwinShowcasePage: React.FC<AgriTwinShowcasePageProps> = ({ onNa
           <div className="space-y-6 max-w-5xl">
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
               {lang === 'en' ? (
-                <>Two Separated Worlds, <span className="text-[#FF5A36] underline decoration-[#FF5A36]/40 underline-offset-8">One Ecological Bridge</span>.</>
+                <>See, Measure & Operate Your <span className="text-[#FF5A36] underline decoration-[#FF5A36]/40 underline-offset-8">Entire Farm in 3D</span>.</>
               ) : (
-                <>Dos Mundos Separados, <span className="text-[#FF5A36] underline decoration-[#FF5A36]/40 underline-offset-8">Un Puente Ecológico</span>.</>
+                <>Ve, Mide y Opera tu <span className="text-[#FF5A36] underline decoration-[#FF5A36]/40 underline-offset-8">Campo Completo en 3D</span>.</>
               )}
             </h1>
             
-            {/* Párrafo Narrativo Técnico (Separación de Mundos + Prefijo xNombre) */}
+            {/* Relato Comercial Cara al Cliente */}
             <p className="text-base sm:text-lg text-slate-300 font-serif leading-relaxed max-w-4xl">
               {lang === 'en' ? (
-                'We explicitly separate two domains formerly grouped under one roof: xVisorSatelital (Avatar Mode • 4 Elements: Water, Fire, Air, Earth — territorial multi-hazard simulator) and xGemeloDigital (also referred to as xAgriTwin — live operational management of animals, crops, resources, and farm energy). Both worlds are linked by xEcosystemMonitor, our ecological bridge translating coarse satellite grids + MONICA/DestinE surrogates + soil databases into layered soil–plant–water–atmosphere physics. (Provisional "x" prefix pending final brand naming.)'
+                'AgriTwin is your living operational command center inside the property gate. Manage crops, livestock rotation, solar & water flows, cameras, drones, and live 0–90 cm soil–plant anatomy (Corte Vivo) from a single 3D twin—automatically fed with watershed climate and soil intelligence from 5°E Quinto Elemento.'
               ) : (
-                'Separamos explícitamente dos productos que antes agrupábamos bajo el nombre AgriTwin: xVisorSatelital (Modo Avatar • 4 Elementos: Agua, Fuego, Aire, Tierra — simulador satelital territorial multiamenaza) y xGemeloDigital (referido también como xAgriTwin — gestión operativa viva del predio: animales, cultivos, recursos y energía). Ambos mundos se conectan mediante xEcosystemMonitor, el puente ecológico que traduce la grilla satelital gruesa + modelos subrogados MONICA/DestinE + base de suelos en capas vivas suelo–planta–agua–atmósfera. (El prefijo "x" es provisional mientras definimos el Naming oficial.)'
+                'AgriTwin es tu centro de operación vivo puertas adentro del predio. Gestiona cultivos, rotación ganadera, flujos de agua y energía solar, cámaras, drones y la anatomía viva suelo–planta 0–90 cm (Corte Vivo) desde un solo gemelo 3D —alimentado automáticamente con el clima y suelo territorial de 5°E Quinto Elemento.'
               )}
             </p>
 
-            {/* Mapa Rápido de Arquitectura Separada */}
+            {/* 3 Pilares Operativos de AgriTwin */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1 font-mono text-xs">
-              <div className="p-3.5 rounded-2xl bg-[#0A1826] border border-blue-500/40 space-y-1">
-                <span className="text-[10px] text-blue-300 font-bold uppercase">2. xVisorSatelital • 4 Elementos</span>
+              <div className="p-3.5 rounded-2xl bg-[#0A1826] border border-[#FF5A36]/45 space-y-1">
+                <span className="text-[10px] text-[#FF5A36] font-bold uppercase">
+                  {lang === 'en' ? '01 · Crops, Livestock & Energy' : '01 · Cultivos, Ganado & Energía'}
+                </span>
                 <p className="text-[11px] text-slate-300 font-sans">
                   {lang === 'en'
-                    ? 'Territorial multi-hazard simulator (Water, Fire, Air, Earth + MONICA/DestinE soil modeling).'
-                    : 'Simulador satelital territorial multiamenaza: Agua, Fuego, Aire y Tierra (MONICA + DestinE).'}
+                    ? 'Parcel treatments & phenology, cattle weight/vaccines/paddock rotation, solar generation, switches, pumps, and operator notes.'
+                    : 'Tratamientos y fenología por cuartel, peso/vacunas/rotación de ganado, energía solar, interruptores, bombas y bitácora.'}
                 </p>
               </div>
               <div className="p-3.5 rounded-2xl bg-[#0A1826] border border-[#2DD4BF]/50 space-y-1">
-                <span className="text-[10px] text-[#2DD4BF] font-bold uppercase">5. xEcosystemMonitor • Puente</span>
+                <span className="text-[10px] text-[#2DD4BF] font-bold uppercase">
+                  {lang === 'en' ? '02 · Corte Vivo (0–90 cm SPAC)' : '02 · Corte Vivo (SPAC 0–90 cm)'}
+                </span>
                 <p className="text-[11px] text-slate-300 font-sans">
                   {lang === 'en'
-                    ? 'Ecological bridge (ex-Wetland Monitor): soil–plant–water–atmosphere layers.'
-                    : 'Puente ecológico (ex-Wetland Monitor): capas biogeoquímicas suelo–planta–agua–atmósfera.'}
+                    ? 'Live soil–plant–atmosphere cross-section per parcel using virtual soil stations—ready to calibrate with Phase 2 FDR probes.'
+                    : 'Sección viva suelo–planta–atmósfera por cuartel con estaciones virtuales —calibrable con sondas FDR físicas en Fase 2.'}
                 </p>
               </div>
-              <div className="p-3.5 rounded-2xl bg-[#0A1826] border border-[#FF5A36]/50 space-y-1">
-                <span className="text-[10px] text-[#FF5A36] font-bold uppercase">3. xGemeloDigital (xAgriTwin)</span>
+              <div className="p-3.5 rounded-2xl bg-[#0A1826] border border-amber-400/45 space-y-1">
+                <span className="text-[10px] text-amber-300 font-bold uppercase">
+                  {lang === 'en' ? '03 · 2D/3D Design, Keyline & Vision' : '03 · Diseño 2D/3D, Keyline & Visión'}
+                </span>
                 <p className="text-[11px] text-slate-300 font-sans">
                   {lang === 'en'
-                    ? 'Live operational farm twin: animals, crops, solar panels, switches, sensors, and water/energy flows.'
-                    : 'Gestión operativa viva del predio: animales, cultivos, energía solar, interruptores, sensores y cámaras.'}
+                    ? 'Interactive parcel & permaculture/Keyline editor plus live IP/4G cameras and drone orthomosaic missions.'
+                    : 'Editor interactivo de cuarteles y diseño Keyline/permacultura, más cámaras IP/4G y misiones de dron en vivo.'}
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Botones Principales con Colores Vivos de la Paleta */}
+          {/* Botones Principales */}
           <div className="flex flex-wrap items-center gap-4 pt-3 font-mono text-xs">
             <button
               onClick={() => setIsDemoModalOpen(true)}
               className="flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#FF5A36] hover:bg-[#FF6E4A] text-white font-bold transition-all shadow-[0_4px_25px_rgba(255,90,54,0.45)] hover:shadow-[0_6px_35px_rgba(255,90,54,0.65)] active:scale-[0.98] cursor-pointer"
             >
-              <span>{lang === 'en' ? 'Request Pilot Calibration for Your Property' : 'Solicitar Calibración en tu Predio'}</span>
+              <span>{lang === 'en' ? 'Request 3D Pilot for Your Farm' : 'Solicitar Gemelo 3D de tu Predio'}</span>
               <ArrowRight className="w-4 h-4 text-white" />
             </button>
 
@@ -370,57 +378,59 @@ export const AgriTwinShowcasePage: React.FC<AgriTwinShowcasePageProps> = ({ onNa
               href="#casos"
               className="flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#092226] hover:bg-[#0E3238] border-2 border-[#2DD4BF] text-[#2DD4BF] hover:text-white font-bold transition-all shadow-[0_0_15px_rgba(45,212,191,0.25)]"
             >
-              <span>{lang === 'en' ? 'Review Field Screen Captures ↓' : 'Examinar Capturas del Sistema ↓'}</span>
+              <span>{lang === 'en' ? 'Review 3D Farm Captures ↓' : 'Ver Capturas del Predio 3D ↓'}</span>
             </a>
 
-            <a
-              href="#sandbox"
-              className="flex items-center gap-2 px-4 py-3.5 rounded-xl bg-[#0F1E30] hover:bg-[#162B44] border border-[#23456B] text-slate-200 font-semibold transition-all"
-            >
-              <Sliders className="w-4 h-4 text-[#FF5A36]" />
-              <span>{lang === 'en' ? 'Interactive FAO-56 Simulator' : 'Simulador FAO-56 Interactivo'}</span>
-            </a>
+            {onNavigate && (
+              <button
+                onClick={() => onNavigate('quinto-elemento')}
+                className="flex items-center gap-2 px-4 py-3.5 rounded-xl bg-[#0F1E30] hover:bg-[#162B44] border border-[#23456B] text-slate-200 font-semibold transition-all cursor-pointer"
+              >
+                <Globe className="w-4 h-4 text-[#2DD4BF]" />
+                <span>{lang === 'en' ? 'Watershed Scale? Explore 5°E' : '¿Escala Cuenca? Ver 5°E'}</span>
+              </button>
+            )}
           </div>
 
-          {/* Cinta de Validación Numérica Real de Campo */}
+          {/* Cinta de Validación Predial Real */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-4 font-mono text-xs">
             <div className="p-4 rounded-2xl bg-[#0B1726] border border-[#1F3A5A] space-y-1">
               <span className="text-slate-400 text-[10px] uppercase block tracking-wider">
-                {lang === 'en' ? 'Watershed Domain' : 'Dominio de Cuenca'}
+                {lang === 'en' ? 'Reference 3D Farm' : 'Predio Piloto 3D'}
               </span>
-              <div className="text-2xl font-bold text-white">122,000 ha</div>
+              <div className="text-2xl font-bold text-white">24.8 ha</div>
               <p className="text-[11px] text-[#2DD4BF] font-sans">
-                {lang === 'en' ? 'Maule South Digital Elevation Grid' : 'Malla de Elevación Digital Maule Sur'}
+                {lang === 'en' ? 'Sub-meter 3D PBR farm twin (Parral)' : 'Gemelo 3D PBR submétrico (Parral)'}
               </p>
             </div>
 
             <div className="p-4 rounded-2xl bg-[#0B1726] border border-[#1F3A5A] space-y-1">
               <span className="text-slate-400 text-[10px] uppercase block tracking-wider">
-                {lang === 'en' ? 'Soil Empirical Proof' : 'Calibración en Suelo'}
+                {lang === 'en' ? 'Corte Vivo Soil Profile' : 'Perfil Corte Vivo SPAC'}
               </span>
-              <div className="text-2xl font-bold text-[#2DD4BF]">R² = 0.942</div>
+              <div className="text-2xl font-bold text-[#2DD4BF]">0–90 cm</div>
               <p className="text-[11px] text-slate-300 font-sans">
-                {lang === 'en' ? 'Shelby core samples vs. 3-depth FDR' : 'Muestras Shelby vs. sondas FDR tri-estrato'}
+                {lang === 'en' ? 'R² = 0.942 vs. Shelby cores & FDR' : 'R² = 0,942 vs. muestras Shelby y FDR'}
               </p>
             </div>
 
             <div className="p-4 rounded-2xl bg-[#0B1726] border border-[#1F3A5A] space-y-1">
               <span className="text-slate-400 text-[10px] uppercase block tracking-wider">
-                {lang === 'en' ? 'Katabatic Warning' : 'Alerta Catabática'}
+                {lang === 'en' ? 'Frost Lead Time' : 'Anticipación Helada'}
               </span>
-              <div className="text-2xl font-bold text-[#FB7185]">4 Hours Ahead</div>
+              <div className="text-2xl font-bold text-[#FB7185]">{lang === 'en' ? '4 Hours Ahead' : '4 Horas Antes'}</div>
               <p className="text-[11px] text-slate-300 font-sans">
-                {lang === 'en' ? 'Thermodynamic inversion forecast' : 'Inversión térmica antes de -1.8°C crítico'}
+                {lang === 'en' ? 'Parcel-level micro-depression alerts' : 'Alertas por cuartel antes de -1,8 °C'}
               </p>
             </div>
 
             <div className="p-4 rounded-2xl bg-[#0B1726] border border-[#1F3A5A] space-y-1">
               <span className="text-slate-400 text-[10px] uppercase block tracking-wider">
-                {lang === 'en' ? 'Energy Optimization' : 'Optimización de Bombeo'}
+                {lang === 'en' ? 'Pumping Energy Saved' : 'Ahorro Eléctrico Bombeo'}
               </span>
               <div className="text-2xl font-bold text-[#FF5A36]">-32.4% kWh</div>
               <p className="text-[11px] text-slate-300 font-sans">
-                {lang === 'en' ? 'Eliminating over-irrigation anoxia' : 'Eliminando anoxia por sobreriego'}
+                {lang === 'en' ? 'Valley-tariff & anti-anoxia irrigation' : 'Riego en tarifa valle sin asfixia radicular'}
               </p>
             </div>
           </div>
@@ -428,167 +438,25 @@ export const AgriTwinShowcasePage: React.FC<AgriTwinShowcasePageProps> = ({ onNa
         </div>
       </section>
 
-      {/* ─── 2. CASOS DE CAMPO: RECORRIDO CON PANTALLAZOS DE LA APP REAL ──────── */}
+      {/* ─── 2. CASOS DE CAMPO PREDIALES (100% PUERTAS ADENTRO) ──────────────── */}
       <section id="casos" className="py-20 border-b border-[#1A314A] bg-[#07111B] space-y-24">
-        
-        {/* Caso 1: Escala Cuenca - Propagación de Incendios y Red Hídrica */}
-        <div className="max-w-7xl mx-auto px-4 lg:px-8 space-y-8">
-          
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#1A314A] pb-6">
-            <div className="space-y-2 max-w-2xl">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#FF5A36] uppercase tracking-wider">
-                <Flame className="w-4 h-4 text-[#FF5A36]" />
-                <span>{lang === 'en' ? 'CASE STUDY 01 • xVisorSatelital (4 ELEMENTS • 122,000 HA)' : 'CASO OPERATIVO 01 • xVisorSatelital (4 ELEMENTOS • 122.000 HA)'}</span>
-              </div>
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-white">
-                {lang === 'en' ? 'xVisorSatelital: 4-Element Watershed & FWI Spread' : 'xVisorSatelital: 4 Elementos & Propagación FWI'}
-              </h2>
-              <p className="text-slate-300 text-sm font-serif">
-                {lang === 'en' 
-                  ? 'Territorial multi-hazard simulator separated from farm operations (Avatar Mode 8.2b): Water (rainfall, DGA river gauges, flood risk), Fire (WUI Pyro-Vortex & FWI spread), Air (Puelche, katabatic frost, tornado risk), and Earth (landslides & MONICA + DestinE soil modeling).'
-                  : 'Simulador satelital territorial separado de la gestión predial (Modo Avatar 8.2b): Agua (precipitaciones, caudales DGA, inundación), Fuego (Piro-Vórtice WUI y propagación), Aire (Puelche, heladas katabáticas, tornados) y Tierra (deslizamientos y suelos MONICA + DestinE).'
-                }
-              </p>
-            </div>
 
-            <div className="flex items-center gap-2 font-mono text-xs">
-              <span className="px-3 py-1.5 rounded-lg bg-[#0E1E30] border border-[#FF5A36]/50 text-[#FF5A36] font-bold">
-                {lang === 'en' ? 'Canadian FWI Grid' : 'Malla FWI Canadiense'}
-              </span>
-              <span className="px-3 py-1.5 rounded-lg bg-[#0E1E30] border border-[#2DD4BF]/50 text-[#2DD4BF] font-bold">
-                {lang === 'en' ? 'DEM: 12.5m ALOS' : 'DEM: 12.5m ALOS'}
-              </span>
-            </div>
-          </div>
-
-          {/* Screenshot de Incendios en Contenedor Twilight */}
-          <div className="rounded-3xl bg-[#0A1624] border-2 border-[#FF5A36]/50 p-4 sm:p-6 shadow-[0_15px_50px_rgba(7,17,27,0.9)] space-y-4">
-            
-            <div className="flex items-center justify-between border-b border-[#1A314A] pb-3 font-mono text-[11px]">
-              <div className="flex items-center gap-2">
-                <div className="flex items-center gap-1.5">
-                  <span className="w-3 h-3 rounded-full bg-[#FB7185] inline-block shadow-[0_0_6px_rgba(251,113,133,0.8)]" />
-                  <span className="w-3 h-3 rounded-full bg-[#FF5A36] inline-block shadow-[0_0_6px_rgba(255,90,54,0.8)]" />
-                  <span className="w-3 h-3 rounded-full bg-[#2DD4BF] inline-block shadow-[0_0_6px_rgba(45,212,191,0.8)]" />
-                </div>
-                <span className="text-slate-400 ml-2">agritwin://watershed/wildfire-fwi-spread-model</span>
-              </div>
-              <span className="text-[#FF5A36] font-bold flex items-center gap-1.5">
-                <Activity className="w-3.5 h-3.5 text-[#FF5A36]" />
-                {lang === 'en' ? 'LIVE APP SCREENSHOT' : 'PANTALLAZO OPERATIVO EN VIVO'}
-              </span>
-            </div>
-
-            <div 
-              onClick={() => setLightboxImage({
-                src: './assets/app_screens/cuenca_wildfire_simulation.jpg',
-                title: lang === 'en' ? 'Wildfire Spread & Plume Prediction' : 'Predicción y Propagación de Incendio Forestal',
-                desc: lang === 'en' ? 'Real simulation of fire perimeter, smoke plume, wind vectors, and Keyline slowdown barriers.' : 'Simulación real de perímetro de fuego, pluma de humo, vectores de viento y desaceleración en Keyline.'
-              })}
-              className="rounded-2xl overflow-hidden border border-[#FF5A36]/40 relative h-[380px] sm:h-[480px] bg-black cursor-pointer group"
-            >
-              <img 
-                src="./assets/app_screens/cuenca_wildfire_simulation.jpg" 
-                alt="AgriTwin Wildfire Spread Tool" 
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-102"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#050D15]/95 via-transparent to-transparent flex items-end justify-between p-4 sm:p-6">
-                <div className="space-y-1">
-                  <span className="text-xs font-mono text-[#FF5A36] font-bold block">
-                    {lang === 'en' ? '● FWI Fire Propagation & Keyline Slowdown' : '● Propagación FWI & Amortiguación por Keyline'}
-                  </span>
-                  <p className="text-xs text-slate-300 font-serif max-w-2xl">
-                    {lang === 'en' 
-                      ? 'Actual AgriTwin screen modeling flame advance vectors under 24.5 km/h Puelche winds, showing vegetative barrier slowdown.'
-                      : 'Captura real de AgriTwin modelando vectores de avance del frente de fuego bajo viento Puelche de 24.5 km/h y desaceleración en cortafuegos.'
-                    }
-                  </p>
-                </div>
-                <span className="pointer-events-none px-3 py-1.5 rounded-lg bg-[#07111B]/80 border border-[#FF5A36]/50 text-[#FF5A36] text-xs font-mono flex items-center gap-1.5 backdrop-blur-md">
-                  <ZoomIn className="w-3.5 h-3.5" />
-                  <span>{lang === 'en' ? 'Enlarge' : 'Ampliar'}</span>
-                </span>
-              </div>
-            </div>
-
-            {/* Cintas de Métricas con Colores Vivos */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs pt-1">
-              <div className="p-3.5 rounded-xl bg-[#0E1E30] border border-[#FF5A36]/40">
-                <span className="text-slate-400 text-[10px] block">{lang === 'en' ? 'Fire Weather Index (FWI)' : 'Índice FWI de Incendio'}</span>
-                <span className="text-[#FF5A36] font-bold text-sm">{lang === 'en' ? 'Extreme (FWI > 38)' : 'Extremo (FWI > 38)'}</span>
-              </div>
-              <div className="p-3.5 rounded-xl bg-[#0E1E30] border border-[#FF5A36]/40">
-                <span className="text-slate-400 text-[10px] block">{lang === 'en' ? 'Puelche Wind Acceleration' : 'Aceleración Viento Puelche'}</span>
-                <span className="text-orange-300 font-bold text-sm">24.5 km/h E-SE (HR &lt; 18%)</span>
-              </div>
-              <div className="p-3.5 rounded-xl bg-[#0E1E30] border border-[#2DD4BF]/40">
-                <span className="text-slate-400 text-[10px] block">{lang === 'en' ? 'Buffer Slowdown Ratio' : 'Desaceleración por Cortafuegos'}</span>
-                <span className="text-[#2DD4BF] font-bold text-sm">{lang === 'en' ? '-58% Spread Rate' : '-58% Tasa de Avance'}</span>
-              </div>
-            </div>
-
-          </div>
-
-          {/* Notas de Ingeniería de Campo */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 font-sans text-xs">
-            <div className="p-4 rounded-xl bg-[#0B1726] border border-[#1F3A5A] space-y-1.5">
-              <h4 className="font-bold text-white font-mono text-xs flex items-center gap-1.5">
-                <Waves className="w-3.5 h-3.5 text-[#2DD4BF]" />
-                {lang === 'en' ? 'DGA Hydrometric Coupling' : 'Acoplamiento Fluviométrico DGA'}
-              </h4>
-              <p className="text-slate-300 font-serif leading-relaxed">
-                {lang === 'en' 
-                  ? 'Continuous integration with official stream gauges on Longaví and Perquilauquén rivers for irrigation water entitlement management.'
-                  : 'Integración continua de telemetría de caudales con estaciones oficiales DGA en ríos Longaví y Perquilauquén para gestión de turnos.'
-                }
-              </p>
-            </div>
-
-            <div className="p-4 rounded-xl bg-[#0B1726] border border-[#1F3A5A] space-y-1.5">
-              <h4 className="font-bold text-white font-mono text-xs flex items-center gap-1.5">
-                <Droplets className="w-3.5 h-3.5 text-[#2DD4BF]" />
-                {lang === 'en' ? '32 Rural APR Wells' : '32 Pozos APR Comunitarios'}
-              </h4>
-              <p className="text-slate-300 font-serif leading-relaxed">
-                {lang === 'en' 
-                  ? 'Dynamic piezometric head tracking across rural drinking water committees to anticipate summer aquifer drawdown.'
-                  : 'Monitoreo de niveles freáticos en 32 comités de agua potable rural para predecir con anticipación el abatimiento estival.'
-                }
-              </p>
-            </div>
-
-            <div className="p-4 rounded-xl bg-[#0B1726] border border-[#1F3A5A] space-y-1.5">
-              <h4 className="font-bold text-white font-mono text-xs flex items-center gap-1.5">
-                <Flame className="w-3.5 h-3.5 text-[#FF5A36]" />
-                {lang === 'en' ? 'Topographic Wind Vectoring' : 'Vectores de Viento Topográfico'}
-              </h4>
-              <p className="text-slate-300 font-serif leading-relaxed">
-                {lang === 'en' 
-                  ? 'Numerical modeling of down-valley Foehn acceleration that triggers flash-dry soil events and catastrophic fire spread.'
-                  : 'Modelación numérica de aceleración catabática del Puelche que detona desecamiento súbito del suelo y riesgo de incendio.'
-                }
-              </p>
-            </div>
-          </div>
-
-        </div>
-
-        {/* Caso 2: Escala Predio - Casa Tudor y Panel de Clima 7 Días */}
+        {/* Caso 1: Gemelo Operativo 3D, Microclima y Flujos de Energía */}
         <div className="max-w-7xl mx-auto px-4 lg:px-8 space-y-8">
           
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#1A314A] pb-6">
             <div className="space-y-2 max-w-2xl">
               <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#FB7185] uppercase tracking-wider">
                 <Compass className="w-4 h-4 text-[#FB7185]" />
-                <span>{lang === 'en' ? 'CASE STUDY 02 • xGemeloDigital / xAgriTwin (24.8 HA)' : 'CASO OPERATIVO 02 • xGemeloDigital / xAgriTwin (24.8 HA)'}</span>
+                <span>{lang === 'en' ? 'CASE STUDY 01 • LIVE 3D FARM OPERATIONS (24.8 HA)' : 'CASO OPERATIVO 01 • OPERACIÓN VIVA EN 3D (24,8 HA)'}</span>
               </div>
               <h2 className="text-2xl sm:text-4xl font-extrabold text-white">
-                {lang === 'en' ? 'xGemeloDigital: Live Farm Operations & Energy Flows' : 'xGemeloDigital: Gestión Operativa Viva & Flujos del Predio'}
+                {lang === 'en' ? 'AgriTwin 3D: Infrastructure, Microclimate & Energy Flows' : 'AgriTwin 3D: Infraestructura, Microclima & Flujos Energéticos'}
               </h2>
               <p className="text-slate-300 text-sm font-serif">
                 {lang === 'en' 
-                  ? 'Live operational farm twin separated from satellite mode: animals (weight, vaccines, grazing rotation), crops (treatments, recommendations), and resources & energy (solar panels, switches, sensors, cameras, water and power flows).'
-                  : 'Gestión operativa viva puertas adentro (separada del modo satelital): animales (peso, vacunas, rotación), cultivos (tratamientos, recomendaciones) y recursos y energía (paneles solares, interruptores, sensores, cámaras y flujos energéticos e hídricos).'
+                  ? 'Navigate your property in 3D with a live operational drawer: 7-day hourly microclimate, solar power & pump switches, water tank balances, livestock rotation, and operator field notes.'
+                  : 'Recorre tu campo en 3D con un panel operativo vivo: microclima horario a 7 días, energía solar e interruptores de bombeo, balance de estanques, rotación ganadera y notas de campo.'
                 }
               </p>
             </div>
@@ -715,22 +583,22 @@ export const AgriTwinShowcasePage: React.FC<AgriTwinShowcasePageProps> = ({ onNa
 
         </div>
 
-        {/* Caso 3: Escala Cuartel - Sensores FDR Tri-Estrato y Canopia */}
+        {/* Caso 2: Escala Cuartel - Cultivos, Ganado, Cámaras y Sondas */}
         <div className="max-w-7xl mx-auto px-4 lg:px-8 space-y-8">
           
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#1A314A] pb-6">
             <div className="space-y-2 max-w-2xl">
               <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#2DD4BF] uppercase tracking-wider">
                 <Layers className="w-4 h-4 text-[#2DD4BF]" />
-                <span>{lang === 'en' ? 'CASE STUDY 03 • xEcosystemMonitor (ECOLOGICAL BRIDGE) + Phase 2 xKitsIoT' : 'CASO OPERATIVO 03 • xEcosystemMonitor (PUENTE ECOLÓGICO) + Fase 2 xKitsIoT'}</span>
+                <span>{lang === 'en' ? 'CASE STUDY 02 • PARCEL MANAGEMENT, SENSORS & VISION' : 'CASO OPERATIVO 02 • CUARTELES, SENSORES & CÁMARAS'}</span>
               </div>
               <h2 className="text-2xl sm:text-4xl font-extrabold text-white">
-                {lang === 'en' ? 'Soil–Plant–Water–Atmosphere Layers & Phase 2 Calibration' : 'Capas Suelo–Planta–Agua–Atmósfera & Calibración Fase 2'}
+                {lang === 'en' ? 'In-Scene 3D HUDs, Crop Care & Tri-Horizon Probes' : 'HUDs en Escena 3D, Manejo de Cuarteles & Sondas'}
               </h2>
               <p className="text-slate-300 text-sm font-serif">
                 {lang === 'en' 
-                  ? 'xEcosystemMonitor (ex-Wetland Monitor) bridges xVisorSatelital and xGemeloDigital using MONICA/DestinE surrogates and soil databases by depth layer—later calibrated physically in Phase 2 via xKitsIoT tri-horizon FDR probes.'
-                  : 'xEcosystemMonitor (ex-Wetland Monitor) une xVisorSatelital con xGemeloDigital mediante modelos subrogados MONICA/DestinE y bases de suelos por capas —calibrado físicamente en Fase 2 con sondas FDR tri-estrato de xKitsIoT.'
+                  ? 'Inspect orchards, pastures, livestock lots, and IP/4G cameras directly inside the 3D scene. Start 100% software with virtual soil stations (bridged from 5°E) and upgrade to Phase 2 tri-horizon FDR probes when ready.'
+                  : 'Inspecciona huertos, praderas, lotes de ganado y cámaras IP/4G directamente en la escena 3D. Comienza 100% software con estaciones virtuales (puente desde 5°E) y escala a sondas FDR físicas en Fase 2.'
                 }
               </p>
             </div>
@@ -855,6 +723,102 @@ export const AgriTwinShowcasePage: React.FC<AgriTwinShowcasePageProps> = ({ onNa
             </div>
           </div>
 
+        </div>
+
+        {/* Caso 3: Corte Vivo (Anatomía Suelo–Planta 0–90 cm) & Diseño Predial 2D/3D */}
+        <div className="max-w-7xl mx-auto px-4 lg:px-8 space-y-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#1A314A] pb-6">
+            <div className="space-y-2 max-w-2xl">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold text-amber-300 uppercase tracking-wider">
+                <Sparkles className="w-4 h-4 text-amber-300" />
+                <span>{lang === 'en' ? 'CASE STUDY 03 • CORTE VIVO (0–90 CM SPAC) & 2D/3D DESIGN' : 'CASO OPERATIVO 03 • CORTE VIVO (SPAC 0–90 CM) & DISEÑO 2D/3D'}</span>
+              </div>
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-white">
+                {lang === 'en' ? 'Live Root-to-Canopy Anatomy & Regenerative Editing' : 'Anatomía Viva Suelo–Planta & Edición Regenerativa'}
+              </h2>
+              <p className="text-slate-300 text-sm font-serif">
+                {lang === 'en'
+                  ? 'Open any parcel to inspect its living 0–90 cm Soil–Plant–Atmosphere cross-section (Corte Vivo), run irrigation & soil-health scenarios, or switch to 2D/3D Edit Mode to design Keyline swales, fences, solar arrays, and rotational grazing paddocks.'
+                  : 'Abre cualquier cuartel para ver su sección viva Suelo–Planta–Atmósfera de 0–90 cm (Corte Vivo), simular riegos y salud radicular, o activar el Modo Edición 2D/3D para diseñar curvas Keyline, cercos, energía solar y potreros PRV.'}
+              </p>
+            </div>
+            <div className="flex items-center gap-2 font-mono text-xs">
+              <span className="px-3 py-1.5 rounded-lg bg-[#0E1E30] border border-amber-400/50 text-amber-300 font-bold">
+                {lang === 'en' ? 'SPAC 0–90 cm' : 'SPAC 0–90 cm'}
+              </span>
+              <span className="px-3 py-1.5 rounded-lg bg-[#0E1E30] border border-[#2DD4BF]/50 text-[#2DD4BF] font-bold">
+                {lang === 'en' ? '2D/3D Keyline Editor' : 'Editor Keyline 2D/3D'}
+              </span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div
+              onClick={() => setLightboxImage({
+                src: './assets/app_screens/twin_3d_soil_tensor.png',
+                title: lang === 'en' ? 'Corte Vivo · 3D Soil–Plant Continuum (0–90 cm)' : 'Corte Vivo · Continuo Suelo–Planta 3D (0–90 cm)',
+                desc: lang === 'en' ? 'Three-horizon soil water & root-uptake tensor showing Horizon A (0–20 cm), B (20–60 cm), and C (60–90 cm) coupled to canopy transpiration.' : 'Tensor hídrico y radicular de 3 horizontes (0–20, 20–60 y 60–90 cm) acoplado a la transpiración del dosel.'
+              })}
+              className="lg:col-span-7 rounded-3xl bg-[#0A1624] border-2 border-amber-400/40 p-4 shadow-xl cursor-pointer group flex flex-col justify-between space-y-3"
+            >
+              <div className="flex items-center justify-between border-b border-[#1A314A] pb-2.5 font-mono text-[11px]">
+                <span className="text-slate-400">agritwin://corte-vivo/spac-soil-plant-profile</span>
+                <span className="text-amber-300 font-bold flex items-center gap-1">
+                  <ZoomIn className="w-3.5 h-3.5" />
+                  <span>{lang === 'en' ? 'Enlarge' : 'Ampliar'}</span>
+                </span>
+              </div>
+              <div className="rounded-2xl overflow-hidden bg-black border border-[#1A314A] h-[300px] sm:h-[360px]">
+                <img
+                  src="./assets/app_screens/twin_3d_soil_tensor.png"
+                  alt="AgriTwin Corte Vivo 3D Soil Tensor"
+                  className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                />
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 grid grid-cols-1 gap-4 font-sans text-xs">
+              <div className="p-5 rounded-2xl bg-[#0A1624] border border-[#1F3A5A] space-y-2">
+                <span className="text-[10px] font-mono font-bold text-[#2DD4BF] uppercase">CORTE VIVO · SPAC 0–90 CM</span>
+                <h4 className="text-sm font-bold text-white">
+                  {lang === 'en' ? 'See Beneath Every Parcel Without Digging' : 'Mira Bajo Cada Cuartel Sin Excavar'}
+                </h4>
+                <p className="text-slate-300 font-serif leading-relaxed">
+                  {lang === 'en'
+                    ? 'Couples canopy transpiration, matric potential, and 3-layer moisture fluxes in real time—bridging 5°E weather/soil feeds into daily irrigation decisions.'
+                    : 'Acopla transpiración del dosel, potencial mátrico y flujos de agua en 3 horizontes en tiempo real, conectando los datos de 5°E con tus decisiones diarias de riego.'}
+                </p>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-[#0A1624] border border-[#1F3A5A] space-y-2">
+                <span className="text-[10px] font-mono font-bold text-amber-300 uppercase">
+                  {lang === 'en' ? 'LIVESTOCK, CROPS & ENERGY LEDGER' : 'GANADO, CULTIVOS & FLUJO ENERGÉTICO'}
+                </span>
+                <h4 className="text-sm font-bold text-white">
+                  {lang === 'en' ? 'One Operational Record for the Whole Team' : 'Una Sola Bitácora Viva para Todo el Equipo'}
+                </h4>
+                <p className="text-slate-300 font-serif leading-relaxed">
+                  {lang === 'en'
+                    ? 'Track cattle weights, vaccination calendars, rotational paddocks (PRV), crop sprays, solar panels, and camera/drone feeds without scattered spreadsheets.'
+                    : 'Registra pesos de ganado, vacunas, rotación de potreros (PRV), aplicaciones en cultivos, paneles solares y cámaras/drones sin planillas sueltas.'}
+                </p>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-[#0A1624] border border-[#1F3A5A] space-y-2">
+                <span className="text-[10px] font-mono font-bold text-[#FF5A36] uppercase">
+                  {lang === 'en' ? '2D/3D EDIT MODE · xKEYLINE' : 'MODO EDICIÓN 2D/3D · xKEYLINE'}
+                </span>
+                <h4 className="text-sm font-bold text-white">
+                  {lang === 'en' ? 'Design New Blocks, Ponds & Fences in 3D' : 'Diseña Nuevos Cuarteles, Tranques y Cercos'}
+                </h4>
+                <p className="text-slate-300 font-serif leading-relaxed">
+                  {lang === 'en'
+                    ? 'Sketch new orchard rows, Keyline contours, agroforestry windbreaks, and storage tanks directly on your 3D terrain before moving soil.'
+                    : 'Traza hileras nuevas, curvas Keyline, cortinas agroforestales y tranques directo sobre tu topografía 3D antes de mover maquinaria.'}
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
 
       </section>
@@ -1138,34 +1102,34 @@ export const AgriTwinShowcasePage: React.FC<AgriTwinShowcasePageProps> = ({ onNa
               </thead>
               <tbody className="divide-y divide-[#1A314A] text-slate-300 font-sans">
                 <tr className="hover:bg-[#0E1E30]/50 transition-colors">
-                  <td className="py-3.5 px-4 font-mono font-bold text-white">Macro-Basin GIS</td>
-                  <td className="py-3.5 px-4 font-serif">Copernicus Sentinel-2 L2A (10m) + DGA Stream Gauges</td>
-                  <td className="py-3.5 px-4 font-mono text-cyan-300">5-day optical / 15-min river telemetry</td>
-                  <td className="py-3.5 px-4 font-serif">122,000 ha (Maule South Watershed)</td>
+                  <td className="py-3.5 px-4 font-mono font-bold text-white">{lang === 'en' ? '3D Farm Twin (PBR)' : 'Gemelo 3D del Predio (PBR)'}</td>
+                  <td className="py-3.5 px-4 font-serif">{lang === 'en' ? 'Three.js WebGL 2.0, sub-meter DEM, botanical instancing & 2D/3D editor' : 'Three.js WebGL 2.0, DEM submétrico, instanciación botánica y editor 2D/3D'}</td>
+                  <td className="py-3.5 px-4 font-mono text-cyan-300">{lang === 'en' ? '60 FPS interactive client rendering' : 'Renderizado interactivo 60 FPS en cliente'}</td>
+                  <td className="py-3.5 px-4 font-serif">{lang === 'en' ? 'Parcel-scale property twin (e.g. 24.8 ha Parral)' : 'Gemelo predial por cuartel (ej. 24,8 ha Parral)'}</td>
                 </tr>
                 <tr className="hover:bg-[#0E1E30]/50 transition-colors">
-                  <td className="py-3.5 px-4 font-mono font-bold text-white">Fire Spread (FWI)</td>
-                  <td className="py-3.5 px-4 font-serif">Canadian Forest Fire Weather Index + Keyline buffers</td>
-                  <td className="py-3.5 px-4 font-mono text-cyan-300">Hourly meteorological recalculation</td>
-                  <td className="py-3.5 px-4 font-serif">Perimeter vector propagation grid</td>
+                  <td className="py-3.5 px-4 font-mono font-bold text-white">Corte Vivo (SPAC 0–90 cm)</td>
+                  <td className="py-3.5 px-4 font-serif">{lang === 'en' ? '1D Soil–Plant–Atmosphere continuum + FAO-56 dual Kc + 5°E bridge' : 'Continuo 1D Suelo–Planta–Atmósfera + FAO-56 Kc dual + puente 5°E'}</td>
+                  <td className="py-3.5 px-4 font-mono text-cyan-300">{lang === 'en' ? 'Hourly & daily root-zone flux ledger' : 'Balance horario y diario en zona radicular'}</td>
+                  <td className="py-3.5 px-4 font-serif">{lang === 'en' ? '3 Horizons (0–20, 20–60, 60–90 cm), ETc & kPa' : '3 Horizontes (0–20, 20–60, 60–90 cm), ETc y kPa'}</td>
                 </tr>
                 <tr className="hover:bg-[#0E1E30]/50 transition-colors">
-                  <td className="py-3.5 px-4 font-mono font-bold text-white">3D Farm Twin</td>
-                  <td className="py-3.5 px-4 font-serif">Three.js WebGL (PBR materials, sub-meter DEM)</td>
-                  <td className="py-3.5 px-4 font-mono text-cyan-300">60 FPS interactive client rendering</td>
-                  <td className="py-3.5 px-4 font-serif">24.8 ha (Living Lab Maule Sur cadastre)</td>
+                  <td className="py-3.5 px-4 font-mono font-bold text-white">{lang === 'en' ? 'Crops, Livestock & Energy' : 'Cultivos, Ganado & Energía'}</td>
+                  <td className="py-3.5 px-4 font-serif">{lang === 'en' ? 'Parcel spray logs, herd weights/vaccines/PRV rotation, solar & pump flows' : 'Bitácora de cuarteles, peso/vacunas/rotación PRV, generación solar y bombeo'}</td>
+                  <td className="py-3.5 px-4 font-mono text-cyan-300">{lang === 'en' ? 'Real-time operational ledger & alerts' : 'Registro operativo y alertas en tiempo real'}</td>
+                  <td className="py-3.5 px-4 font-serif">{lang === 'en' ? 'Unified farm command & operator field notes' : 'Consola predial unificada y notas de terreno'}</td>
                 </tr>
                 <tr className="hover:bg-[#0E1E30]/50 transition-colors">
-                  <td className="py-3.5 px-4 font-mono font-bold text-white">Vadose Zone Soil Probes</td>
-                  <td className="py-3.5 px-4 font-serif">FDR Capacitance (Sentek 90cm) + van Genuchten curves</td>
-                  <td className="py-3.5 px-4 font-mono text-cyan-300">15-min LoRaWAN 915 MHz broadcast</td>
-                  <td className="py-3.5 px-4 font-serif">3 Horizons: 0-20, 20-60, 60-100cm</td>
+                  <td className="py-3.5 px-4 font-mono font-bold text-white">{lang === 'en' ? 'Vision & Drones (xVisionyVuelo)' : 'Visión & Drones (xVisionyVuelo)'}</td>
+                  <td className="py-3.5 px-4 font-serif">{lang === 'en' ? 'WebRTC IP/4G cameras + client drone NDVI/RGB orthomosaics' : 'Cámaras IP/4G WebRTC + ortomosaicos NDVI/RGB de drones del cliente'}</td>
+                  <td className="py-3.5 px-4 font-mono text-cyan-300">{lang === 'en' ? 'Sub-second live video & per-flight layers' : 'Video en vivo (<1 s) y capas por vuelo'}</td>
+                  <td className="py-3.5 px-4 font-serif">{lang === 'en' ? 'Perimeter watch, canal checks & canopy vigor' : 'Vigilancia perimetral, canales y vigor foliar'}</td>
                 </tr>
                 <tr className="hover:bg-[#0E1E30]/50 transition-colors">
-                  <td className="py-3.5 px-4 font-mono font-bold text-white">Crop Water Balance</td>
-                  <td className="py-3.5 px-4 font-serif">FAO-56 Penman-Monteith dual crop coefficient (Kc)</td>
-                  <td className="py-3.5 px-4 font-mono text-cyan-300">Continuous daily accumulated balance</td>
-                  <td className="py-3.5 px-4 font-serif">ETc in mm/day, matrix potential (kPa)</td>
+                  <td className="py-3.5 px-4 font-mono font-bold text-white">{lang === 'en' ? 'Phase 2 IoT (xKitsIoT)' : 'IoT Fase 2 (xKitsIoT)'}</td>
+                  <td className="py-3.5 px-4 font-serif">{lang === 'en' ? 'Tri-horizon FDR probes + LoRaWAN pump/valve actuators + LiFePO4 solar' : 'Sondas FDR tri-estrato + actuadores LoRaWAN bombas/válvulas + solar LiFePO4'}</td>
+                  <td className="py-3.5 px-4 font-mono text-cyan-300">{lang === 'en' ? '15-min LoRaWAN 915 MHz telemetry' : 'Telemetría LoRaWAN 915 MHz cada 15 min'}</td>
+                  <td className="py-3.5 px-4 font-serif">{lang === 'en' ? 'Physical soil calibration & automated cutoff' : 'Calibración física de suelo y corte automático'}</td>
                 </tr>
               </tbody>
             </table>
@@ -1206,81 +1170,90 @@ export const AgriTwinShowcasePage: React.FC<AgriTwinShowcasePageProps> = ({ onNa
               )}
             </div>
 
-            {/* Fila de los 3 Papers Imprimibles */}
+            {/* Fila de Papers Prediales de AgriTwin + Enlace a 5°E */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 rounded-2xl bg-[#091827] border border-blue-500/30 hover:border-blue-400/60 transition-all flex flex-col justify-between space-y-3">
+              <div className="p-4 rounded-2xl bg-[#091827] border border-[#FF5A36]/35 hover:border-[#FF5A36]/70 transition-all flex flex-col justify-between space-y-3">
                 <div className="space-y-1">
-                  <span className="text-[9px] font-mono font-bold text-blue-300 px-2 py-0.5 rounded bg-blue-950/80 border border-blue-500/30">
-                    PAPER 1 • TRL 7/8
+                  <span className="text-[9px] font-mono font-bold text-orange-300 px-2 py-0.5 rounded bg-orange-950/80 border border-[#FF5A36]/30">
+                    FARM SERIES · PAPER 1 (v2.0)
                   </span>
                   <h4 className="text-xs font-bold text-white pt-1">
-                    {lang === 'en' ? 'AgriTwin: Multiscale Biophysical Twin' : 'AgriTwin: Gemelo Digital Biofísico'}
+                    {lang === 'en' ? 'Operational 3D Farm Twin & Soil–Plant Continuum' : 'Gemelo Operativo 3D & Continuo Planta–Suelo'}
                   </h4>
                   <p className="text-[11px] text-slate-300 font-serif leading-snug">
                     {lang === 'en'
-                      ? 'Canonical IMRAD monograph: 1D Campbell-Richards coupling, AMR Hexgrid, and Sobol global sensitivity.'
-                      : 'Monografía IMRAD completa: acoplamiento Richards 1D, malla AMR Hexgrid y calibración global de Sobol.'
+                      ? 'Complete farm-scale technical monograph covering the 3D scene, Corte Vivo (SPAC 0–90 cm), and irrigation physics.'
+                      : 'Monografía predial completa sobre la escena 3D, Corte Vivo (SPAC 0–90 cm) y balance hídrico por cuartel.'
                     }
                   </p>
                 </div>
                 <a
-                  href="./docs/PAPER_CIENTIFICO_AGRITWIN_IMPRIMIBLE.html"
+                  href="./docs/PAPER_1_PREDIAL_XGEMELODIGITAL_IMPRIMIBLE.html"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-2 rounded-xl bg-blue-600/80 hover:bg-blue-600 text-white font-mono text-[11px] font-bold text-center flex items-center justify-center gap-1.5 transition-colors"
+                  className="w-full py-2 rounded-xl bg-[#FF5A36]/90 hover:bg-[#FF5A36] text-white font-mono text-[11px] font-bold text-center flex items-center justify-center gap-1.5 transition-colors"
                 >
-                  <span>{lang === 'en' ? 'Read Paper (KaTeX Math) ↗' : 'Leer Monografía (KaTeX) ↗'}</span>
+                  <span>{lang === 'en' ? 'Read Farm Paper (v2.0) ↗' : 'Leer Paper Predial (v2.0) ↗'}</span>
                 </a>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#091827] border border-rose-500/30 hover:border-rose-400/60 transition-all flex flex-col justify-between space-y-3">
+              <div className="p-4 rounded-2xl bg-[#091827] border border-emerald-500/35 hover:border-emerald-400/70 transition-all flex flex-col justify-between space-y-3">
                 <div className="space-y-1">
-                  <span className="text-[9px] font-mono font-bold text-rose-300 px-2 py-0.5 rounded bg-rose-950/80 border border-rose-500/30">
-                    PAPER 2 • HINDCAST REAL
+                  <span className="text-[9px] font-mono font-bold text-emerald-300 px-2 py-0.5 rounded bg-emerald-950/80 border border-emerald-500/30">
+                    FARM SERIES · PAPER 1A
                   </span>
                   <h4 className="text-xs font-bold text-white pt-1">
-                    {lang === 'en' ? 'Climate Risk vs. Historical Megafires' : 'Riesgo Climático vs. Megaincendios'}
+                    {lang === 'en' ? '3D Parcel Operations, Livestock & Energy Architecture' : 'Arquitectura Operativa 3D: Cultivos, Ganado & Energía'}
                   </h4>
                   <p className="text-[11px] text-slate-300 font-serif leading-snug">
                     {lang === 'en'
-                      ? 'Empirical validation in Santa Juana and Viña del Mar: Albini-Byram flame front delay and Keyline buffers.'
-                      : 'Validación en Santa Juana y Viña del Mar: retardo de frente de fuego Albini-Byram y franjas Keyline.'
+                      ? 'Modular inside-the-fence design: crops, livestock rotation, cameras/drones, and progressive IoT telemetry.'
+                      : 'Arquitectura modular puertas adentro: cultivos, rotación ganadera, cámaras/drones y telemetría IoT progresiva.'
                     }
                   </p>
                 </div>
                 <a
-                  href="./docs/INFORME_HINDCAST_REAL_IMPRIMIBLE.html"
+                  href="./docs/PAPER_1A_XGEMELODIGITAL_IMPRIMIBLE.html"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-2 rounded-xl bg-rose-700/80 hover:bg-rose-700 text-white font-mono text-[11px] font-bold text-center flex items-center justify-center gap-1.5 transition-colors"
+                  className="w-full py-2 rounded-xl bg-emerald-700/85 hover:bg-emerald-600 text-white font-mono text-[11px] font-bold text-center flex items-center justify-center gap-1.5 transition-colors"
                 >
-                  <span>{lang === 'en' ? 'Read Fire Report ↗' : 'Leer Informe Incendios ↗'}</span>
+                  <span>{lang === 'en' ? 'Read Paper 1a ↗' : 'Leer Paper 1a ↗'}</span>
                 </a>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#091827] border border-cyan-500/30 hover:border-cyan-400/60 transition-all flex flex-col justify-between space-y-3">
+              <div className="p-4 rounded-2xl bg-[#091827] border border-[#2DD4BF]/35 hover:border-[#2DD4BF]/70 transition-all flex flex-col justify-between space-y-3">
                 <div className="space-y-1">
-                  <span className="text-[9px] font-mono font-bold text-cyan-300 px-2 py-0.5 rounded bg-cyan-950/80 border border-cyan-500/30">
-                    PAPER 3 • HINDCAST REAL
+                  <span className="text-[9px] font-mono font-bold text-[#2DD4BF] px-2 py-0.5 rounded bg-teal-950/80 border border-[#2DD4BF]/30">
+                    WATERSHED BRIDGE · 5°E
                   </span>
                   <h4 className="text-xs font-bold text-white pt-1">
-                    {lang === 'en' ? 'Atmospheric River Megafloods' : 'Megainundaciones Ríos Atmosféricos'}
+                    {lang === 'en' ? 'Looking for Basin Flood, Fire & Frost Hindcasts?' : '¿Buscas Hindcasts de Cuenca, Fuego y Crecidas?'}
                   </h4>
                   <p className="text-[11px] text-slate-300 font-serif leading-snug">
                     {lang === 'en'
-                      ? '2023 Maule & Mataquito events: 2D hydrodynamics, CutSheetRX balance, and +143 min flood peak attenuation.'
-                      : 'Eventos 2023 en Licantén y Longaví: hidrodinámica 2D, balance CutSheetRX y retardo de pico aluvial.'
+                      ? 'Macro watershed hydrology, wildfire spread, and atmospheric river reports live in our territorial platform: 5°E Quinto Elemento.'
+                      : 'La hidrología de cuenca, incendios forestales y ríos atmosféricos viven en nuestra plataforma territorial: 5°E Quinto Elemento.'
                     }
                   </p>
                 </div>
-                <a
-                  href="./docs/INFORME_HINDCAST_REAL_INUNDACIONES_IMPRIMIBLE.html"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-2 rounded-xl bg-cyan-700/80 hover:bg-cyan-700 text-white font-mono text-[11px] font-bold text-center flex items-center justify-center gap-1.5 transition-colors"
-                >
-                  <span>{lang === 'en' ? 'Read Flood Report ↗' : 'Leer Informe Inundaciones ↗'}</span>
-                </a>
+                {onNavigate ? (
+                  <button
+                    onClick={() => onNavigate('quinto-elemento')}
+                    className="w-full py-2 rounded-xl bg-[#0E2E36] hover:bg-[#13424D] border border-[#2DD4BF]/50 text-[#2DD4BF] hover:text-white font-mono text-[11px] font-bold text-center flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  >
+                    <span>{lang === 'en' ? 'Open 5°E Quinto Elemento →' : 'Ir a 5°E Quinto Elemento →'}</span>
+                  </button>
+                ) : (
+                  <a
+                    href="./docs/PAPER_1_5E_QUINTO_ELEMENTO_IMPRIMIBLE.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-2 rounded-xl bg-[#0E2E36] hover:bg-[#13424D] border border-[#2DD4BF]/50 text-[#2DD4BF] hover:text-white font-mono text-[11px] font-bold text-center flex items-center justify-center gap-1.5 transition-colors"
+                  >
+                    <span>{lang === 'en' ? 'Read 5°E Basin Paper ↗' : 'Leer Paper de Cuenca 5°E ↗'}</span>
+                  </a>
+                )}
               </div>
             </div>
           </div>
@@ -1297,15 +1270,15 @@ export const AgriTwinShowcasePage: React.FC<AgriTwinShowcasePageProps> = ({ onNa
 
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white leading-tight">
             {lang === 'en' 
-              ? 'Deploy AgriTwin Across Your Farm or Watershed' 
-              : 'Despliega AgriTwin en tu Predio o Cuenca Hidrográfica'
+              ? 'Deploy AgriTwin 3D on Your Property' 
+              : 'Despliega AgriTwin 3D en tu Predio'
             }
           </h2>
 
           <p className="text-slate-300 text-sm sm:text-base font-serif max-w-2xl mx-auto leading-relaxed">
             {lang === 'en'
-              ? 'Our engineering team ingests your cadastral parcel boundaries, generates the 3D elevation mesh, connects local LoRaWAN sensors, and calibrates FAO-56 models without operational downtime.'
-              : 'Nuestro equipo de ingeniería carga tus roles catastrales, genera la malla 3D de elevación, enlaza tus sensores LoRaWAN y calibra los modelos FAO-56 sin interrumpir tus labores de campo.'
+              ? 'We ingest your parcel boundaries, generate your 3D elevation twin, activate Corte Vivo (0–90 cm) virtual soil stations, and integrate your existing cameras, drones, or Phase 2 IoT sensors without interrupting field work.'
+              : 'Cargamos tus polígonos prediales, generamos tu gemelo 3D, activamos estaciones virtuales Corte Vivo (0–90 cm) e integramos tus cámaras, drones o sensores IoT de Fase 2 sin interrumpir tus labores de campo.'
             }
           </p>
 
@@ -1422,10 +1395,10 @@ export const AgriTwinShowcasePage: React.FC<AgriTwinShowcasePageProps> = ({ onNa
                       className="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-[#1F3A5A] text-white focus:outline-none focus:border-[#FF5A36] font-mono text-xs"
                     >
                       <option value="Commercial Fruit Orchard Digital Twin">{lang === 'en' ? 'Commercial Fruit Orchard 3D Twin' : 'Gemelo 3D de Huerto Frutal Comercial'}</option>
-                      <option value="Territorial Basin GIS & Wildfire Model">{lang === 'en' ? 'Territorial Basin GIS & Wildfire Model' : 'GIS de Cuenca & Modelo de Incendios'}</option>
-                      <option value="Water Board & APR Groundwater Monitoring">{lang === 'en' ? 'Water Board & APR Groundwater Monitoring' : 'Junta de Vigilancia & Pozos APR'}</option>
-                      <option value="Katabatic Nocturnal Frost Warning">{lang === 'en' ? 'Katabatic Nocturnal Frost Warning' : 'Pre-Alerta de Heladas Catabáticas'}</option>
-                      <option value="Research Grant Partnership (ANID / Horizon)">{lang === 'en' ? 'Research Grant Partnership (ANID / Horizon)' : 'Postulación a Fondos I+D (ANID / Horizon)'}</option>
+                      <option value="Mixed Farm, Livestock & Energy Operations">{lang === 'en' ? 'Mixed Farm, Livestock & Energy Operations' : 'Campo Mixto, Ganado & Flujos de Energía'}</option>
+                      <option value="Corte Vivo Soil & Irrigation Optimization">{lang === 'en' ? 'Corte Vivo (0–90 cm) Soil & Irrigation' : 'Corte Vivo (0–90 cm) Suelo & Riego'}</option>
+                      <option value="Regenerative Keyline & Permaculture Design">{lang === 'en' ? 'Regenerative Keyline & 2D/3D Farm Design' : 'Diseño Regenerativo Keyline & Permacultura'}</option>
+                      <option value="Cameras, Drones & Phase 2 IoT Integration">{lang === 'en' ? 'Cameras, Drones & Phase 2 IoT Integration' : 'Cámaras, Drones & Integración IoT Fase 2'}</option>
                     </select>
                   </div>
                 </div>
