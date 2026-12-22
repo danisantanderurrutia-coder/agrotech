@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { COMMUNITY_POSTS, MEMBERSHIP_TIERS } from '../data/mockData';
 import { CommunityPost, MembershipTier } from '../types';
 import { 
@@ -12,10 +12,18 @@ interface CommunityPageProps {
 }
 
 export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate, initialTab = 'activities' }) => {
-  const [activeTab, setActiveTab] = useState<'activities' | 'join'>(initialTab);
   const [posts, setPosts] = useState<CommunityPost[]>(COMMUNITY_POSTS);
   const [selectedTier, setSelectedTier] = useState<MembershipTier | null>(null);
   const [membershipSuccess, setMembershipSuccess] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (initialTab === 'join') {
+      const el = document.getElementById('se-parte');
+      if (el) {
+        setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 100);
+      }
+    }
+  }, [initialTab]);
 
   const handleLikePost = (postId: string) => {
     setPosts(prev => prev.map(p => p.id === postId ? { ...p, likes: p.likes + 1 } : p));
@@ -56,41 +64,13 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate, initia
             </p>
           </div>
 
-          {/* Subpestañas */}
-          <div className="flex flex-wrap items-center gap-2 pt-4">
-            <button
-              onClick={() => setActiveTab('activities')}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-sans text-xs font-bold transition-all ${
-                activeTab === 'activities'
-                  ? 'bg-emerald-500 text-[#0B2519] shadow-md'
-                  : 'bg-emerald-950/80 border border-emerald-800 text-emerald-200 hover:bg-emerald-900'
-              }`}
-            >
-              <Users className="w-4 h-4" />
-              <span>Actividades & Galería</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('join')}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-sans text-xs font-bold transition-all ${
-                activeTab === 'join'
-                  ? 'bg-amber-500 text-[#0B2519] shadow-md'
-                  : 'bg-emerald-950/80 border border-emerald-800 text-emerald-200 hover:bg-emerald-900'
-              }`}
-            >
-              <Heart className="w-4 h-4 text-rose-400" />
-              <span>Sé Parte (Membresías & Apoyo)</span>
-            </button>
-          </div>
-
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 lg:px-8 space-y-16">
         
-        {/* TAB 1: ACTIVIDADES Y GALERÍA */}
-        {activeTab === 'activities' && (
-          <div className="space-y-12">
+        {/* SECCIÓN 1: ACTIVIDADES Y GALERÍA */}
+        <div className="space-y-12">
             
             {/* DESTACADO ESPECIAL: ENCUENTROS MANOS EN LA TIERRA */}
             <div className="bg-gradient-to-br from-[#0B2519] via-emerald-950 to-[#071A11] p-6 sm:p-8 rounded-3xl border border-emerald-700/40 shadow-xl text-white space-y-6 relative overflow-hidden">
@@ -142,7 +122,7 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate, initia
                     <strong>Lugar:</strong> Parcela Demostrativa San Clemente / Talca, Maule
                   </div>
                   <button 
-                    onClick={() => setActiveTab('join')}
+                    onClick={() => document.getElementById('se-parte')?.scrollIntoView({ behavior: 'smooth' })}
                     className="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-[#0B2519] font-bold text-xs hover:brightness-110 active:scale-95 transition-all shadow-md"
                   >
                     Inscribirme a Próximo Encuentro
@@ -240,11 +220,9 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate, initia
             </div>
 
           </div>
-        )}
 
-        {/* TAB 2: SÉ PARTE (MEMBRESÍAS) */}
-        {activeTab === 'join' && (
-          <div className="space-y-10">
+        {/* SECCIÓN 2: SÉ PARTE (MEMBRESÍAS) */}
+        <div id="se-parte" className="space-y-10 pt-8 border-t border-slate-200">
             
             <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm text-center max-w-3xl mx-auto space-y-3">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">
@@ -342,7 +320,6 @@ export const CommunityPage: React.FC<CommunityPageProps> = ({ onNavigate, initia
             </div>
 
           </div>
-        )}
 
       </div>
 

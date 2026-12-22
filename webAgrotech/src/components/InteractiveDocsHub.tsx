@@ -506,144 +506,145 @@ export const InteractiveDocsHub: React.FC<InteractiveDocsHubProps> = ({
         </div>
       </div>
 
-      {/* ===================== CONTROLS & SEARCH BAR ===================== */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-        
-        {/* Search input */}
-        <div className="relative flex-1">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            placeholder="Buscar por producto, sensor, predio, comando o término..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-sans focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition-all"
-          />
-          {searchQuery && (
-            <button 
-              onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-600"
-            >
-              ✕ Limpiar
-            </button>
-          )}
-        </div>
-
-        {/* Product Quick Filter Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 text-xs font-sans">
-          <span className="text-[11px] font-mono text-slate-400 mr-1 shrink-0">Filtrar:</span>
+      {/* ===================== PRIMARY NAVIGATION TABS (SINGLE CLEAN MENU, NO HORIZONTAL SCROLL) ===================== */}
+      <div className="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
+        <div className="flex flex-wrap items-center gap-2">
           <button
-            onClick={() => setSelectedProductId('all')}
-            className={`px-3 py-1.5 rounded-lg font-bold shrink-0 transition-all ${
-              selectedProductId === 'all'
-                ? 'bg-emerald-900 text-white shadow-sm'
-                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+            onClick={() => handleTabSwitch('products')}
+            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-sans text-xs font-bold transition-all cursor-pointer ${
+              activeTab === 'products'
+                ? 'bg-[#0B2519] text-white shadow-sm'
+                : 'bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100'
             }`}
           >
-            Todos ({PRODUCTS_REGISTRY.length})
+            <Layers className="w-3.5 h-3.5 text-amber-500" />
+            <span>1. Productos</span>
           </button>
-          {PRODUCTS_REGISTRY.map(prod => (
-            <button
-              key={prod.id}
-              onClick={() => setSelectedProductId(prod.id)}
-              className={`px-3 py-1.5 rounded-lg font-bold shrink-0 transition-all flex items-center gap-1.5 ${
-                selectedProductId === prod.id
-                  ? 'bg-emerald-900 text-white shadow-sm'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-              }`}
-            >
-              <span>{prod.name}</span>
-            </button>
-          ))}
+
+          <button
+            onClick={() => handleTabSwitch('predios')}
+            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-sans text-xs font-bold transition-all cursor-pointer ${
+              activeTab === 'predios'
+                ? 'bg-[#0B2519] text-white shadow-sm'
+                : 'bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100'
+            }`}
+          >
+            <MapPin className="w-3.5 h-3.5 text-emerald-500" />
+            <span>2. Datos Predio ({ALL_PREDIOS.length})</span>
+          </button>
+
+          <button
+            onClick={() => handleTabSwitch('sensors')}
+            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-sans text-xs font-bold transition-all cursor-pointer ${
+              activeTab === 'sensors'
+                ? 'bg-[#0B2519] text-white shadow-sm'
+                : 'bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100'
+            }`}
+          >
+            <Radio className="w-3.5 h-3.5 text-amber-500" />
+            <span>3. Sensores & Satélites</span>
+          </button>
+
+          <button
+            onClick={() => handleTabSwitch('graphics')}
+            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-sans text-xs font-bold transition-all cursor-pointer ${
+              activeTab === 'graphics'
+                ? 'bg-[#0B2519] text-white shadow-sm'
+                : 'bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100'
+            }`}
+          >
+            <Globe className="w-3.5 h-3.5 text-blue-500" />
+            <span>4. Sitios & Gráficos</span>
+          </button>
+
+          <button
+            onClick={() => handleTabSwitch('scripts')}
+            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-sans text-xs font-bold transition-all cursor-pointer ${
+              activeTab === 'scripts'
+                ? 'bg-[#0B2519] text-white shadow-sm'
+                : 'bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100'
+            }`}
+          >
+            <Code2 className="w-3.5 h-3.5 text-emerald-500" />
+            <span>5. Scripts & APIs</span>
+          </button>
+
+          <button
+            onClick={() => handleTabSwitch('vault')}
+            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-sans text-xs font-bold transition-all cursor-pointer ${
+              activeTab === 'vault'
+                ? 'bg-purple-950 text-purple-100 border border-purple-400/50 shadow-sm ring-2 ring-purple-400/30'
+                : 'bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100'
+            }`}
+          >
+            <BookOpen className="w-3.5 h-3.5 text-amber-500" />
+            <span>6. Bóveda & Papers</span>
+          </button>
+
+          <button
+            onClick={() => handleTabSwitch('permaculture')}
+            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-sans text-xs font-bold transition-all cursor-pointer ${
+              activeTab === 'permaculture'
+                ? 'bg-[#0B2519] text-white shadow-sm ring-2 ring-emerald-400/50'
+                : 'bg-emerald-50 text-emerald-950 border border-emerald-300 hover:bg-emerald-100'
+            }`}
+          >
+            <Trees className="w-3.5 h-3.5 text-emerald-600" />
+            <span>7. Permacultura</span>
+          </button>
         </div>
       </div>
 
-      {/* ===================== PRIMARY NAVIGATION TABS ===================== */}
-      <div className="flex items-center gap-2 overflow-x-auto border-b border-slate-200 pb-2">
-        <button
-          onClick={() => handleTabSwitch('products')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-sans text-xs font-bold transition-all shrink-0 ${
-            activeTab === 'products'
-              ? 'bg-[#0B2519] text-white shadow-md'
-              : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
-          }`}
-        >
-          <Layers className="w-4 h-4 text-amber-400" />
-          <span>1. Productos & Arquitectura</span>
-        </button>
+      {/* ===================== CONTEXTUAL SEARCH & FILTER (ONLY WHERE NEEDED, ZERO HORIZONTAL SCROLL) ===================== */}
+      {(activeTab === 'products' || activeTab === 'sensors' || activeTab === 'scripts') && (
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+          <div className="relative flex-1">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              placeholder={
+                activeTab === 'products'
+                  ? 'Buscar producto, stack o descripción...'
+                  : activeTab === 'sensors'
+                  ? 'Buscar fuente de datos, satélite o sensor...'
+                  : 'Buscar script, comando o API...'
+              }
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-10 pr-16 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-sans focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition-all"
+            />
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery('')}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-600 cursor-pointer"
+              >
+                ✕ Limpiar
+              </button>
+            )}
+          </div>
 
-        <button
-          onClick={() => handleTabSwitch('predios')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-sans text-xs font-bold transition-all shrink-0 ${
-            activeTab === 'predios'
-              ? 'bg-[#0B2519] text-white shadow-md'
-              : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
-          }`}
-        >
-          <MapPin className="w-4 h-4 text-emerald-400" />
-          <span>2. Datos Raw por Predio ({ALL_PREDIOS.length})</span>
-        </button>
-
-        <button
-          onClick={() => handleTabSwitch('sensors')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-sans text-xs font-bold transition-all shrink-0 ${
-            activeTab === 'sensors'
-              ? 'bg-[#0B2519] text-white shadow-md'
-              : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
-          }`}
-        >
-          <Radio className="w-4 h-4 text-amber-400" />
-          <span>3. Sensores & Satélites</span>
-        </button>
-
-        <button
-          onClick={() => handleTabSwitch('graphics')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-sans text-xs font-bold transition-all shrink-0 ${
-            activeTab === 'graphics'
-              ? 'bg-[#0B2519] text-white shadow-md'
-              : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
-          }`}
-        >
-          <Globe className="w-4 h-4 text-blue-400" />
-          <span>4. Recursos Gráficos & Sitios Vivos</span>
-        </button>
-
-        <button
-          onClick={() => handleTabSwitch('scripts')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-sans text-xs font-bold transition-all shrink-0 ${
-            activeTab === 'scripts'
-              ? 'bg-[#0B2519] text-white shadow-md'
-              : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
-          }`}
-        >
-          <Code2 className="w-4 h-4 text-emerald-400" />
-          <span>5. Automatización & APIs</span>
-        </button>
-
-        <button
-          onClick={() => handleTabSwitch('vault')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-sans text-xs font-bold transition-all shrink-0 ${
-            activeTab === 'vault'
-              ? 'bg-purple-950 text-purple-100 border border-purple-400/50 shadow-md ring-2 ring-purple-400/30'
-              : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
-          }`}
-        >
-          <BookOpen className="w-4 h-4 text-amber-400" />
-          <span>6. Bóveda</span>
-        </button>
-
-        <button
-          onClick={() => handleTabSwitch('permaculture')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-sans text-xs font-bold transition-all shrink-0 ${
-            activeTab === 'permaculture'
-              ? 'bg-[#0B2519] text-white shadow-md ring-2 ring-emerald-400/50'
-              : 'bg-emerald-50 text-emerald-950 border border-emerald-300 hover:bg-emerald-100 font-extrabold'
-          }`}
-        >
-          <Trees className="w-4 h-4 text-emerald-600" />
-          <span>7. Permacultura (Plan Maestro & Principios)</span>
-        </button>
-      </div>
+          {activeTab === 'products' && (
+            <div className="flex items-center gap-2 shrink-0">
+              <label htmlFor="vault-product-filter" className="text-[11px] font-mono text-slate-500">
+                Producto:
+              </label>
+              <select
+                id="vault-product-filter"
+                value={selectedProductId}
+                onChange={(e) => setSelectedProductId(e.target.value)}
+                className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-sans font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              >
+                <option value="all">Todos ({PRODUCTS_REGISTRY.length})</option>
+                {PRODUCTS_REGISTRY.map(prod => (
+                  <option key={prod.id} value={prod.id}>
+                    {prod.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* ===================== TAB 1: PRODUCTOS & ARQUITECTURA ===================== */}
       {activeTab === 'products' && (

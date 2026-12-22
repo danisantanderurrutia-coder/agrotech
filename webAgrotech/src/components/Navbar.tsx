@@ -16,11 +16,9 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenPitchDeck }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [productsDropdownOpen, setProductsDropdownOpen] = useState(false);
-  const [communityDropdownOpen, setCommunityDropdownOpen] = useState(false);
   const [storeDropdownOpen, setStoreDropdownOpen] = useState(false);
 
   const productsRef = useRef<HTMLDivElement>(null);
-  const communityRef = useRef<HTMLDivElement>(null);
   const storeRef = useRef<HTMLDivElement>(null);
 
   // Close dropdowns on outside click
@@ -28,9 +26,6 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
     const handleClickOutside = (event: MouseEvent) => {
       if (productsRef.current && !productsRef.current.contains(event.target as Node)) {
         setProductsDropdownOpen(false);
-      }
-      if (communityRef.current && !communityRef.current.contains(event.target as Node)) {
-        setCommunityDropdownOpen(false);
       }
       if (storeRef.current && !storeRef.current.contains(event.target as Node)) {
         setStoreDropdownOpen(false);
@@ -45,7 +40,6 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
     onNavigate(viewId, subTab);
     setMobileMenuOpen(false);
     setProductsDropdownOpen(false);
-    setCommunityDropdownOpen(false);
     setStoreDropdownOpen(false);
   };
 
@@ -412,68 +406,18 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
             <span>Bóveda</span>
           </button>
 
-          {/* Comunidad (Dropdown: Red & Sé Parte) */}
-          <div className="relative" ref={communityRef}>
-            <button
-              onClick={() => setCommunityDropdownOpen(!communityDropdownOpen)}
-              className={`flex items-center gap-1 px-3 py-1.5 rounded-lg font-bold transition-all ${
-                ['community', 'join', 'community-join'].includes(currentView) || communityDropdownOpen
-                  ? 'bg-emerald-700 text-white shadow-sm'
-                  : 'text-emerald-100/80 hover:text-white hover:bg-emerald-900/60'
-              }`}
-            >
-              <Users className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Comunidad</span>
-              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${communityDropdownOpen ? 'rotate-180 text-amber-400' : 'text-emerald-400'}`} />
-            </button>
-
-            {communityDropdownOpen && (
-              <div className="absolute top-full left-0 mt-2.5 w-80 bg-[#081C13] rounded-2xl border border-emerald-500/40 p-2.5 space-y-2 shadow-[0_20px_50px_rgba(0,0,0,0.6)] animate-fadeIn z-50">
-                {/* 1. Red & Actividades */}
-                <button
-                  type="button"
-                  onClick={() => handleNavClick('community')}
-                  className={`w-full flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition-all duration-150 cursor-pointer group ${
-                    currentView === 'community'
-                      ? 'bg-[#123524] border-emerald-400/70'
-                      : 'bg-[#0F2C1E] border-emerald-500/25 hover:border-emerald-400/70 hover:bg-[#143927]'
-                  }`}
-                >
-                  <div className="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center shrink-0 text-emerald-300">
-                    <Users className="w-4 h-4" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <span className="font-bold text-xs text-white block">Red & Actividades</span>
-                    <span className="text-[11px] text-emerald-100/75 font-sans block leading-snug">Foros, alianzas de campo y encuentros comunitarios.</span>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-emerald-400/70 group-hover:translate-x-0.5 transition-all shrink-0" />
-                </button>
-
-                {/* 2. Sé Parte (Membresías) */}
-                <button
-                  type="button"
-                  onClick={() => handleNavClick('join')}
-                  className={`w-full flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition-all duration-150 cursor-pointer group ${
-                    currentView === 'join' || currentView === 'community-join'
-                      ? 'bg-[#1C2C18] border-amber-400/70'
-                      : 'bg-[#0F2C1E] border-amber-500/30 hover:border-amber-400/70 hover:bg-[#143927]'
-                  }`}
-                >
-                  <div className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-400/50 flex items-center justify-center shrink-0 text-rose-400">
-                    <Heart className="w-4 h-4 animate-pulse" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <span className="font-bold text-xs text-amber-300">Sé Parte (Membresías)</span>
-                      <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping" />
-                    </div>
-                    <span className="text-[11px] text-emerald-100/75 font-sans block leading-snug">Apoyo a la transición agroecológica y beneficios.</span>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-amber-400/70 group-hover:translate-x-0.5 transition-all shrink-0" />
-                </button>
-              </div>
-            )}
-          </div>
+          {/* Comunidad (Pestaña única unificada: Red, Actividades & Sé Parte) */}
+          <button
+            onClick={() => handleNavClick('community')}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold transition-all ${
+              ['community', 'join', 'community-join'].includes(currentView)
+                ? 'bg-emerald-700 text-white shadow-sm'
+                : 'text-emerald-100/80 hover:text-white hover:bg-emerald-900/60'
+            }`}
+          >
+            <Users className="w-3.5 h-3.5 text-emerald-400" />
+            <span>Comunidad</span>
+          </button>
 
           {/* Cursos */}
           <button
@@ -644,20 +588,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
             <span>Roadmap Oficial en 3 Fases</span>
           </button>
 
-          {/* Comunidad (Red & Sé Parte) */}
-          <div className="p-2.5 rounded-xl bg-emerald-950/40 border border-emerald-500/30 space-y-1.5 my-1">
-            <span className="text-[10px] font-mono font-bold text-emerald-300 uppercase tracking-wider block px-1">
-              Comunidad
-            </span>
-            <button onClick={() => handleNavClick('community')} className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-white hover:bg-emerald-900 transition-colors">
-              <Users className="w-4 h-4 text-emerald-400" />
-              <span>Red & Actividades</span>
-            </button>
-            <button onClick={() => handleNavClick('join')} className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-amber-300 font-bold bg-amber-950/40 border border-amber-400/40 hover:bg-amber-950 transition-colors">
-              <Heart className="w-4 h-4 text-rose-400 animate-pulse" />
-              <span>✨ Sé Parte (Membresías)</span>
-            </button>
-          </div>
+          {/* Comunidad (Unificada) */}
+          <button onClick={() => handleNavClick('community')} className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-white hover:bg-emerald-900">
+            <Users className="w-4 h-4 text-emerald-400" />
+            <span>Comunidad & Sé Parte</span>
+          </button>
 
           <button onClick={() => handleNavClick('courses')} className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-white hover:bg-emerald-900">
             <GraduationCap className="w-4 h-4 text-amber-400" />
