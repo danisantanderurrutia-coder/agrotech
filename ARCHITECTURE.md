@@ -17,6 +17,7 @@ La antigua base monolítica `agritwin-app` fue separada en dos productos privado
 | **`:7780`** | **BioMercado** (Marketplace agroecológico + Mesa & Panal vecinal) | `comunidad/` | 🌐 Público (`origin/main`) |
 | **Web / `:1115`** | **Wetland Monitor** (Gemelo digital y monitoreo de humedales) | `wetland-digital-twin/` | 🌿 Producto Independiente (`wetland-monitor`) |
 | **`:7781`** | **AgriTwin VSD** (Visual Studio Diagnostics / Laboratorio UX Ciberfísica) | `agritwin-vsd/` | 🔒 Privado (`.gitignore`, no publicar) |
+| **`:7782`** | **Agua y Territorios** (Observatorio abierto de ciencia ciudadana y monitoreo satelital de cuerpos de agua) | `agua-y-territorios/` | 🌐 Repo Público Independiente (`danisantanderurrutia-coder/agua-y-territorios`, ignorado en `origin`) |
 
 ---
 

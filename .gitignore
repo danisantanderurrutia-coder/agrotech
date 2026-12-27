@@ -104,3 +104,6 @@ agritwin/set_icon
 # Local agent instructions & skills
 .agents/
 AGENTS.md
+
+# Producto abierto independiente (repo propio: agua-y-territorios)
+agua-y-territorios/
