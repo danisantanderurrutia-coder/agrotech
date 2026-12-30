@@ -45,15 +45,15 @@ export const ProductPortfolioSection: React.FC = () => {
           <div className="space-y-3 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-sans font-bold">
               <Sparkles className="w-3.5 h-3.5 text-emerald-700" />
-              <span>Arquitectura Oficial en 3 Fases · Separación de Mundos</span>
+              <span>Herramientas Simples y Progresivas</span>
             </div>
             
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B2519]">
-              Catálogo Oficial: <span className="text-amber-600">Satelital, Gemelo Operativo & Puente Ecológico</span>
+              Catálogo de Productos: <span className="text-amber-600">Software, Sensores y Territorio</span>
             </h2>
             
             <p className="text-slate-600 text-base font-serif">
-              Antes llamábamos <em>AgriTwin</em> a todo. Hoy separamos explícitamente dos mundos: el simulador satelital territorial de cuenca (<strong>5°E · Quinto Elemento</strong>) y el gemelo digital operativo 3D del predio (<strong>AgriTwin</strong>), conectados por el puente ecológico <strong>xEcosystemMonitor</strong>.
+              Cada herramienta resuelve una necesidad concreta sin obligarte a comprar equipos desde el primer día: <strong>5°E · Quinto Elemento</strong> para ver qué pasa en tu cuenca, <strong>AgriTwin</strong> para operar tu campo en 3D, y módulos complementarios que se activan a tu ritmo.
             </p>
           </div>
 
@@ -78,7 +78,7 @@ export const ProductPortfolioSection: React.FC = () => {
               }`}
             >
               <Zap className="w-3 h-3 text-amber-300" />
-              <span>Fase 1: Software ($0 Stock)</span>
+              <span>1. Software</span>
             </button>
             <button
               onClick={() => setPhaseFilter(2)}
@@ -88,7 +88,7 @@ export const ProductPortfolioSection: React.FC = () => {
                   : 'text-slate-600 hover:text-amber-700'
               }`}
             >
-              <span>Fase 2: xKitsIoT & Precisión</span>
+              <span>2. Sensores en Terreno</span>
             </button>
             <button
               onClick={() => setPhaseFilter(3)}
@@ -98,7 +98,7 @@ export const ProductPortfolioSection: React.FC = () => {
                   : 'text-slate-600 hover:text-purple-700'
               }`}
             >
-              <span>Fase 3: xTerritorio</span>
+              <span>3. Territorio & Cuencas</span>
             </button>
           </div>
         </div>

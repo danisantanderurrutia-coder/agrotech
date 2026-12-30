@@ -14,91 +14,91 @@ export const BlackBoxAndSolutionsSection: React.FC<BlackBoxAndSolutionsProps> = 
   onOpenPitchDeck, 
   onNavigate 
 }) => {
-  const [activeProfile, setActiveProfile] = useState<'b2b' | 'gov' | 'esg' | 'perma'>('b2b');
+  const [activeProfile, setActiveProfile] = useState<'small' | 'enterprise' | 'gov' | 'regen'>('small');
 
   const profiles = [
     {
-      id: 'b2b' as const,
-      label: 'Agrícolas & Viñedos',
-      tag: 'B2B PRIVADO',
+      id: 'small' as const,
+      label: 'Pequeños Agricultores & Huertos',
+      tag: 'AGRICULTURA FAMILIAR Y PARCELEROS',
       tagColor: 'bg-emerald-100 text-emerald-900 border-emerald-300',
-      headline: 'Riego Milimétrico & Blindaje Anti-Heladas por Cuartel',
-      subheadline: 'Elimina el sobrecosto eléctrico por bombeo y optimiza el calibre de uvas y frutales mediante simulación biofísica.',
+      headline: 'Alertas en tu celular, cuidado del agua y autonomía sin gastar en equipos',
+      subheadline: 'Recibe avisos claros de heladas, viento Puelche y riego directamente por WhatsApp, más guías prácticas para cuidar tu suelo y cosechar agua.',
       dashboardPreview: {
-        title: 'AgroTwin Enterprise Suite',
-        metric1Label: 'ESTRÉS HÍDRICO (CWSI)',
-        metric1Val: '0.24 (Óptimo)',
-        metric2Label: 'LÁMINA DE RIEGO',
-        metric2Val: '28 mm / semana',
-        metric3Label: 'ALERTA DE HELADA',
-        metric3Val: 'Sin riesgo (> 2.5°C)',
-        outputChannel: 'WhatsApp del Administrador + Panel Web 3D'
+        title: 'xAgroAlerta · WhatsApp 60s',
+        metric1Label: 'ALERTA DE HELADA',
+        metric1Val: 'Aviso 4 horas antes',
+        metric2Label: 'HUMEDAD DEL SUELO',
+        metric2Val: 'Óptima (sin riego hoy)',
+        metric3Label: 'VENTANA DE TRABAJO',
+        metric3Val: 'Apta para aplicar',
+        outputChannel: 'WhatsApp Directo + Ficha Simple del Predio'
       },
-      deliverable: 'Plan semanal de riego por milímetros y alerta temprana de heladas radiativas a las 05:00 AM.',
-      ctaText: 'Solicitar Simulación de Mi Predio (Demo 48h)',
-      ctaAction: () => onOpenPitchDeck()
+      deliverable: 'Entrada gratuita en 60 segundos para proteger tu cosecha y decidir cuándo regar sin comprar sensores.',
+      ctaText: 'Activar xAgroAlerta Gratis',
+      ctaAction: () => window.open('https://wa.me/56976696142?text=Hola%20AgroTech,%20quiero%20activar%20xAgroAlerta%20para%20mi%20campo', '_blank')
+    },
+    {
+      id: 'enterprise' as const,
+      label: 'Empresas Productoras (>50 ha)',
+      tag: 'CAMPOS, FRUTALES Y VIÑEDOS',
+      tagColor: 'bg-amber-100 text-amber-900 border-amber-300',
+      headline: 'Control diario de tu campo en 3D, ahorro de riego y trazabilidad',
+      subheadline: 'Ordena cultivos, ganado, energía, riego y salud del suelo (0–90 cm) en AgriTwin, y genera tu Pasaporte Verde para vender con respaldo ambiental.',
+      dashboardPreview: {
+        title: 'AgriTwin 3D · Gestión del Predio',
+        metric1Label: 'ESTADO DEL SUELO',
+        metric1Val: '3 capas (0–90 cm)',
+        metric2Label: 'ENERGÍA DE BOMBEO',
+        metric2Val: 'Hasta -32% consumo',
+        metric3Label: 'TRAZABILIDAD',
+        metric3Val: 'Pasaporte Verde EUDR',
+        outputChannel: 'Panel 3D AgriTwin + Reportes en 1 clic'
+      },
+      deliverable: 'Una sola consola para administrar cuarteles, programar riego, conectar tus cámaras o drones y respaldar tu producción.',
+      ctaText: 'Explorar AgriTwin 3D',
+      ctaAction: () => onNavigate('agritwin')
     },
     {
       id: 'gov' as const,
-      label: 'Municipios & APRs',
-      tag: 'GOBERNANZA & TERRITORIO',
+      label: 'Municipios & Comunidades (APRs)',
+      tag: 'CUENCAS Y GESTIÓN TERRITORIAL',
       tagColor: 'bg-blue-100 text-blue-900 border-blue-300',
-      headline: 'Semáforo de Acuíferos & Prevención de Incendios',
-      subheadline: 'Monitoreo de balance hídrico de cuenca y carga de combustible seco en la interfaz urbano-forestal para alcaldías y comités de agua.',
+      headline: 'Anticipa sequías, crecidas, heladas e incendios en toda la cuenca',
+      subheadline: 'Con 5°E · Quinto Elemento los municipios, comités de agua potable rural (APRs) y comunidades ven el estado del agua, fuego, aire y suelo en un solo mapa.',
       dashboardPreview: {
-        title: 'AgroTwin Territorial Monitor',
-        metric1Label: 'RECARGA ACUÍFERO',
-        metric1Val: 'Semáforo Amarillo (68%)',
-        metric2Label: 'CONSUMO COMUNAL',
-        metric2Val: '-12% tasa estacional',
-        metric3Label: 'PIRO-RIESGO INTERFAZ',
-        metric3Val: 'Alto en Ribera Sur (FWI 42)',
-        outputChannel: 'Boletín COE Municipal + Alerta APR'
+        title: '5°E · Quinto Elemento',
+        metric1Label: 'AGUA Y POZOS APR',
+        metric1Val: 'Seguimiento de cuenca',
+        metric2Label: 'RIESGO DE INCENDIO',
+        metric2Val: 'Zonas críticas y viento',
+        metric3Label: 'BOLETÍN SEMANAL',
+        metric3Val: 'PDF listo en 1 clic',
+        outputChannel: 'Visor 5°E + Boletín de Cuenca para Equipos'
       },
-      deliverable: 'Mapa de cortafuegos prioritarios y proyección de agotamiento de pozos para evitar camiones aljibe.',
-      ctaText: 'Solicitar Diagnóstico Territorial & Cuenca',
-      ctaAction: () => onOpenPitchDeck()
+      deliverable: 'Información territorial clara para prevenir emergencias, proteger el agua rural y coordinar decisiones comunitarias.',
+      ctaText: 'Explorar 5°E · Quinto Elemento',
+      ctaAction: () => onNavigate('quinto-elemento')
     },
     {
-      id: 'esg' as const,
-      label: 'Fondos ESG & Cooperación',
-      tag: 'MRV & FINANZAS VERDES',
-      tagColor: 'bg-amber-100 text-amber-900 border-amber-300',
-      headline: 'Auditoría de Carbono & Cero Deforestación (EUDR)',
-      subheadline: 'Métricas de biomasa y biodiversidad nativa con series de 10 años respaldadas con firma inmutable para la UE, GIZ y BID.',
+      id: 'regen' as const,
+      label: 'Regeneración & Cooperación',
+      tag: 'DISEÑO PREDIAL Y ECOSISTEMAS',
+      tagColor: 'bg-teal-100 text-teal-900 border-teal-300',
+      headline: 'Diseña campos regenerativos y mide la recuperación del ecosistema',
+      subheadline: 'Planifica cosecha de agua, curvas a desnivel (xKeyline) y bosques de alimentos, y documenta la recuperación de suelos y vegetación con evidencia abierta.',
       dashboardPreview: {
-        title: 'AgroTwin ESG / MRV Ledger',
-        metric1Label: 'CAPTURA DE CARBONO',
-        metric1Val: '4.8 tCO2e / ha / año',
-        metric2Label: 'INTEGRIDAD ECOLÓGICA',
-        metric2Val: 'Índice IEI: 0.88 / 1.0',
-        metric3Label: 'COMPLIANCE EUDR',
-        metric3Val: '100% Cero Deforestación post-2020',
-        outputChannel: 'Pasaporte Verde Criptográfico PDF/JSON'
+        title: 'xKeyline & xEcosystemMonitor',
+        metric1Label: 'DISEÑO HIDROLÓGICO',
+        metric1Val: 'Curvas y tranques',
+        metric2Label: 'SALUD DEL SUELO',
+        metric2Val: 'Humedad y carbono',
+        metric3Label: 'EVIDENCIA ABIERTA',
+        metric3Val: 'Mapas e informes',
+        outputChannel: 'Planos Constructivos + Seguimiento Satelital'
       },
-      deliverable: 'Informe técnico de debida diligencia ambiental listo para bancos internacionales y directivas europeas.',
-      ctaText: 'Agendar Auditoría MRV de Biodiversidad',
-      ctaAction: () => onNavigate('satellites-pasaporte')
-    },
-    {
-      id: 'perma' as const,
-      label: 'Permacultura & Huertos',
-      tag: 'AGROECOLOGÍA FAMILIAR',
-      tagColor: 'bg-lime-100 text-lime-900 border-lime-300',
-      headline: 'Cosecha de Agua de Lluvia & Resiliencia Regenerativa',
-      subheadline: 'Diseño hidrológico en curvas de nivel (Keyline) y calendario bioclimático adaptado a la sequía del valle central.',
-      dashboardPreview: {
-        title: 'AgroTwin Comunitario Abierto',
-        metric1Label: 'ZANJAS DE INFILTRACIÓN',
-        metric1Val: '3 líneas recomendadas',
-        metric2Label: 'HUMEDAD EN RAÍZ 20CM',
-        metric2Val: '58% Capacidad de Campo',
-        metric3Label: 'CALENDARIO BIOCLIMÁTICO',
-        metric3Val: 'Siembra óptima: Semana 38',
-        outputChannel: 'Ficha Agroecológica de Bolsillo'
-      },
-      deliverable: 'Guía práctica para retener agua en el suelo sin fertilizantes químicos ni riego motorizado costoso.',
-      ctaText: 'Acceder a Diagnóstico Comunitario',
+      deliverable: 'Herramientas accesibles para diseñar predios desde cero, restaurar ecosistemas y respaldar proyectos de impacto.',
+      ctaText: 'Conocer Comunidad y Territorio',
       ctaAction: () => onNavigate('community')
     }
   ];
@@ -111,12 +111,12 @@ export const BlackBoxAndSolutionsSection: React.FC<BlackBoxAndSolutionsProps> = 
       {/* SECTION HEADER */}
       <div className="text-center max-w-3xl mx-auto space-y-3">
         <span className="text-amber-600 font-sans text-xs font-bold uppercase tracking-wider">
-          ARQUITECTURA DE VALOR ADAPTATIVA
+          PARA QUIÉN ES
         </span>
         <h2 className="text-3xl sm:text-5xl font-extrabold text-[#0B2519] tracking-tight">
-          Una Sola Ciencia Biofísica, <br />
+          Herramientas simples adaptadas a <br />
           <span className="bg-gradient-to-r from-emerald-700 via-teal-700 to-amber-600 bg-clip-text text-transparent">
-            4 Soluciones a tu Medida
+            tu escala y tu realidad
           </span>
         </h2>
         <p className="text-slate-600 text-base font-serif">

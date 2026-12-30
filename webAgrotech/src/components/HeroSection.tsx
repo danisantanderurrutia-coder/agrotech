@@ -38,9 +38,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPitchDeck, onNav
             <span>Valle del Maule • Región del Maule, Chile</span>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-emerald-600/30 text-emerald-800 text-xs font-mono shadow-sm">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-emerald-600/30 text-emerald-800 text-xs font-sans font-semibold shadow-sm">
             <Radio className="w-3.5 h-3.5 animate-pulse text-emerald-600" />
-            <span>Simulación Satelital Calibrada • Sentinel-2 & ERA5</span>
+            <span>Datos satelitales y clima al alcance de todos</span>
           </div>
 
           {/* Real-time frost alert indicator */}
@@ -70,18 +70,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPitchDeck, onNav
               <div className="space-y-3 flex-1">
                 <div className="inline-flex items-center gap-2 text-amber-800 font-sans text-xs tracking-wider uppercase font-bold">
                   <Sparkles className="w-4 h-4 text-amber-600" />
-                  <span>Ingeniería Agroclimática & Gemelos Digitales Geo-AI</span>
+                  <span>Tecnología y conocimiento para cuidar la tierra</span>
                 </div>
                 
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0B2519] tracking-tight leading-tight">
-                  Inteligencia Terrícola y Gemelos Digitales:{' '}
+                  Ciencia y datos en herramientas cotidianas{' '}
                   <span className="bg-gradient-to-r from-emerald-700 via-teal-600 to-amber-600 bg-clip-text text-transparent">
-                    resiliencia hídrica y microclima sin esperar hardware.
+                    para producir, cuidar y regenerar.
                   </span>
                 </h1>
 
                 <p className="text-base sm:text-lg text-slate-800 font-medium font-serif leading-relaxed pt-1">
-                  AgroTech Chile fusiona constelaciones satelitales Sentinel y Landsat con modelos biofísicos de microclima y suelos para predecir estrés hídrico, heladas y riesgo de incendio predial. Simulación geoespacial de alta resolución operativa desde el día uno, 100% lista para calibrarse con sensores IoT en terreno.
+                  Traducimos información satelital, clima y ciencia del suelo en aplicaciones simples y accesibles. Así personas, productores y comunidades pueden anticipar heladas, sequías e incendios, cuidar el agua y tomar mejores decisiones desde el celular —sin depender de equipos costosos.
                 </p>
               </div>
 
@@ -90,18 +90,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPitchDeck, onNav
             {/* Core Value Props Pills */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
               <div className="glass-panel p-4 rounded-xl border-l-4 border-l-emerald-600 shadow-sm">
-                <h4 className="text-xs font-bold text-slate-900 font-sans uppercase">1. Simulación Biofísica</h4>
-                <p className="text-xs text-slate-600 mt-1">Balance de humedad en 3 capas de suelo mediante FAO-56 Penman-Monteith.</p>
+                <h4 className="text-xs font-bold text-slate-900 font-sans uppercase">1. Alertas en tu celular</h4>
+                <p className="text-xs text-slate-600 mt-1">Avisos tempranos de heladas, viento Puelche y riego por WhatsApp en 60 segundos.</p>
               </div>
 
               <div className="glass-panel p-4 rounded-xl border-l-4 border-l-amber-500 shadow-sm">
-                <h4 className="text-xs font-bold text-slate-900 font-sans uppercase">2. Memoria Satelital</h4>
-                <p className="text-xs text-slate-600 mt-1">Sentinel-2 & Landsat a 10m/px con 10 años de serie temporal de vigor foliar.</p>
+                <h4 className="text-xs font-bold text-slate-900 font-sans uppercase">2. Tu cuenca y tu campo</h4>
+                <p className="text-xs text-slate-600 mt-1">Mapas claros de agua, fuego, aire y suelo (5°E) y gestión diaria de tu predio en 3D (AgriTwin).</p>
               </div>
 
               <div className="glass-panel p-4 rounded-xl border-l-4 border-l-emerald-800 shadow-sm">
-                <h4 className="text-xs font-bold text-slate-900 font-sans uppercase">3. Puente a Hardware IoT</h4>
-                <p className="text-xs text-slate-600 mt-1">Nodos LoRaWAN 915MHz listos para enchufar y autocalibrar el gemelo digital.</p>
+                <h4 className="text-xs font-bold text-slate-900 font-sans uppercase">3. Sensores cuando quieras</h4>
+                <p className="text-xs text-slate-600 mt-1">Empiezas 100% con software y, solo cuando lo necesitas, conectas sensores y riego en terreno.</p>
               </div>
             </div>
 
@@ -112,7 +112,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPitchDeck, onNav
                 className="flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-[#0B2519] font-bold text-sm shadow-md hover:brightness-110 active:scale-95 transition-all"
               >
                 <Presentation className="w-5 h-5 text-[#0B2519]" />
-                <span>Solicitar Simulación Predial (Demo B2B)</span>
+                <span>Ver Presentación del Proyecto</span>
               </button>
 
               <button
@@ -120,7 +120,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPitchDeck, onNav
                 className="flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white border border-emerald-700/30 text-emerald-900 font-bold text-sm shadow-sm hover:bg-emerald-50 active:scale-95 transition-all"
               >
                 <Cpu className="w-5 h-5 text-emerald-700" />
-                <span>Explorar Gemelo AgroTwin 3D</span>
+                <span>Explorar AgriTwin 3D</span>
                 <ArrowRight className="w-4 h-4 ml-1 text-emerald-700" />
               </button>
             </div>
@@ -129,9 +129,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenPitchDeck, onNav
             <div className="pt-4 flex items-center gap-4 text-xs text-slate-600 border-t border-slate-300">
               <div className="flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-600 animate-ping" />
-                <span className="font-bold text-slate-900">Equipo Chile-Alemania:</span>
+                <span className="font-bold text-slate-900">Nacidos en el Maule:</span>
               </div>
-              <span>Ingeniería Mecatrónica en Talca 🇨🇱 + Geofísica Climática en Friburgo 🇩🇪</span>
+              <span>Ciencia aplicada, agroecología y tecnología abierta para personas y comunidades.</span>
             </div>
 
           </div>

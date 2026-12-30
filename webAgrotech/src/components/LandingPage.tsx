@@ -36,21 +36,21 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenPitchDeck, onNav
       <section className="max-w-7xl mx-auto px-4 lg:px-8 space-y-8">
         <div className="space-y-3 text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-sans font-bold">
-            <span>Arquitectura Oficial en 3 Fases · Separación de Mundos</span>
+            <span>Nuestras Herramientas Principales</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B2519]">
-            Dos Mundos Separados, <span className="text-emerald-700">Un Puente Ecológico</span>
+            De la alerta en tu celular al <span className="text-emerald-700">cuidado de tu campo y tu cuenca</span>
           </h2>
           <p className="text-slate-600 text-base font-serif">
-            Separamos el simulador satelital territorial (<strong>5°E · Quinto Elemento</strong>) del gemelo digital operativo 3D del predio (<strong>AgriTwin</strong>), unidos por <strong>xEcosystemMonitor</strong>. Todo parte gratis en WhatsApp con <strong>xAgroAlerta</strong>.
+            Puedes partir gratis en WhatsApp con <strong>xAgroAlerta</strong>, explorar el estado de tu cuenca con <strong>5°E · Quinto Elemento</strong> o gestionar el día a día de tu predio en 3D con <strong>AgriTwin</strong>.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-2 pt-2 text-[11px] font-mono text-slate-600">
-            <span className="px-2.5 py-1 rounded bg-blue-100 text-blue-800 font-bold">FASE 1: 100% SOFTWARE ($0 INVENTARIO)</span>
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-2 text-[11px] font-sans text-slate-600">
+            <span className="px-2.5 py-1 rounded bg-blue-100 text-blue-800 font-bold">1. Empieza con software simple</span>
             <span>→</span>
-            <span className="px-2.5 py-1 rounded bg-amber-100 text-amber-800 font-bold">FASE 2: xKitsIoT, PRECISIÓN & TELEDETECCIÓN</span>
+            <span className="px-2.5 py-1 rounded bg-amber-100 text-amber-800 font-bold">2. Suma sensores solo si los necesitas</span>
             <span>→</span>
-            <span className="px-2.5 py-1 rounded bg-purple-100 text-purple-800 font-bold">FASE 3: xTerritorio & LIVING LAB PARRAL</span>
+            <span className="px-2.5 py-1 rounded bg-purple-100 text-purple-800 font-bold">3. Trabajo en cuencas y Living Lab Parral</span>
           </div>
         </div>
 
