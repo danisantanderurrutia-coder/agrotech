@@ -100,7 +100,10 @@ const CORE_TEAM: TeamMemberCard[] = [
     tags: ['Economía Ecológica', 'Finanzas Sostenibles'],
     avatarBg: 'bg-gradient-to-br from-rose-600 to-amber-800',
     cardBorder: 'border-rose-200 hover:border-rose-500'
-  },
+  }
+];
+
+const COMMERCIAL_FRONT: TeamMemberCard[] = [
   {
     id: 'francisco',
     name: 'Francisco Ipinza ("Pancho")',
@@ -306,7 +309,7 @@ export const SomosPage: React.FC<SomosPageProps> = ({ onNavigate }) => {
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-600" />
               <h3 className="text-xs font-sans font-extrabold uppercase tracking-wider text-emerald-900">
-                Equipo ({CORE_TEAM.length})
+                Equipo Núcleo ({CORE_TEAM.length})
               </h3>
             </div>
 
@@ -345,6 +348,60 @@ export const SomosPage: React.FC<SomosPageProps> = ({ onNavigate }) => {
                       <span
                         key={tag}
                         className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-sans font-bold"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Frente Comercial */}
+          <div className="space-y-4">
+            <div className="flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
+              <h3 className="text-xs font-sans font-extrabold uppercase tracking-wider text-amber-900">
+                Frente Comercial ({COMMERCIAL_FRONT.length})
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {COMMERCIAL_FRONT.map((member) => (
+                <div
+                  key={member.id}
+                  className={`rounded-3xl border bg-white p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-4 ${member.cardBorder}`}
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-3.5">
+                      <div className={`w-12 h-12 rounded-2xl ${member.avatarBg} text-white font-sans font-black text-sm flex items-center justify-center shrink-0 shadow-sm`}>
+                        {member.initials}
+                      </div>
+                      <div className="min-w-0">
+                        <h4 className="text-base font-extrabold text-[#0B2519] truncate">{member.name}</h4>
+                        <p className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">
+                          <MapPin className="w-3 h-3 text-slate-400 shrink-0" />
+                          <span>{member.location}</span>
+                          <span className="ml-1">{member.flag}</span>
+                        </p>
+                      </div>
+                    </div>
+
+                    <p className="text-xs font-sans font-bold text-amber-900 leading-snug">
+                      {member.role}
+                    </p>
+
+                    <p className="text-xs text-slate-600 font-serif leading-relaxed">
+                      {member.summary}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5 pt-2 border-t border-slate-100">
+                    {member.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-900 text-[10px] font-sans font-bold"
                       >
                         {tag}
                       </span>
