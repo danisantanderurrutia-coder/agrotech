@@ -111,12 +111,12 @@ export const BlackBoxAndSolutionsSection: React.FC<BlackBoxAndSolutionsProps> = 
       {/* SECTION HEADER */}
       <div className="text-center max-w-3xl mx-auto space-y-3">
         <span className="text-amber-600 font-sans text-xs font-bold uppercase tracking-wider">
-          PARA QUIÉN ES
+          CON QUIÉN TRABAJAMOS
         </span>
         <h2 className="text-3xl sm:text-5xl font-extrabold text-[#0B2519] tracking-tight">
-          Herramientas simples adaptadas a <br />
+          Elige tu realidad y descubre <br />
           <span className="bg-gradient-to-r from-emerald-700 via-teal-700 to-amber-600 bg-clip-text text-transparent">
-            tu escala y tu realidad
+            cómo te acompañamos
           </span>
         </h2>
         <p className="text-slate-600 text-base font-serif">
