@@ -12,7 +12,7 @@ import { EcosystemAppsHub } from './components/EcosystemAppsHub';
 import { AgriTwinShowcasePage } from './components/AgriTwinShowcasePage';
 import { QuintoElementoPage } from './components/QuintoElementoPage';
 import { EdulabPage } from './components/EdulabPage';
-import { InteractiveDocsHub } from './components/InteractiveDocsHub';
+import { CienciaPage } from './components/CienciaPage';
 import { CuadernoOperadorHub } from './components/CuadernoOperadorHub';
 import { BrandIdentitySection } from './components/BrandIdentitySection';
 import { RoadmapProductosPage } from './components/RoadmapProductosPage';
@@ -45,11 +45,9 @@ export function App() {
   }, []);
 
   const handleNavigate = (viewId: string, subTab?: string) => {
-    if (viewId === 'vault' || viewId === 'docs' || viewId === 'boveda') {
-      const targetTab = (subTab as VaultTab) || 'vault';
-      setVaultTab(targetTab);
-      setCurrentView('vault');
-      syncHashUrl('vault', targetTab);
+    if (viewId === 'ciencia' || viewId === 'vault' || viewId === 'docs' || viewId === 'boveda') {
+      setCurrentView('ciencia');
+      syncHashUrl('ciencia');
     } else {
       setCurrentView(viewId);
       syncHashUrl(viewId);
@@ -141,17 +139,8 @@ export function App() {
           />
         )}
 
-        {(currentView === 'docs' || currentView === 'vault') && (
-          <div className="max-w-7xl mx-auto px-4 lg:px-8 py-8 animate-fadeIn">
-            <InteractiveDocsHub 
-              initialTab={vaultTab}
-              onTabChange={(tab) => {
-                setVaultTab(tab);
-                syncHashUrl('vault', tab);
-              }}
-              onNavigate={handleNavigate}
-            />
-          </div>
+        {(currentView === 'ciencia' || currentView === 'docs' || currentView === 'vault') && (
+          <CienciaPage onNavigate={handleNavigate} />
         )}
 
         {(currentView === 'satellites' || currentView === 'satellites-visor') && (

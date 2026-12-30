@@ -1364,643 +1364,193 @@ export const COMMERCIAL_PITCH_SLIDES: PitchSlide[] = [
 ];
 
 export const UNIFIED_PITCH_SLIDES: PitchSlide[] = [
-  // ==========================================
-  // CAPÍTULO 1: VISIÓN, MISIÓN & DIAGNÓSTICO
-  // ==========================================
   {
     id: 1,
     title: 'AgroTech Chile',
-    subtitle: 'Economía Regenerativa y Alta Tecnología para la Resiliencia Climática',
-    category: 'Capítulo 1 • Visión & Diagnóstico',
-    image: './img-agri-hub-farm.jpg',
-    badge: 'ECOSISTEMA MAULE 2026',
+    subtitle: 'Tecnología, ciencia y territorio en armonía con la vida',
+    category: 'Esencia & Portada',
+    badge: 'PRESENTACIÓN PÚBLICA',
     content: {
-      headline: 'La Fusión de la Permacultura Biofísica y la Computación Espacial en el Maule',
+      headline: 'Conectar el conocimiento con las personas para transformar realidades.',
       points: [
-        'Proponemos un modelo donde la Naturaleza y la Economía son aliadas.',
-        'Microelectrónica modular fabricada en Maule calibrada con modelos biofísicos y satélite.',
-        'Soberanía tecnológica para productores ante los límites planetarios y el clima extremo.'
+        'Somos una marca que cree en un futuro donde la innovación, la tecnología y la naturaleza conviven en equilibrio.',
+        'Buscamos conectar el conocimiento con las personas para transformar realidades, generar oportunidades y promover una forma de desarrollo más consciente, sostenible y humana, donde el progreso se construya en armonía con la vida y las futuras generaciones.'
       ],
+      highlightBox: {
+        title: 'Nuestra Esencia',
+        text: 'Ciencia abierta, física transparente y herramientas cotidianas para cuidar el territorio.'
+      },
       metrics: [
-        { label: 'Enfoque', value: 'Permacultura + IA', detail: 'Sistemas regenerativos' },
-        { label: 'Base Operativa', value: 'Región del Maule', detail: 'Valle Central de Chile' },
-        { label: 'Alcance', value: 'Predio & Cuenca', detail: 'De 1 ha a 122.000 ha' }
+        { label: 'Cuenca Calibrada', value: '122.070 ha', detail: 'Visor satelital 5E Quinto Elemento' },
+        { label: 'Gemelo Predial', value: '24,8 ha', detail: 'Continuo suelo–planta–atmósfera 3D' },
+        { label: 'Principio Rector', value: 'Cero Cajas Negras', detail: 'Física explícita y cota de error' }
       ]
     },
-    speakerNotes: 'Bienvenidos a AgroTech Chile. Unimos la permacultura, la microelectrónica maulina y la computación geoespacial para transformar la crisis climática en una oportunidad económica regenerativa.'
+    speakerNotes: 'Abrimos con nuestra Esencia: la tecnología no compite con la naturaleza, sino que traduce la ciencia en decisiones claras para quienes habitan y trabajan la tierra.'
   },
   {
     id: 2,
-    title: '¿Quiénes Somos? Pasión, Ciencia y Oficio',
-    subtitle: 'El equipo detrás de AgroTech: nombres, habilidades y vocación en el territorio',
-    category: 'Capítulo 1 • Visión & Diagnóstico',
-    image: './img-agri-hub-farm.jpg',
-    badge: 'EQUIPO & PERSONAS',
+    title: 'Propósito, Misión & Visión',
+    subtitle: 'Por qué existimos y hacia dónde construimos',
+    category: 'Identidad',
+    badge: 'BRÚJULA DEL ECOSISTEMA',
     content: {
-      headline: 'Ciencia rigurosa y arraigo campesino con las botas en el barro:',
+      headline: 'Autonomía comunitaria, regeneración y conocimiento accesible.',
       points: [
-        'Daniel Santander Urrutia: Geofísico (U. de Chile), Permacultor, Doble Máster en Manejo Ambiental (Kiel, Alemania & Poznan, Polonia). Habilidades: Modelación biofísica, visión sistémica y teledetección. Hobbies: Huerto permacultural, montaña y música.',
-        'Pablo Pérez: Ingeniero Informático. Habilidades: Desarrollo fullstack, arquitectura web y optimización algorítmica. Hobbies: Ciclismo de montaña y tecnología open source.',
-        'Wladimir Gutiérrez: Ingeniero Civil. Habilidades: Modelación hidrológica, gestión de proyectos y vinculación comunitaria. Hobbies: Deporte al aire libre y fotografía.',
-        '¿Este puedes ser tú?: Buscamos personas con pasión por el agro, desarrolladores GIS y agrónomos que compartan el amor por la tierra.'
+        'Propósito: Poner tecnología y conocimiento al alcance de todos para cuidar y regenerar la naturaleza que hace posible nuestra vida y nuestro futuro.',
+        'Misión: Desarrollar aplicaciones y paquetes tecnológicos simples y accesibles que traduzcan la ciencia y los datos en herramientas cotidianas, para que personas, productores y comunidades puedan producir, cuidar y comercializar desde el respeto a los ecosistemas.',
+        'Visión: Un futuro de personas y comunidades autónomas frente a la crisis, donde la tecnología nos permite proteger y regenerar el entorno, resguardar nuestra vida y construir economías autónomas y soberanas.'
       ],
-      metrics: [
-        { label: 'Formación', value: 'Geofísica + Agro', detail: 'Ciencia chilena y europea' },
-        { label: 'Arraigo', value: 'Valle Central', detail: 'Compromiso con el Maule' },
-        { label: 'Cultura', value: 'Botas en el Barro', detail: 'Trabajo real en terreno' }
-      ]
+      highlightBox: {
+        title: 'Coherencia de Punta a Punta',
+        text: 'Cada herramienta del ecosistema responde directamente a este propósito: cuidar, producir mejor y fortalecer la autonomía local.'
+      }
     },
-    speakerNotes: 'Nos presentamos con orgullo: un equipo con ciencia chilena y europea, ingeniería de software y compromiso humano con el campo maulino.'
+    speakerNotes: 'Esta tríada guía cada decisión técnica y humana de AgroTech.'
   },
   {
     id: 3,
-    title: 'Mapa de Navegación & Estructura Modular',
-    subtitle: '5 Bloques temáticos para presentar de forma continua o saltar directamente',
-    category: 'Capítulo 1 • Visión & Diagnóstico',
-    image: 'https://images.unsplash.com/photo-1586771107445-d3ca888129ff?auto=format&fit=crop&w=1200&q=80',
-    badge: 'ESTRUCTURA MODULAR',
+    title: 'El Desafío en el Territorio',
+    subtitle: 'Crisis hídrica, extremos climáticos y brecha de información',
+    category: 'Diagnóstico',
+    badge: 'REALIDAD DE CAMPO',
     content: {
-      headline: 'Haz clic en cualquier capítulo para saltar directamente según tu perfil:',
+      headline: 'Los eventos extremos golpean más fuerte cuando falta información comprensible.',
       points: [
-        'Cap. 1 (Slides 1-6): Visión, Misión & Diagnóstico del Campo (Quiénes Somos, Policrisis y Principio Rector).',
-        'Cap. 2 (Slides 7-15): Ecosistema de Productos & Experiencia (AgriTwin, Árbol Alquímico, Cuencas, APIS, Multi-Device y HQ).',
-        'Cap. 3 (Slides 16-21): Motor de Datos, Mercado & Negocio (Data Stacking, The Flywheel, Precios USD, BOM, Moats y Hooks).',
-        'Cap. 4 (Slides 22-26): Organización, Modelo Social & Era de la IA (3 Pilares, Roles Buscados, SpA + Coop, Comunidad sobre Audiencia).',
-        'Cap. 5 (Slides 27-28): Escalabilidad Territorial & El Ask (Expansión Maule > Chile > LatAm > Europa y Ronda Semilla).'
+        'Heladas radiativas, déficit hídrico, crecidas e incendios exigen anticipación real, no promedios genéricos.',
+        'La ciencia climática y satelital suele quedar atrapada en papers o software complejo inaccesible para el productor.',
+        'La transición hacia prácticas regenerativas necesita respaldo medible en suelo, agua y biodiversidad.'
       ],
       metrics: [
-        { label: 'Ruta Inversor', value: 'Cap. 3 + 4 + 5', detail: 'Métricas, Moats y El Ask' },
-        { label: 'Ruta Agricultor', value: 'Cap. 1 + 2 + 3', detail: 'Dolor, Solución, Precios USD' },
-        { label: 'Ruta Comunitaria', value: 'Cap. 1 + 2 + 4', detail: 'El Panal, Social & Alianzas' }
-      ],
-      highlightBox: {
-        title: 'Navegación Ágil en Vivo',
-        text: 'Utiliza los botones de capítulo superiores en cualquier momento para saltar directamente a la sección deseada o volver al índice.'
-      }
+        { label: 'Horizonte Climático', value: '168 h', detail: 'Ventanas operativas de riego y pulverización' },
+        { label: 'Escala de Riesgo', value: 'Cuenca → Predio', detail: 'Del paisaje regional al cuartel 3D' },
+        { label: 'Foco Territorial', value: 'Chile Central y Sur', detail: 'Validado con datos reales de terreno' }
+      ]
     },
-    speakerNotes: 'Esta presentación contiene 28 diapositivas organizadas modularmente: podemos recorrer la historia completa o saltar directo a los capítulos que más interesen a esta mesa.'
+    speakerNotes: 'No basta con mostrar gráficos bonitos: el agricultor y la comunidad necesitan respuestas físicas claras a tiempo.'
   },
   {
     id: 4,
-    title: 'La Policrisis Ambiental & El Dolor en el Campo',
-    subtitle: 'Megadesastres climáticos y la brecha tecnológica rural en el Valle Central',
-    category: 'Capítulo 1 • Visión & Diagnóstico',
-    image: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=80',
-    badge: 'POLICRISIS & GAP RURAL',
+    title: 'Un Ecosistema en 5 Capas Conectadas',
+    subtitle: 'De la cuenca satelital al suelo vivo y el mercado local',
+    category: 'Ecosistema',
+    badge: 'ARQUITECTURA MULTIESCALA',
     content: {
-      headline: 'En esta grieta ambiental y económica crece y prospera AgroTech:',
+      headline: 'Cinco productos especializados que comparten la misma física del territorio.',
       points: [
-        'Heladas Primaverales: Pérdidas de $15M a $35M CLP por hectárea en cerezas o arándanos en una sola noche (-2°C destruye el año).',
-        'Megasequía Estructural: Pérdidas por US$ 1.200M y sobrecosto eléctrico del +38% por regar a ciegas en bombas de pozo.',
-        'Incendios e Inundaciones: Más de 122.000 ha en riesgo extremo en la interfaz rural-forestal por falta de monitoreo hidrológico.',
-        'Gap Tecnológico Rural: Pequeños y medianos productores desprovistos de herramientas modernas y dependientes de intermediarios.'
+        '5E Quinto Elemento: visor satelital de cuenca (122.070 ha) para clima, heladas, crecidas, incendios y estaciones.',
+        'xGemeloDigital: gemelo 3D del predio (24,8 ha) para riego, cultivos, suelo 0–150 cm y cuaderno de campo.',
+        'Rewild & Wetland Monitor: protocolos de regeneración de suelo, biodiversidad y vigilancia de humedales.',
+        'BioMercado: circuitos cortos y trazabilidad directa entre productores agroecológicos y comunidad.'
       ],
-      metrics: [
-        { label: 'Pérdida Helada', value: '$15M - $35M', detail: 'Por hectárea afectada' },
-        { label: 'Megasequía Chile', value: 'US$ 1.200M', detail: 'Pérdidas acumuladas' },
-        { label: 'Cuenca en Riesgo', value: '122.000 ha', detail: 'Interfaz vulnerable' }
-      ]
+      highlightBox: {
+        title: 'Un Solo Lenguaje Físico',
+        text: 'Las variables de cuenca alimentan el predio, la regeneración se mide en terreno y la producción encuentra salida justa en BioMercado.'
+      }
     },
-    speakerNotes: 'El agricultor maulino enfrenta una policrisis sin precedentes. No estamos vendiendo un gadget: estamos resolviendo pérdidas catastróficas que ponen en jaque el patrimonio familiar.'
+    speakerNotes: 'Cada producto resuelve una escala distinta pero todos conversan entre sí.'
   },
   {
     id: 5,
-    title: 'Misión & Los Tres Pilares Permaculturales',
-    subtitle: 'Cuidado de la Tierra, Cuidado de las Personas y Repartición Justa del Futuro',
-    category: 'Capítulo 1 • Visión & Diagnóstico',
-    image: 'https://images.unsplash.com/photo-1516253593875-bd7ba052fbc5?auto=format&fit=crop&w=1200&q=80',
-    badge: 'PRINCIPIO RECTOR ÉTICO',
+    title: '5E Quinto Elemento',
+    subtitle: 'Inteligencia satelital y física de paisaje a escala de cuenca',
+    category: 'Ecosistema',
+    badge: 'ESCALA CUENCA · 122.070 HA',
     content: {
-      headline: 'Una base ética sólida que define nuestras relaciones comerciales:',
+      headline: 'Anticipación climática y lectura hidrológica en una interfaz clara.',
       points: [
-        '1. Cuidado de la Tierra: Proteger y regenerar el suelo vivo, corredores biológicos y la eficiencia hídrica.',
-        '2. Cuidado de las Personas: Proveer tecnología accesible para una vida rural digna, autónoma y próspera.',
-        '3. Repartición Justa: Limitar el extractivismo, redistribuir excedentes y devolver recursos al ecosistema social.'
+        'Pronóstico horario 168 h con semáforo de pulverización, horas frío, grados-día y lámina de riego.',
+        'Riesgos espaciales calibrados: heladas radiativo-catabáticas, crecidas HAND/Saint-Venant e incendios Rothermel.',
+        'Cobertura Sentinel-2 (NDVI, NDWI, MNDWI, NBR) y estaciones públicas integradas.'
       ],
       metrics: [
-        { label: 'Tierra', value: 'Regeneración', detail: 'Suelo vivo y agua' },
-        { label: 'Personas', value: 'Soberanía', detail: 'Acceso tecnológico' },
-        { label: 'Futuro', value: 'Reparto Justo', detail: 'Economía circular' }
-      ],
-      highlightBox: {
-        title: 'Principio Rector Comercial',
-        text: '"No vendas para cerrar un trato; vende para abrir una relación basada en la confianza."'
-      }
+        { label: 'Superficie Base', value: '122.070 ha', detail: 'Malla geodésica H3 calibrada' },
+        { label: 'Skill Heladas', value: '+58,2 %', detail: 'Mejora RMSE en validación Maule Sur' },
+        { label: 'Acceso', value: 'Web & Terreno', detail: 'Resiliencia con fallback físico offline' }
+      ]
     },
-    speakerNotes: 'Nuestra ética permacultural es nuestra mayor ventaja competitiva. El campo confía en quien demuestra compromiso con la tierra y las familias, no en intermediarios fríos.'
+    speakerNotes: '5E traduce datos satelitales y meteorológicos en decisiones semanales concretas.'
   },
   {
     id: 6,
-    title: 'Nuestra Promesa Sistémica',
-    subtitle: 'La arquitectura del software inspirada en la arquitectura de la vida',
-    category: 'Capítulo 1 • Visión & Diagnóstico',
-    image: './img-forest-rewild.jpg',
-    badge: 'MANIFIESTO',
+    title: 'xGemeloDigital 3D',
+    subtitle: 'Tu campo en 3D con física real de suelo, agua y cultivos',
+    category: 'Ecosistema',
+    badge: 'ESCALA PREDIO · 24,8 HA',
     content: {
-      headline: 'Construiremos un ecosistema de productos que represente la real arquitectura de la Naturaleza en la producción de alimentos y biomasa.',
-      points: [],
+      headline: 'Ver lo que ocurre bajo las raíces antes de regar o intervenir.',
+      points: [
+        'Continuo suelo–planta–atmósfera (SPAC) en perfiles de 0 a 150 cm con 18 especies parametrizadas.',
+        'Integración de telemetría en terreno con detección automática de deriva en sensores.',
+        'Botanical Showroom integrado para explorar respuesta fisiológica y estrés hídrico en 3D.'
+      ],
       highlightBox: {
-        title: 'Biomímesis Digital',
-        text: 'No imponemos modelos artificiales al campo: digitalizamos las leyes biológicas y los flujos naturales que ya gobiernan el predio y la cuenca.'
+        title: 'Del Dato a la Acción Predial',
+        text: 'Convierte balances hídricos complejos en una maqueta viva comprensible para cualquier productor.'
       }
     },
-    speakerNotes: 'Esta es nuestra promesa fundacional: construir tecnología que dialogue con las leyes de la biología, no en su contra.'
+    speakerNotes: 'El gemelo predial baja la ciencia de 5E a la escala humana del campo.'
   },
-
-  // ==========================================
-  // CAPÍTULO 2: ECOSISTEMA DE PRODUCTOS & EXPERIENCIA
-  // ==========================================
   {
     id: 7,
-    title: 'Construir un Ecosistema de Productos',
-    subtitle: 'Una arquitectura integral que entrelaza el predio, la cuenca, la comunidad y el mercado',
-    category: 'Capítulo 2 • Ecosistema & Experiencia',
-    image: './agritwin_regional_landing.jpg',
-    badge: 'VISIÓN SISTÉMICA',
+    title: 'Rewild, Wetland Monitor & BioMercado',
+    subtitle: 'Regeneración ecológica y economía territorial en un mismo ciclo',
+    category: 'Ecosistema',
+    badge: 'REGENERACIÓN & COMUNIDAD',
     content: {
-      headline: 'Para levantar un edificio se necesita un plano maestro: nuestro ecosistema es un engranaje completo:',
+      headline: 'Cuidar el suelo y los humedales también debe sostener a quienes viven del territorio.',
       points: [
-        'Escala Predial: AgriTwin 3D interactivo para simulación microclimática, balance hídrico y monitoreo biofísico.',
-        'Escala Cuenca: AgroTwin Regional (122.000 ha) para gestión de ríos, canales y mitigación de desastres climáticos.',
-        'Escala Comunitaria: El Panal para intercambio de recursos y RewildMapper + Pasaporte Verde para exportación y biodiversidad.'
+        'Rewild: guías de campo e incursiones para restaurar suelo vivo, corredores biológicos y biodiversidad.',
+        'Wetland Monitor: seguimiento satelital abierto de humedales y dinámica hídrica.',
+        'BioMercado: plataforma de circuitos cortos para conectar producción agroecológica local con vecinos.'
       ],
-      metrics: [
-        { label: 'Suite Integral', value: '6 Productos', detail: 'Interconectados vía API' },
-        { label: 'Cobertura', value: 'Micro a Macro', detail: 'Del surco a la cuenca' },
-        { label: 'Estándar', value: 'Global & Local', detail: 'FAO-56, Sentinel, EUDR' }
-      ]
+      highlightBox: {
+        title: 'Economía Regenerativa',
+        text: 'Sin salida económica justa para el productor local, la transición ecológica no se sostiene en el tiempo.'
+      }
     },
-    speakerNotes: 'Cada producto alimenta al siguiente. El sensor alimenta al gemelo predial, el predio alimenta a la cuenca regional, y la cuenca permite la exportación con pasaporte verde.'
+    speakerNotes: 'Aquí cerramos el puente entre ecología aplicada y tejido social.'
   },
   {
     id: 8,
-    title: 'La Anatomía de AgriTwin',
-    subtitle: 'El corazón biofísico de nuestra plataforma espacial',
-    category: 'Capítulo 2 • Ecosistema & Experiencia',
-    image: './arbol_alquimico_splash.jpg',
-    badge: 'MANIFIESTO',
+    title: 'Ciencia Abierta & Honestidad Epistemológica',
+    subtitle: 'Cada dato declara su fuente real y su margen de incertidumbre',
+    category: 'Ciencia',
+    badge: 'RIGOR VERIFICABLE',
     content: {
-      headline: 'El twin es: un árbol con raíces interconectadas, copa en la nube y 6 ramas de posibles usos o subproductos.',
-      points: [],
-      highlightBox: {
-        title: 'Estructura Viva',
-        text: 'Raíces que beben datos de sondas de suelo y satélites; copa en la nube que procesa algoritmos biofísicos; ramas que florecen en huerto, establo, cuenca y exportación.'
-      }
+      headline: 'Nunca disfrazamos una simulación de medición en terreno.',
+      points: [
+        'Sonda Física en Terreno: medición directa in situ con control de calidad y calibración.',
+        'Observación Satelital: escenas Sentinel-2 / Sentinel-1 / DEM con fecha real de pasada y máscara de nubes.',
+        'Simulación Física (±error): ecuaciones deterministas transparentes respaldadas por 5 monografías públicas y hindcasts históricos.'
+      ],
+      metrics: [
+        { label: 'Publicaciones', value: '5 Papers', detail: '4 Serie 5E + 1 Serie Predial v2.0' },
+        { label: 'Validación', value: 'Hindcasts Reales', detail: 'Incendios, crecidas y heladas en Chile' },
+        { label: 'Conocimiento', value: 'Ecology Lab', detail: 'Portal abierto de biofísica vegetal' }
+      ]
     },
-    speakerNotes: 'Así concebimos el gemelo digital: un árbol tecnológico vivo cuyas ramas dan frutos específicos para cada necesidad del productor.'
+    speakerNotes: 'La transparencia sobre qué es medición real y qué es modelo es nuestra firma ética y técnica.'
   },
   {
     id: 9,
-    title: 'Producto Central: AgriTwin Predial & El Árbol Alquímico',
-    subtitle: 'Simulación digital en tiempo real del predio, los sensores y los procesos biofísicos',
-    category: 'Capítulo 2 • Ecosistema & Experiencia',
-    image: './arbol_alquimico_splash.jpg',
-    badge: 'EL ÁRBOL DE AGRITWIN',
+    title: 'Construyamos Juntos',
+    subtitle: 'Tecnología útil, ciencia abierta y comunidades autónomas',
+    category: 'Comunidad',
+    badge: 'PRÓXIMOS PASOS',
     content: {
-      headline: 'El Árbol Alquímico representa la vida y los flujos del predio modelados en 3D:',
+      headline: 'Abiertos a pilotos en campo, alianzas científicas y colaboración territorial.',
       points: [
-        'Conexión Remota al Predio: Visualización interactiva 3D WebGL con posición solar, microclima y balance en cada cuartel.',
-        'Ramas Especializadas: Módulos dedicados para el huerto, el establo de animales, el suelo vivo y la red de riego.',
-        'Recomendaciones Proactivas: Alertas predictivas de heladas con 6 horas de anticipación y balance FAO-56 diario.'
+        'Productores y comunidades agrícolas: prueba 5E, el Gemelo 3D o súmate a la red de BioMercado.',
+        'Investigadores y centros de estudio: explora nuestra sección Ciencia y Ecology Lab para validar en conjunto.',
+        'Aliados territoriales: co-diseñemos soluciones adaptadas a la realidad hídrica y ecológica de cada cuenca.'
       ],
-      metrics: [
-        { label: 'Motor 3D', value: 'WebGL / PBR', detail: 'Simulación biofísica in situ' },
-        { label: 'Anticipación', value: '6 Horas', detail: 'Prevención de heladas' },
-        { label: 'Monitoreo', value: 'Flora + Fauna', detail: 'Manejo holístico predial' }
-      ]
-    },
-    speakerNotes: 'El Árbol Alquímico es el corazón visual de AgriTwin: las raíces absorben los datos del suelo y la atmósfera, y las ramas representan las distintas dimensiones productivas del predio.'
-  },
-  {
-    id: 10,
-    title: 'Escala Territorial: AgroTwin Regional (122.000 ha)',
-    subtitle: 'Visor macro de cuenca para comprender flujos hídricos, masa boscosa y amenazas climáticas',
-    category: 'Capítulo 2 • Ecosistema & Experiencia',
-    image: './agritwin_regional_landing.jpg',
-    badge: 'GESTIÓN DE CUENCA',
-    content: {
-      headline: 'La resiliencia no termina en el cerco del vecino: se gestiona a escala de cuenca:',
-      points: [
-        'Visor Regional Parral y Retiro: Cobertura de 122.000 hectáreas integrando cuencas de los ríos Longaví y Perquilauquén.',
-        'Monitoreo Multicapa: Manchas de inundación fluvial (DGA/SENAPRED), piro-riesgo de incendios y catastro comunal SII.',
-        'Herramienta para Licitaciones y GORE: Soporte estratégico para Asociaciones de Canalistas, municipios y planes de cuenca.'
-      ],
-      metrics: [
-        { label: 'Área Modelada', value: '122.070 ha', detail: 'Cuenca Longaví / Retiro' },
-        { label: 'Integración', value: 'DGA + MOP', detail: 'Caudales y embalses en vivo' },
-        { label: 'Prevención', value: 'Piro + Fluvial', detail: 'Mitigación de desastres' }
-      ]
-    },
-    speakerNotes: 'A escala macro, AgroTwin Regional se transforma en un mapa maestro para los gobiernos regionales y juntas de vigilancia, anticipando desbordes y coordinando el agua de cuenca.'
-  },
-  {
-    id: 11,
-    title: 'Kits A.P.I.S. de Automatización',
-    subtitle: 'Automatización, Producción e Integración de Sistemas: Los ojos del gemelo digital',
-    category: 'Capítulo 2 • Ecosistema & Experiencia',
-    image: './kiot-hardware.png',
-    badge: 'HARDWARE A.P.I.S. / KIOT',
-    content: {
-      headline: 'Mecatrónica rural robusta fabricada en Talca para resistir la intemperie maulina:',
-      points: [
-        'Ojos del Gemelo Digital: Sondas capacitivas de suelo a 3 profundidades (20, 40 y 60 cm) + microestación meteorológica UV.',
-        'Conectividad Híbrida: Protocolos LoRaWAN de largo alcance (hasta 15 km) y respaldo celular 4G con autonomía 100% solar.',
-        'Control Actuador de Riego: KioT Valve automatiza válvulas solenoides e inyección de bioinsumos según balance real.'
-      ],
-      metrics: [
-        { label: 'Autonomía', value: '100% Solar', detail: 'Batería LiFePO4 de 5+ años' },
-        { label: 'Costo BOM', value: '$90 USD', detail: '~$85.000 CLP en manufactura' },
-        { label: 'Soporte', value: '< 2 Horas', detail: 'Respuesta presencial en Maule' }
-      ]
-    },
-    speakerNotes: 'A.P.I.S. significa Automatización, Producción e Integración de Sistemas. Fabricamos en Talca con gabinetes estancos IP65, logrando un costo de manufactura 60% inferior a marcas importadas.'
-  },
-  {
-    id: 12,
-    title: 'Escala Vecinal: El Panal & Biodiversidad de Exportación',
-    subtitle: 'Intercambio comunitario de excedentes + RewildMapper Tier-2 y Pasaporte Verde EUDR',
-    category: 'Capítulo 2 • Ecosistema & Experiencia',
-    image: './rewildmapper-gis.png',
-    badge: 'EL PANAL & BIODIVERSIDAD',
-    content: {
-      headline: 'Autonomía comunitaria y pasaporte a los mercados globales más exigentes:',
-      points: [
-        'El Panal (Escala Vecinal): Módulo participativo para modelar intercambio de agua, energía solar y trabajo en asambleas locales.',
-        'RewildMapper (PWA Offline): Monitoreo de bosque nativo y humedales emitiendo certificados PBC bajo estándar IPCC Tier-2.',
-        'Pasaporte Verde EUDR: Certificación satelital automatizada libre de deforestación para fruta exportada a la Unión Europea.'
-      ],
-      metrics: [
-        { label: 'El Panal', value: 'Circuitos Cortos', detail: 'Autonomía frente a corporaciones' },
-        { label: 'RewildMapper', value: 'IPCC Tier-2', detail: 'PWA 100% desconectada' },
-        { label: 'EUDR UE', value: '100% Compliance', detail: 'Trazabilidad georreferenciada' }
-      ]
-    },
-    speakerNotes: 'El Panal democratiza la economía local campesina. En paralelo, RewildMapper y Pasaporte Verde le dan al exportador la llave que exige la Unión Europea para no rechazar su fruta.'
-  },
-  {
-    id: 13,
-    title: 'Anclaje Físico y Digital',
-    subtitle: 'La tecnología como puente entre el suelo y la nube',
-    category: 'Capítulo 2 • Ecosistema & Experiencia',
-    image: './cerro_landing_bg.jpg',
-    badge: 'MANIFIESTO',
-    content: {
-      headline: 'Un ecosistema de productos y una arquitectura real anclada en el territorio y a la vez en los dispositivos digitales.',
-      points: [],
       highlightBox: {
-        title: 'Presencia Integral',
-        text: 'No vivimos en una burbuja de silicio: conectamos el barro del agricultor con la consola satelital y el teléfono en su bolsillo.'
+        title: 'Progreso en Armonía con la Vida',
+        text: 'Innovación, tecnología y naturaleza en equilibrio para las generaciones presentes y futuras.'
       }
     },
-    speakerNotes: 'Esta es nuestra propuesta de integración: presencia viva en la tierra del agricultor y en su bolsillo digital.'
-  },
-  {
-    id: 14,
-    title: 'Ecosistema Multi-Dispositivo & Experiencia de Usuario',
-    subtitle: 'La tecnología vive en el canal correcto según el momento del día y la tarea del productor',
-    category: 'Capítulo 2 • Ecosistema & Experiencia',
-    image: './cerro_landing_bg.jpg',
-    badge: 'MULTI-DEVICE EXPERIENCE',
-    content: {
-      headline: 'Diseñado para eliminar la fricción técnica y adaptarse a la vida real del campo:',
-      points: [
-        '1. App Completa (Escritorio / PWA): Entorno robusto para planificación de temporada, simulación 3D y carpetas CNR Ley 18.450.',
-        '2. Web Online Predial: Acceso ágil vía navegador para consultar el gemelo digital desde cualquier equipo por administradores y agrónomos.',
-        '3. Celular en el Bolsillo: Notificaciones push críticas, menú interactivo de sensores y canal de WhatsApp directo 24/7.'
-      ],
-      metrics: [
-        { label: 'Escritorio', value: 'Análisis Completo', detail: 'Simulación 3D y reportes CNR' },
-        { label: 'Web Online', value: 'Acceso Ágil', detail: 'Gemelo digital 3D en cualquier browser' },
-        { label: 'Celular', value: 'WhatsApp Directo', detail: 'Alertas críticas en la madrugada' }
-      ]
-    },
-    speakerNotes: 'El agricultor no abre una laptop pesada a las 3 de la mañana en medio de una helada. Para eso está WhatsApp en el teléfono. La laptop se usa para planificar el riego de la semana.'
-  },
-  {
-    id: 15,
-    title: 'AgroTech HQ: Panel Hub Central & Red de Asesores',
-    subtitle: 'El centro neurálgico que conecta los datos del predio con el criterio de agrónomos expertos',
-    category: 'Capítulo 2 • Ecosistema & Experiencia',
-    image: './img-coastal-hud.jpg',
-    badge: 'PANEL HUB & ASESORES',
-    content: {
-      headline: 'La inteligencia no es solo código: es la sinergia entre modelos y especialistas de campo:',
-      points: [
-        'Panel Hub Maestro: Consola unificada donde convergen telemetría en vivo, balances hídricos, mapas de cuenca y gestión comercial.',
-        'Red de Asesores Especializados: Asesores dedicados en Agroecología, Riego CNR, Microbiología de suelos y Teledetección.',
-        'Cuaderno del Operador Integrado: Registro digital de labores prediales que alimenta el aprendizaje continuo del sistema.'
-      ],
-      metrics: [
-        { label: 'Hub Maestro', value: 'Panel Central', detail: 'Consola integral unificada' },
-        { label: 'Asesores', value: 'Red Híbrida', detail: 'IA + Agrónomos de terreno' },
-        { label: 'Cuaderno', value: 'Notas de Campo', detail: 'Trazabilidad de labores' }
-      ]
-    },
-    speakerNotes: 'AgroTech HQ es la torre de control: combina la analítica de datos con asesores expertos humanos e IA, transformando simples gráficos en decisiones agronómicas rentables.'
-  },
-
-  // ==========================================
-  // CAPÍTULO 3: MOTOR DE DATOS, MERCADO & NEGOCIO
-  // ==========================================
-  {
-    id: 16,
-    title: 'Data Stacking + The Flywheel en el Agro',
-    subtitle: 'Cómo el apilamiento de capas de datos acelera el valor agronómico y las barreras de entrada',
-    category: 'Capítulo 3 • Motor de Datos & Mercado',
-    image: './incursion_landing_bg.jpg',
-    badge: 'DATA STACKING & FLYWHEEL',
-    content: {
-      headline: 'El motor analítico que se vuelve exponencialmente más inteligente con cada temporada:',
-      points: [
-        'Data Stacking: Apilamiento armónico de 4 fuentes: (1) Satélites Sentinel/Planet, (2) Sensores de suelo APIS, (3) Notas de campo del agricultor, (4) Modelos biofísicos FAO-56.',
-        'Efecto Volante (The Flywheel): Más datos apilados ➔ Predicciones de helada y riego más exactas ➔ Mayor ahorro económico comprobado ➔ Mayor adopción de predios vecinos.',
-        'Efecto Red de Cuenca: Cada nuevo predio suma densidad a la malla de microclima, haciendo que los pronósticos de cuenca sean insuperables.'
-      ],
-      metrics: [
-        { label: 'Capas de Datos', value: '4 Fuentes Clave', detail: 'Satélite, IoT, Usuario, Biofísica' },
-        { label: 'Precisión', value: '+40% Ajuste', detail: 'Calibración hiperlocal en cuenca' },
-        { label: 'Efecto Red', value: 'Flywheel Activo', detail: 'Más predios = Mejor predicción' }
-      ]
-    },
-    speakerNotes: 'El Data Stacking crea un foso defensivo imbatible: una empresa extranjera puede poner una estación, pero no tiene el apilamiento de datos históricos calibrados en esta cuenca.'
-  },
-  {
-    id: 17,
-    title: 'El Negocio Adaptado a Cada Perfil de Cliente',
-    subtitle: 'Estructura comercial en USD segmentada para agricultores, grandes empresas y sector público',
-    category: 'Capítulo 3 • Motor de Datos & Mercado',
-    image: './img-agri-hub-farm.jpg',
-    badge: 'PLANES EN USD',
-    content: {
-      headline: 'Planes comerciales transparentes y accesibles diseñados para cada escala de operación:',
-      points: [
-        'Plan Básico Predial: $50 USD / mes (hasta 10 ha) — Índices Sentinel-2, alertas WhatsApp de helada, 1 usuario, setup $120 USD.',
-        'Plan Pro Frutícola/Viña: $92 USD / mes (hasta 50 ha) — Gemelo 3D WebGL completo, balance FAO-56 diario, telemetría APIS multi-nodo.',
-        'Plan Empresa / Exportadoras: $170 USD / mes (> 50 ha) — Trazabilidad satelital EUDR, API LoRaWAN ilimitada, vuelos dron y soporte 24/7.',
-        'Licitaciones Públicas & GORE: Contratos corporativos para cuencas completas, juntas de vigilancia y proyectos bonificados CNR Ley 18.450.'
-      ],
-      metrics: [
-        { label: 'Plan Básico', value: '$50 USD / mes', detail: 'Satelital + WhatsApp' },
-        { label: 'Plan Pro', value: '$92 USD / mes', detail: 'Gemelo 3D + Telemetría APIS' },
-        { label: 'Plan Empresa', value: '$170 USD / mes', detail: 'EUDR + Drones + Soporte 24/7' }
-      ]
-    },
-    speakerNotes: 'Nuestros precios en USD son altamente competitivos para el productor chileno e internacional: desde $50 USD al mes para el pequeño agricultor hasta planes corporativos con EUDR.'
-  },
-  {
-    id: 18,
-    title: 'Unit Economics, Costos BOM & Márgenes de Negocio',
-    subtitle: 'Combinación óptima de margen bruto en hardware con alta recurrencia de software cloud',
-    category: 'Capítulo 3 • Motor de Datos & Mercado',
-    image: './kiot-hardware.png',
-    badge: 'FINANZAS & UNIT ECONOMICS',
-    content: {
-      headline: 'Estructura financiera eficiente con márgenes atractivos y rápido retorno de inversión:',
-      points: [
-        'Bill of Materials (BOM) Hardware: Costo de fabricación de ~$90 USD ($85.000 CLP); precio de venta de ~$300 USD ($280.000 CLP) ➔ Margen Bruto del 70%.',
-        'Margen Bruto SaaS Cloud: 93% recurrente mensual con costo de cómputo marginal por predio.',
-        'Ratio LTV / CAC: 12.1x con retención proyectada mayor al 96% anual (un agricultor que salva una helada jamás cancela su suscripción).'
-      ],
-      metrics: [
-        { label: 'Margen Hardware', value: '70% Bruto', detail: 'BOM $90 USD vs Venta $300 USD' },
-        { label: 'Margen SaaS', value: '93% Recurrente', detail: 'Bajo costo de cómputo' },
-        { label: 'LTV / CAC', value: '12.1x', detail: 'Alta retención en el agro' }
-      ]
-    },
-    speakerNotes: 'El hardware genera flujo de caja inmediato con 70% de margen bruto, y abre la puerta al SaaS con 93% de margen recurrente y un ratio LTV/CAC de 12 a 1.'
-  },
-  {
-    id: 19,
-    title: 'Fosos Defensivos (Moats) & Ventaja Local',
-    subtitle: 'Por qué nuestras ventajas territoriales y de costos superan a las multinacionales del agro',
-    category: 'Capítulo 3 • Motor de Datos & Mercado',
-    image: './img-forest-rewild.jpg',
-    badge: 'VENTAJA COMPETITIVA',
-    content: {
-      headline: 'Construimos barreras de entrada técnicas, operacionales y comunitarias difíciles de franquear:',
-      points: [
-        'Manufactura Local con Soporte Inmediato: Mientras marcas importadas tardan semanas en repuestos, AgroTech asiste el predio en menos de 2 horas.',
-        'Calibración Territorial de Cuenca: Modelos microclimáticos entrenados con la topografía y vientos del Maule, donde pronósticos genéricos fallan.',
-        'Integración Triple Nativa: Ninguna solución competidora fusiona hardware físico + gemelo digital 3D + pasaporte regulatorio EUDR en una sola factura.'
-      ],
-      metrics: [
-        { label: 'Costo Hardware', value: '-60% vs Importado', detail: 'Sin fletes internacionales' },
-        { label: 'Soporte Terreno', value: '< 2 Horas', detail: 'Técnicos certificados locales' },
-        { label: 'Cumplimiento', value: 'Llave en Mano', detail: 'Satelital + Ley CNR + EUDR' }
-      ]
-    },
-    speakerNotes: 'Un competidor de Silicon Valley no puede enviar a un técnico a Retiro o Parral en 2 horas. Nosotros estamos ahí, con las botas en el barro y costos 60% menores.'
-  },
-  {
-    id: 20,
-    title: 'Implementación por Etapas (Roadmap Comercial)',
-    subtitle: 'Estrategia de despliegue progresivo para reducir la fricción de entrada y escalar valor',
-    category: 'Capítulo 3 • Motor de Datos & Mercado',
-    image: './agritwin_regional_landing.jpg',
-    badge: 'DESPLIEGUE POR ETAPAS',
-    content: {
-      headline: 'Una ruta estructurada que acompaña la madurez digital de cada productor y cuenca:',
-      points: [
-        'Etapa 1 • Twin (Digitalización Base): Despliegue de visores satelitales Sentinel y gemelo digital básico sin fricción de instalación física.',
-        'Etapa 2 • Kits e Integración (Hardware de Suelo): Instalación de microelectrónica APIS/KioT en cuarteles críticos con calibración de riego FAO-56.',
-        'Etapa 3 • Social & Asesoría (Comunidad y Mercado): Activación del módulo El Panal, consultorías de cuenca, extensión campesina y redes territoriales.'
-      ],
-      metrics: [
-        { label: 'Etapa 1', value: 'Twin Digital', detail: 'Adopción inmediata sin hardware' },
-        { label: 'Etapa 2', value: 'Kits APIS', detail: 'Telemetría y balance en suelo' },
-        { label: 'Etapa 3', value: 'Social & Red', detail: 'El Panal y circuitos cortos' }
-      ]
-    },
-    speakerNotes: 'No le pedimos al agricultor que cambie toda su operación el día uno. Entramos con el gemelo digital satelital, sumamos los kits de suelo, y culminamos en la red comunitaria.'
-  },
-  {
-    id: 21,
-    title: 'Estrategia de "Hooks" (Ganchos de Adquisición)',
-    subtitle: 'Derribando la inercia del campo mediante ganchos gratuitos y pilotos de cero riesgo',
-    category: 'Capítulo 3 • Motor de Datos & Mercado',
-    image: './invernadero_landing_bg.jpg',
-    badge: 'HOOKS DE CONVERSIÓN',
-    content: {
-      headline: 'La regla de oro en el agro es "Ver para Creer": entramos con valor antes de cobrar:',
-      points: [
-        'Hook 1 • Ramas de Twins Gratuitas: Acceso libre freemium a las ramas de Animales/Establo y Plantas/Huerto para generar hábito diario.',
-        'Hook 2 • Informes Prediales Gratuitos: Entrega de diagnóstico agroclimático y NDVI express de 2 páginas en 24 horas sin costo alguno.',
-        'Hook 3 • Kits Baratos & Piloto 30 Días: Instalación de 1 nodo APIS en el cuartel más helador; si no genera valor o alerta útil, se retira a costo cero.'
-      ],
-      highlightBox: {
-        title: 'Conversión Superior al 80%',
-        text: 'Cuando un agricultor recibe su primera alerta de helada a tiempo y salva su brote, el piloto gratuito se transforma orgánicamente en contrato anual.'
-      },
-      metrics: [
-        { label: 'Twins Gratis', value: 'Ramas Básicas', detail: 'Huerto y Establo sin costo' },
-        { label: 'Informes', value: 'Express 24h', detail: 'Diagnóstico satelital de entrada' },
-        { label: 'Piloto', value: '30 Días Cero Riesgo', detail: 'Garantía total de valor' }
-      ]
-    },
-    speakerNotes: 'Nuestros ganchos derriban la resistencia inicial. El informe gratuito y la rama de establo crean el vínculo; el piloto de 30 días sin riesgo cierra la venta anual.'
-  },
-
-  // ==========================================
-  // CAPÍTULO 4: ORGANIZACIÓN, MODELO SOCIAL & ERA IA
-  // ==========================================
-  {
-    id: 22,
-    title: 'La Startup en Tres Pilares Organizacionales',
-    subtitle: 'Estructura equilibrada entre desarrollo técnico, arquitectura digital e infraestructura social',
-    category: 'Capítulo 4 • Organización & Era de la IA',
-    image: './invernadero_landing_bg.jpg',
-    badge: 'TRIADA ORGANIZACIONAL',
-    content: {
-      headline: 'Tres pilares interconectados que sostienen el crecimiento sustentable de AgroTech:',
-      points: [
-        '1. Pilar Técnico (Sensores & Asesores): Taller de diseño y ensamblaje PCB, banco de pruebas de sondas APIS y acompañamiento agronómico presencial.',
-        '2. Pilar Digital (Twins & Arquitectura de Datos): Desarrollo de gemelos 3D WebGL, pipelines satelitales, algoritmos IA predictivos y APIs.',
-        '3. Pilar Social (Comunidad & Soberanía): Infraestructura comunitaria (El Panal), liceos técnicos, talleres escolares y circuitos de economía local.'
-      ],
-      metrics: [
-        { label: 'Pilar Técnico', value: 'Hardware & Suelo', detail: 'Manufactura y asesores de campo' },
-        { label: 'Pilar Digital', value: 'Twins & Datos', detail: 'Software, APIs e IA predictiva' },
-        { label: 'Pilar Social', value: 'Comunidad', detail: 'Infraestructura vecinal y extensión' }
-      ]
-    },
-    speakerNotes: 'Nuestra organización no es solo una oficina de programadores. Tiene un pilar técnico de manufactura de hardware y un pilar social de construcción comunitaria en los valles.'
-  },
-  {
-    id: 23,
-    title: 'Dinámica de Equipo, Roles & Talento Buscado',
-    subtitle: 'Sinergia de ejecución entre desarrollo y ventas, y convocatoria activa de perfiles estratégicos',
-    category: 'Capítulo 4 • Organización & Era de la IA',
-    image: './img-coastal-hud.jpg',
-    badge: 'ROLES & TALENTO BUSCADO',
-    content: {
-      headline: 'El equipo digital desarrolla el producto, el equipo de ventas lo mueve, y repartimos utilidades con justicia:',
-      points: [
-        'Dirección Digital & Biofísica: Lidera la arquitectura de gemelos digitales, algoritmos agroclimáticos e integración satelital.',
-        'Dirección Técnica de Hardware & Terreno: Lidera la manufactura de kits APIS, telemetría LoRaWAN y validación con botas en el barro.',
-        'Dirección Comercial & Alianzas: Mueve el producto en predios, asociaciones de canalistas y licitaciones públicas de cuenca.',
-        'Buscamos Profesionales Clave (¿Este puedes ser tú?): Desarrollador Fullstack GIS WebGL, Ingeniero Agrónomo de Cuenca y Gestor de Proyectos Ley CNR 18.450.'
-      ],
-      metrics: [
-        { label: 'Equipo Digital', value: 'Crea & Modela', detail: 'Software, IA y arquitectura' },
-        { label: 'Equipo Ventas', value: 'Mueve & Cierra', detail: 'Terreno, alianzas y cuencas' },
-        { label: 'Convocatoria', value: 'Talento Estratégico', detail: 'GIS, Agronomía, Ley CNR' }
-      ]
-    },
-    speakerNotes: 'El equipo digital crea el producto; el equipo comercial y de campo lo mueve en los fundos. Invitamos activamente a profesionales clave a sumarse a esta misión.'
-  },
-  {
-    id: 24,
-    title: 'Estructura Dual (SpA + Cooperativa) & Slicing Pie',
-    subtitle: 'Custodia legal de la propiedad intelectual combinada con reparto justo de excedentes en terreno',
-    category: 'Capítulo 4 • Organización & Era de la IA',
-    image: './arbol_alquimico_splash.jpg',
-    badge: 'GOBERNANZA DUAL',
-    content: {
-      headline: 'Un modelo corporativo ético adaptado al territorio que blinda la IP y retiene el talento:',
-      points: [
-        'AgroTech SpA (Vehículo de Capital e IP): Holding corporativa custodia de licencias, código fuente, modelos biofísicos y vehículo para inversión.',
-        'Cooperativa Territorial Maule (Vehículo de Terreno): Brazo ejecutor donde los técnicos locales ensamblan, instalan y dan soporte, participando de los excedentes operacionales.',
-        'Modelo Dinámico Slicing Pie: Reparto societario y de utilidades ajustado matemáticamente al aporte real de valor, horas técnicas y riesgo asumido.'
-      ],
-      metrics: [
-        { label: 'AgroTech SpA', value: '100% Custodia IP', detail: 'Software, modelos y licencias' },
-        { label: 'Cooperativa', value: 'Brazo de Terreno', detail: 'Reparto justo de excedentes' },
-        { label: 'Slicing Pie', value: 'Modelo Dinámico', detail: 'Alineación total de incentivos' }
-      ]
-    },
-    speakerNotes: 'El modelo dual SpA + Cooperativa resuelve el dilema clásico: protegemos la IP y el capital en la SpA, mientras que la Cooperativa garantiza que la gente de campo sea socia del éxito.'
-  },
-  {
-    id: 25,
-    title: 'La Máxima en la Era de la IA',
-    subtitle: 'El diferencial que ninguna inteligencia artificial genérica puede copiar',
-    category: 'Capítulo 4 • Organización & Era de la IA',
-    image: './cerro_landing_bg.jpg',
-    badge: 'MANIFIESTO',
-    content: {
-      headline: 'Esencial para triunfar en la era de la IA: transformar la audiencia en comunidad; Ofrecer una experiencia que sea exterior al software; Volverlo parte de la vida del usuario.',
-      points: [],
-      highlightBox: {
-        title: 'Arraigo e Irremplazabilidad',
-        text: 'Las pantallas son commodities; la confianza territorial, las manos en la tierra y el hábito cotidiano de una comunidad son irreplicables.'
-      }
-    },
-    speakerNotes: 'Esta es nuestra filosofía de supervivencia y liderazgo en la era de la IA: comunidad real y valor físico in situ.'
-  },
-  {
-    id: 26,
-    title: 'Las Tres Claves para Triunfar en la Era de la IA',
-    subtitle: 'Por qué el software agrícola del futuro no compite solo con pantallas, sino con pertenencia real',
-    category: 'Capítulo 4 • Organización & Era de la IA',
-    image: './cerro_landing_bg.jpg',
-    badge: 'FILOSOFÍA ERA IA',
-    content: {
-      headline: 'En un mundo saturado de software genérico, la ventaja insustituible reside en la raíz física y social:',
-      points: [
-        '1. Transformar la Audiencia en Comunidad: No buscamos usuarios pasivos; construimos una red colaborativa de campesinos, técnicos y expertos que comparten saberes.',
-        '2. La Experiencia Exterior al Software: El verdadero valor no está encerrado en la pantalla, sino en las botas en el barro, en la calibración física y en la relación humana de confianza.',
-        '3. Volverlo Parte de la Vida Cotidiana: El sistema es el cuaderno del operador donde anota sus labores, la alerta de WhatsApp que le salva la cosecha y la tranquilidad familiar.'
-      ],
-      metrics: [
-        { label: 'Comunidad', value: 'Pertenencia Real', detail: 'Red humana de colaboración' },
-        { label: 'Exterior', value: 'Botas en el Barro', detail: 'Validación en terreno físico' },
-        { label: 'Cotidiano', value: 'Hábito Diario', detail: 'Cuaderno de notas y WhatsApp' }
-      ]
-    },
-    speakerNotes: 'La IA automatiza el código, pero no reemplaza la comunidad ni el trabajo en el suelo. Convertir la audiencia en comunidad y el software en un hábito diario es nuestra mayor barrera.'
-  },
-
-  // ==========================================
-  // CAPÍTULO 5: ESCALABILIDAD, HOJA DE RUTA & ASK
-  // ==========================================
-  {
-    id: 27,
-    title: 'Escalabilidad & Proyección de Impacto 2026–2030',
-    subtitle: 'Expansión geográfica multinivel, educación lúdica y proyectos de infraestructura pública',
-    category: 'Capítulo 5 • Escalabilidad & El Ask',
-    image: './establo_landing_bg.jpg',
-    badge: 'ESCALABILIDAD 2030',
-    content: {
-      headline: 'Una hoja de ruta de expansión estructurada desde el Valle Central de Chile hacia el mundo:',
-      points: [
-        'Expansión Geográfica: Maule ➔ Chile (O’Higgins, Ñuble, Valparaíso) ➔ Latinoamérica (Cuyo/Mendoza) ➔ Europa (Cumplimiento EUDR).',
-        'Nuevos Productos Digitales & Drones: Modelos especializados para invernaderos intensivos, mapeo aéreo multiespectral y salud de suelos.',
-        'Educación & Juegos de Simulación: Juegos de mesa educativos y simuladores digitales para transferir la cultura agroecológica a escuelas y comunidades.',
-        'Convenios con Gobiernos Regionales: Alianzas estratégicas para implementar la tecnología de cuenca en sectores rurales amplios y vulnerables.'
-      ],
-      metrics: [
-        { label: 'Expansión', value: '4 Fases Geográficas', detail: 'Maule > Chile > LatAm > Europa' },
-        { label: 'Educación', value: 'Juegos & Escuela', detail: 'Cultura agroecológica temprana' },
-        { label: 'Sector Público', value: 'Convenios GORE', detail: 'Implementación a gran escala' }
-      ]
-    },
-    speakerNotes: 'Escalamos no solo en hectáreas, sino en sociedad: llevamos la tecnología a liceos, creamos juegos de mesa educativos y cerramos convenios de gran escala con gobiernos regionales.'
-  },
-  {
-    id: 28,
-    title: 'Hoja de Ruta Operativa & El "Ask" Modular',
-    subtitle: 'Metas verificables a 24 meses y llamado a la acción adaptado a cada mesa de diálogo',
-    category: 'Capítulo 5 • Escalabilidad & El Ask',
-    image: './img-agri-hub-farm.jpg',
-    badge: 'EL ASK MODULAR',
-    content: {
-      headline: 'El próximo paso concreto adaptado a la mesa en la que estamos sentados:',
-      points: [
-        'Para Inversionistas & Ángeles: Ronda semilla de €75.000 / $80.000 USD (45% hardware y componentes, 35% software y modelos IA, 20% comercialización).',
-        'Para Agricultores & Exportadoras: Piloto sin riesgo de 30 días con 1 estación APIS en el cuartel más vulnerable. Si no genera valor medible, se retira a costo cero.',
-        'Para Profesionales & Aliados Estratégicos: Únete al equipo para co-construir el polo agrotecnológico y regenerativo más innovador de Sudamérica.'
-      ],
-      highlightBox: {
-        title: 'Sé Parte de la Transformación',
-        text: 'Alta tecnología nacida en Chile con estándar global y justicia distributiva. Conversemos hoy.'
-      },
-      metrics: [
-        { label: 'Ronda Semilla', value: '$80.000 USD', detail: '€75.000 para aceleración de stock' },
-        { label: 'Piloto Predial', value: '30 Días', detail: 'Cero riesgo para el agricultor' },
-        { label: 'Talento', value: 'Convocatoria Abierta', detail: 'Desarrolladores y agrónomos' }
-      ]
-    },
-    speakerNotes: 'Ya sea como inversor en nuestra ronda de $80.000 USD, como agricultor probando un piloto sin riesgo de 30 días, o como profesional sumándote a nuestro equipo: la puerta está abierta.'
+    speakerNotes: 'Cerramos invitando a conversar desde la práctica territorial y la colaboración abierta.'
   }
 ];
 

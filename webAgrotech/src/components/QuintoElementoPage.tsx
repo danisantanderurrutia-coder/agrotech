@@ -283,11 +283,11 @@ export const QuintoElementoPage: React.FC<QuintoElementoPageProps> = ({ onNaviga
             </a>
             {onNavigate && (
               <button
-                onClick={() => onNavigate('vault', 'vault')}
+                onClick={() => onNavigate('ciencia')}
                 className="text-[#2DD4BF] hover:text-white transition-colors flex items-center gap-1 cursor-pointer font-bold px-2.5 py-1 rounded bg-[#092226] border border-[#2DD4BF]/40"
               >
                 <BookOpen className="w-3.5 h-3.5 text-amber-400" />
-                <span>{lang === 'en' ? '05. Vault ↗' : '05. Bóveda ↗'}</span>
+                <span>{lang === 'en' ? '05. Science ↗' : '05. Ciencia ↗'}</span>
               </button>
             )}
           </nav>

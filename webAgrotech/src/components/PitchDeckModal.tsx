@@ -1,11 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  UNIFIED_PITCH_SLIDES,
-  PROJECT_PITCH_SLIDES, 
-  MARKET_PITCH_SLIDES, 
-  ORGANIZATION_PITCH_SLIDES, 
-  COMMERCIAL_PITCH_SLIDES 
-} from '../data/mockData';
+import { UNIFIED_PITCH_SLIDES } from '../data/mockData';
 import { PitchSlide } from '../types';
 import { 
   X, ChevronLeft, ChevronRight, Maximize2, Minimize2, 
@@ -17,52 +11,34 @@ import {
 interface PitchDeckModalProps {
   isOpen: boolean;
   onClose: () => void;
-  initialDeckType?: 'unified' | 'project' | 'market' | 'organization' | 'commercial';
+  initialDeckType?: 'unified';
 }
 
-export const PitchDeckModal: React.FC<PitchDeckModalProps> = ({ isOpen, onClose, initialDeckType = 'unified' }) => {
-  const [deckType, setDeckType] = useState<'unified' | 'project' | 'market' | 'organization' | 'commercial'>(initialDeckType);
+export const PitchDeckModal: React.FC<PitchDeckModalProps> = ({ isOpen, onClose }) => {
   const [currentSlideIndex, setCurrentSlideIndex] = useState<number>(0);
   const [showSpeakerNotes, setShowSpeakerNotes] = useState<boolean>(false);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const [zoomedImage, setZoomedImage] = useState<string | null>(null);
 
-  const getActiveDeck = (): PitchSlide[] => {
-    switch (deckType) {
-      case 'market': return MARKET_PITCH_SLIDES;
-      case 'organization': return ORGANIZATION_PITCH_SLIDES;
-      case 'commercial': return COMMERCIAL_PITCH_SLIDES;
-      case 'project': return PROJECT_PITCH_SLIDES;
-      default: return UNIFIED_PITCH_SLIDES;
-    }
-  };
-
-  const activeDeck: PitchSlide[] = getActiveDeck();
+  const activeDeck: PitchSlide[] = UNIFIED_PITCH_SLIDES;
   const currentSlide: PitchSlide = activeDeck[currentSlideIndex] || activeDeck[0];
 
-  // Capítulos del Pitch Unificado (28 slides) con sus índices correspondientes
   const UNIFIED_CHAPTERS = [
-    { label: 'Portada', slideIdx: 0, range: 'Slide 1' },
-    { label: '¿Quiénes Somos?', slideIdx: 1, range: 'Slide 2' },
-    { label: 'Índice', slideIdx: 2, range: 'Slide 3' },
-    { label: '1. Visión & Diagnóstico', slideIdx: 3, range: 'Slides 4-6' },
-    { label: '2. Ecosistema & Exp.', slideIdx: 6, range: 'Slides 7-15' },
-    { label: '3. Datos & Negocio', slideIdx: 15, range: 'Slides 16-21' },
-    { label: '4. Org & Era IA', slideIdx: 21, range: 'Slides 22-26' },
-    { label: '5. Escala & Ask', slideIdx: 26, range: 'Slides 27-28' },
+    { label: 'Esencia', slideIdx: 0, range: 'Slide 1' },
+    { label: 'Propósito & Visión', slideIdx: 1, range: 'Slide 2' },
+    { label: 'Desafío', slideIdx: 2, range: 'Slide 3' },
+    { label: 'Ecosistema', slideIdx: 3, range: 'Slides 4-7' },
+    { label: 'Ciencia', slideIdx: 7, range: 'Slide 8' },
+    { label: 'Comunidad', slideIdx: 8, range: 'Slide 9' }
   ];
 
-  // Helper para saber en qué capítulo está el slide actual
   const getCurrentChapterIndex = (): number => {
-    if (deckType !== 'unified') return -1;
     if (currentSlideIndex === 0) return 0;
     if (currentSlideIndex === 1) return 1;
     if (currentSlideIndex === 2) return 2;
-    if (currentSlideIndex <= 5) return 3;
-    if (currentSlideIndex <= 14) return 4;
-    if (currentSlideIndex <= 20) return 5;
-    if (currentSlideIndex <= 25) return 6;
-    return 7;
+    if (currentSlideIndex <= 6) return 3;
+    if (currentSlideIndex === 7) return 4;
+    return 5;
   };
 
   const activeChapterIdx = getCurrentChapterIndex();
@@ -104,11 +80,6 @@ export const PitchDeckModal: React.FC<PitchDeckModalProps> = ({ isOpen, onClose,
     setCurrentSlideIndex(Math.min(Math.max(idx, 0), activeDeck.length - 1));
   };
 
-  const handleSwitchDeck = (newType: 'unified' | 'project' | 'market' | 'organization' | 'commercial') => {
-    setDeckType(newType);
-    setCurrentSlideIndex(0);
-  };
-
   return (
     <div className={`fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xl flex flex-col justify-between text-slate-900 transition-all animate-fadeIn ${
       isFullscreen ? 'p-0' : 'p-2 sm:p-5'
@@ -123,11 +94,11 @@ export const PitchDeckModal: React.FC<PitchDeckModalProps> = ({ isOpen, onClose,
           <div>
             <div className="flex items-center gap-2">
               <h3 className="font-extrabold text-sm text-[#0B2519] tracking-wide font-sans">
-                URRUTIA AGROTECH
+                AGROTECH CHILE
               </h3>
               <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-950 border border-emerald-300 font-mono font-bold flex items-center gap-1">
                 <Sun className="w-3 h-3 text-emerald-600" />
-                <span>PITCH UNIFICADO</span>
+                <span>PRESENTACIÓN PÚBLICA</span>
               </span>
             </div>
             <p className="text-[11px] text-emerald-800 font-mono">
@@ -137,33 +108,22 @@ export const PitchDeckModal: React.FC<PitchDeckModalProps> = ({ isOpen, onClose,
         </div>
 
         {/* Central Chapter Selector / Jumper */}
-        {deckType === 'unified' ? (
-          <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200 text-xs font-sans">
-            {UNIFIED_CHAPTERS.map((chap, cIdx) => (
-              <button
-                key={chap.label}
-                onClick={() => handleJumpToSlide(chap.slideIdx)}
-                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg transition-all font-bold ${
-                  activeChapterIdx === cIdx
-                    ? 'bg-emerald-800 text-white shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/70'
-                }`}
-                title={`Saltar a ${chap.label} (${chap.range})`}
-              >
-                <span>{chap.label}</span>
-              </button>
-            ))}
-          </div>
-        ) : (
-          <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200 text-xs font-sans">
+          {UNIFIED_CHAPTERS.map((chap, cIdx) => (
             <button
-              onClick={() => handleSwitchDeck('unified')}
-              className="px-3 py-1.5 rounded-lg bg-emerald-800 text-white text-xs font-bold shadow-sm"
+              key={chap.label}
+              onClick={() => handleJumpToSlide(chap.slideIdx)}
+              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg transition-all font-bold ${
+                activeChapterIdx === cIdx
+                  ? 'bg-emerald-800 text-white shadow-sm'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/70'
+              }`}
+              title={`Saltar a ${chap.label} (${chap.range})`}
             >
-              ← Volver al Pitch Unificado
+              <span>{chap.label}</span>
             </button>
-          </div>
-        )}
+          ))}
+        </div>
 
         {/* Top Right Controls */}
         <div className="flex items-center gap-2">
@@ -302,9 +262,8 @@ export const PitchDeckModal: React.FC<PitchDeckModalProps> = ({ isOpen, onClose,
               {currentSlide.content.points.length > 0 && (
                 <div className="space-y-1.5 sm:space-y-2 pt-0.5">
                   {currentSlide.content.points.map((point, idx) => {
-                    const isIndexSlide = deckType === 'unified' && currentSlideIndex === 2;
-                    const chapterSlideTargets = [0, 1, 3, 6, 15, 21, 26];
-                    const targetSlide = chapterSlideTargets[idx];
+                    const isIndexSlide = false;
+                    const targetSlide = undefined;
 
                     return (
                       <div 

@@ -112,11 +112,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPitchDeck, onNavigate }) =
               {onNavigate && (
                 <>
                   <button
-                    onClick={() => onNavigate('vault')}
-                    className="w-full py-2 rounded-xl bg-[#071810] border border-purple-500/40 hover:border-purple-400 text-purple-200 hover:text-white font-mono text-[11px] transition-all flex items-center justify-center gap-1.5"
+                    onClick={() => onNavigate('ciencia')}
+                    className="w-full py-2 rounded-xl bg-[#071810] border border-emerald-500/40 hover:border-emerald-400 text-emerald-200 hover:text-white font-mono text-[11px] transition-all flex items-center justify-center gap-1.5"
                   >
                     <BookOpen className="w-3.5 h-3.5 text-amber-400" />
-                    <span>Bóveda Técnica & Papers ↗</span>
+                    <span>Ciencia AgroTech ↗</span>
                   </button>
                   <button
                     onClick={() => onNavigate('naming')}

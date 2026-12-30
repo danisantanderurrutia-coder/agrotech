@@ -251,12 +251,12 @@ export const AgriTwinShowcasePage: React.FC<AgriTwinShowcasePageProps> = ({ onNa
               {lang === 'en' ? '04. Data Architecture' : '04. Arquitectura'}
             </a>
             <button
-              onClick={() => onNavigate ? onNavigate('vault') : window.open('./docs/PAPER_1_PREDIAL_XGEMELODIGITAL_IMPRIMIBLE.html', '_blank')}
+              onClick={() => onNavigate ? onNavigate('ciencia') : window.open('./docs/PAPER_1_PREDIAL_XGEMELODIGITAL_IMPRIMIBLE.html', '_blank')}
               className="text-[#2DD4BF] hover:text-white transition-colors flex items-center gap-1 cursor-pointer font-bold px-2 py-1 rounded bg-[#092226] border border-[#2DD4BF]/40"
-              title="Abrir Bóveda Técnica y Papers Científicos"
+              title="Abrir Ciencia y Papers Científicos"
             >
               <BookOpen className="w-3.5 h-3.5 text-amber-400" />
-              <span>{lang === 'en' ? '05. Technical Vault ↗' : '05. Bóveda Técnica ↗'}</span>
+              <span>{lang === 'en' ? '05. Science ↗' : '05. Ciencia ↗'}</span>
             </button>
           </nav>
 

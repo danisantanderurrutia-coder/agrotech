@@ -234,9 +234,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
                     {/* 4, 5, 6: Suite Modular */}
                     <button
                       type="button"
-                      onClick={() => handleNavClick('vault', 'products')}
+                      onClick={() => handleNavClick('roadmap')}
                       className={`w-full flex items-center gap-3 p-2.5 rounded-xl border text-left transition-all duration-150 cursor-pointer group ${
-                        currentView === 'vault'
+                        currentView === 'roadmap'
                           ? 'bg-[#123524] border-purple-400/70 shadow-sm'
                           : 'bg-[#0F2C1E] border-emerald-500/25 hover:border-emerald-400/70 hover:bg-[#143927]'
                       }`}
@@ -380,11 +380,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
                   </button>
                   <button
                     type="button"
-                    onClick={() => handleNavClick('vault', 'products')}
+                    onClick={() => handleNavClick('ciencia')}
                     className="py-2 px-3 rounded-xl bg-[#0F2C1E] hover:bg-[#143927] border border-emerald-500/35 hover:border-emerald-400 text-emerald-200 hover:text-white transition-all flex items-center justify-center gap-1.5 font-mono text-[11px] font-bold cursor-pointer"
                   >
                     <BookOpen className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>Catálogo Técnico</span>
+                    <span>Ciencia &amp; Evidencia</span>
                   </button>
                 </div>
 
@@ -392,18 +392,18 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
             )}
           </div>
 
-          {/* Bóveda Tab */}
+          {/* Ciencia Tab */}
           <button
-            onClick={() => handleNavClick('vault')}
+            onClick={() => handleNavClick('ciencia')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold transition-all ${
-              currentView === 'vault' || currentView === 'docs'
-                ? 'bg-purple-900 text-purple-100 border border-purple-400/50 shadow-sm'
+              currentView === 'ciencia' || currentView === 'vault' || currentView === 'docs'
+                ? 'bg-emerald-800 text-white border border-emerald-400/50 shadow-sm'
                 : 'text-emerald-100/80 hover:text-white hover:bg-emerald-900/60'
             }`}
-            title="Bóveda de Arquitectura de Datos, Modelos Biofísicos y Papers Canónicos"
+            title="Ciencia Abierta, Monografías y Validaciones Territoriales"
           >
             <BookOpen className="w-3.5 h-3.5 text-amber-400" />
-            <span>Bóveda</span>
+            <span>Ciencia</span>
           </button>
 
           {/* Comunidad (Pestaña única unificada: Red, Actividades & Sé Parte) */}
@@ -505,9 +505,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenP
             <span>Inicio</span>
           </button>
 
-          <button onClick={() => handleNavClick('vault')} className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-purple-200 font-bold bg-purple-950/80 border border-purple-500/40 hover:bg-purple-900">
+          <button onClick={() => handleNavClick('ciencia')} className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-emerald-100 font-bold bg-emerald-900/60 border border-emerald-500/40 hover:bg-emerald-800">
             <BookOpen className="w-4 h-4 text-amber-400" />
-            <span>Bóveda</span>
+            <span>Ciencia</span>
           </button>
 
           {/* 1. xAgroAlerta (WhatsApp) */}
