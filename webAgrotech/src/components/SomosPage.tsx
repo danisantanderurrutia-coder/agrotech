@@ -28,7 +28,7 @@ const CORE_TEAM: TeamMemberCard[] = [
     name: 'Daniel Santander',
     initials: 'DS',
     role: 'Dirección Técnica, Producto y Ciencia del Territorio',
-    location: 'Friburgo / Maule',
+    location: 'Alemania / Chile',
     flag: '🇩🇪 🇨🇱',
     summary:
       'Geofísico y permacultor. Lidera el desarrollo de las herramientas digitales y traduce modelos de clima, agua y suelo en aplicaciones cotidianas para el campo.',
@@ -41,7 +41,7 @@ const CORE_TEAM: TeamMemberCard[] = [
     name: 'Carolina Miranda',
     initials: 'CM',
     role: 'Metodología Agroecológica, Fondos y Campo',
-    location: 'Región del Maule',
+    location: 'Chile',
     flag: '🇨🇱',
     summary:
       'Agroecóloga y permacultora. Articula el trabajo en terreno, el diseño de metodologías regenerativas y la gestión de fondos y alianzas comunitarias.',
@@ -54,7 +54,7 @@ const CORE_TEAM: TeamMemberCard[] = [
     name: 'Daniela Mendoza',
     initials: 'DM',
     role: 'Cartografía, Teledetección y Expansión',
-    location: 'Bogotá / Maule',
+    location: 'Colombia / Chile',
     flag: '🇨🇴 🇨🇱',
     summary:
       'Geógrafa con trayectoria en análisis territorial y agua. Valida la calidad cartográfica de nuestros mapas satelitales e impulsa la expansión en Latinoamérica.',
@@ -67,7 +67,7 @@ const CORE_TEAM: TeamMemberCard[] = [
     name: 'Rüdiger Kaatz ("Rudi")',
     initials: 'RK',
     role: 'Sistemas, Energía Autónoma y Living Lab Parral',
-    location: 'Parral, Maule',
+    location: 'Chile / Alemania',
     flag: '🇨🇱 🇩🇪',
     summary:
       'Ingeniero informático especialista en energía solar aislada y baterías recicladas. Lidera el Living Lab en Parral donde probamos cada solución en terreno real.',
@@ -164,7 +164,7 @@ export const SomosPage: React.FC<SomosPageProps> = ({ onNavigate }) => {
 
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-emerald-100 text-xs font-sans backdrop-blur-sm">
               <Globe className="w-3.5 h-3.5 text-amber-300" />
-              <span>🇨🇱 Maule · 🇩🇪 Friburgo · 🇨🇴 Bogotá · 🇨🇷 Costa Rica</span>
+              <span>🇨🇱 Chile · 🇩🇪 Alemania · 🇨🇴 Colombia · 🇨🇷 Costa Rica</span>
             </div>
           </div>
 
