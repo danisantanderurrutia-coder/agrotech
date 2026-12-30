@@ -87,6 +87,58 @@ const CORE_TEAM: TeamMemberCard[] = [
     tags: ['Diseño 3D', 'UX Intuitiva'],
     avatarBg: 'bg-gradient-to-br from-indigo-600 to-slate-900',
     cardBorder: 'border-indigo-200 hover:border-indigo-500'
+  },
+  {
+    id: 'ivannia-bolanos',
+    name: 'Ivannia Bolaños',
+    initials: 'IB',
+    role: 'Economista Ecológica · Estrategia y Sostenibilidad',
+    location: 'Costa Rica',
+    flag: '🇨🇷',
+    summary:
+      'Economista e investigadora (CINPE – Universidad Nacional de Costa Rica) en desarrollo sostenible, finanzas sostenibles y transición baja en carbono. Aporta mirada de economía ecológica, datos y política pública.',
+    tags: ['Economía Ecológica', 'Finanzas Sostenibles'],
+    avatarBg: 'bg-gradient-to-br from-rose-600 to-amber-800',
+    cardBorder: 'border-rose-200 hover:border-rose-500'
+  },
+  {
+    id: 'francisco',
+    name: 'Francisco Ipinza ("Pancho")',
+    initials: 'FI',
+    role: 'Desarrollo Comercial y Alianzas',
+    location: 'Chile',
+    flag: '🇨🇱',
+    summary:
+      'Especialista en desarrollo de negocios y vinculación comercial. Impulsa alianzas con productores, viñas, agroindustrias y proyectos territoriales.',
+    tags: ['Alianzas', 'Desarrollo Comercial'],
+    avatarBg: 'bg-gradient-to-br from-blue-600 to-indigo-900',
+    cardBorder: 'border-blue-200 hover:border-blue-500'
+  },
+  {
+    id: 'wladimir',
+    name: 'Wladimir Gutiérrez',
+    initials: 'WG',
+    role: 'Finanzas, Economía Social y Vinculación Comunitaria',
+    location: 'Chile',
+    flag: '🇨🇱',
+    summary:
+      'Economista y gestor de proyectos con experiencia en economía social. Articula modelos financieros sostenibles y el vínculo con cooperativas, comités de agua y organizaciones locales.',
+    tags: ['Economía Social', 'Finanzas'],
+    avatarBg: 'bg-gradient-to-br from-purple-600 to-indigo-900',
+    cardBorder: 'border-purple-200 hover:border-purple-500'
+  },
+  {
+    id: 'luis',
+    name: 'Luis González',
+    initials: 'LG',
+    role: 'Infraestructura en Terreno, Cámaras 4G y Drones',
+    location: 'Chile',
+    flag: '🇨🇱',
+    summary:
+      'Especialista en telecomunicaciones rurales, energía solar, cámaras 4G y operación de drones. Lidera los despliegues físicos y el soporte técnico directo en campo.',
+    tags: ['Terreno & Drones', 'Conectividad Rural'],
+    avatarBg: 'bg-gradient-to-br from-emerald-700 to-slate-900',
+    cardBorder: 'border-emerald-200 hover:border-emerald-500'
   }
 ];
 
@@ -103,19 +155,6 @@ const ADVISORS_AND_MASTERS: TeamMemberCard[] = [
     tags: ['Diseño Keyline', 'Bioarquitectura'],
     avatarBg: 'bg-gradient-to-br from-emerald-700 to-amber-900',
     cardBorder: 'border-emerald-300 hover:border-emerald-600'
-  },
-  {
-    id: 'ivannia-bolanos',
-    name: 'Ivannia Bolaños',
-    initials: 'IB',
-    role: 'Economista Ecológica · CINPE, Universidad Nacional de Costa Rica',
-    location: 'Costa Rica',
-    flag: '🇨🇷',
-    summary:
-      'Economista e investigadora en desarrollo sostenible, finanzas sostenibles y transición baja en carbono. Aporta mirada de economía ecológica, análisis de datos y política pública.',
-    tags: ['Economía Ecológica', 'Finanzas Sostenibles'],
-    avatarBg: 'bg-gradient-to-br from-amber-600 to-rose-900',
-    cardBorder: 'border-amber-300 hover:border-amber-600'
   }
 ];
 
@@ -267,7 +306,7 @@ export const SomosPage: React.FC<SomosPageProps> = ({ onNavigate }) => {
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-600" />
               <h3 className="text-xs font-sans font-extrabold uppercase tracking-wider text-emerald-900">
-                Equipo Núcleo ({CORE_TEAM.length})
+                Equipo ({CORE_TEAM.length})
               </h3>
             </div>
 
